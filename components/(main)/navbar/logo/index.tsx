@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import logo from "@/images/logo-black2.png";
 import logoNumberOne from "@/images/numberone-logo.png";
+import logoEnerji from "@/images/logo enerji-n.png";
 
 const LogoComponent = () => {
   return (
@@ -15,7 +16,7 @@ const LogoComponent = () => {
         <Image
           priority
           alt="ENERJİ-N MMC BARS tərəfindən təqdim olunan qaz avadanlıqları, qaz sayğacları, tənzimləyicilər və texniki servis xidmətləri"
-          src={logo}
+          src={logoEnerji}
           fill
           sizes="128px"
           className="object-contain object-left"
@@ -25,7 +26,7 @@ const LogoComponent = () => {
       <div className="relative h-8 w-14 shrink-0 overflow-hidden rounded border border-gray-300 bg-white shadow-xs max-[1000px]:hidden">
         <Image
           alt="Enerji-N Nömrə Bir Qaz Avadanlıqları"
-          src={logoNumberOne}
+          src={logo}
           fill
           sizes="56px"
           className="object-contain p-0.5"

@@ -3,25 +3,26 @@
 import Link from "next/link";
 import { links } from "@/components/(main)/navbar/links";
 import { useState } from "react";
-import SecondaryButton from "@/components/shared/buttons/secondary_btn";
+import FormPriceRangeFilterComponent from "../form_price_range_filter";
+import { PriceRange } from "@/sections/(main)/category/category_campaign";
 
 type CategoryFilterPanelProps = {
   isFilterOpen: boolean;
   setIsFilterOpen: React.Dispatch<React.SetStateAction<boolean>>;
   currentCategory: (typeof links)[number];
+  setPriceRange: React.Dispatch<React.SetStateAction<PriceRange>>
 };
 
 const CategoryFilterPanelComponent = ({
   isFilterOpen,
   setIsFilterOpen,
   currentCategory,
+  setPriceRange 
 }: CategoryFilterPanelProps) => {
   const [isCategoryOpen, setIsCategoryOpen] = useState(true);
 
   const categoryItems = currentCategory.children ?? [];
-function handleCloseFilter() {
-  setIsFilterOpen(false);
-}
+
   return (
     <div
       className={
@@ -95,43 +96,15 @@ function handleCloseFilter() {
             </ul>
           )}
         </div>
-
         {/* Stokda var */}
         <div className="border-t border-(--line-color) py-5 max-[1000px]:py-4">
           <span className="text-xl text-black max-[1000px]:text-lg">
             Stokda var
           </span>
         </div>
-
-        {/* Qiymət */}
-        <div className="border-t border-(--line-color) py-5 max-[1000px]:py-4">
-          <h3 className="text-xl text-black max-[1000px]:text-lg">Qiymət, ₼</h3>
-
-          <p className="mt-3 text-sm text-(--secondary-color)">
-            Ən yüksək qiymət 14 599 ₼
-          </p>
-
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <input
-              type="number"
-              placeholder="-dən"
-              className="h-17 w-full rounded-sm border border-(--line-color) px-4 text-lg outline-none placeholder:text-(--secondary-color) focus:border-(--logo-color) max-[1000px]:h-14 max-[1000px]:text-base"
-            />
-
-            <input
-              type="number"
-              placeholder="qədər"
-              className="h-17 w-full rounded-sm border border-(--line-color) px-4 text-lg outline-none placeholder:text-(--secondary-color) focus:border-(--logo-color) max-[1000px]:h-14 max-[1000px]:text-base"
-            />
-          </div>
-        </div>
+        {/* Qiymət filterleme*/}
+        <FormPriceRangeFilterComponent  setPriceRange={setPriceRange} setIsFilterOpen={setIsFilterOpen} /> 
       </div>
-
-      {/* Mobile: Tətbiq et düyməsi */}
-        <SecondaryButton onClick={handleCloseFilter} type="button">
-           Tətbiq et
-        </SecondaryButton>
-       
     </div>
   );
 };

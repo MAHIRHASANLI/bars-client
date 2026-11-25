@@ -2,16 +2,18 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { links } from "@/components/(main)/navbar/links";
-import CategoryFilterPanelComponent from "../category_filter_panel";
+import CategoryFilterPanelComponent from "./category_filter_panel";
+import { PriceRange } from "@/sections/(main)/category/category_campaign";
+import { categoryDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 
-const CategorySidebar = () => {
+ 
+const CategorySidebarComponent = ({ setPriceRange }: {setPriceRange: React.Dispatch<React.SetStateAction<PriceRange>>}) => {
   const pathname = usePathname();
   // const [isCategoryOpen, setIsCategoryOpen] = useState(true);
   const [isFilterOpen, setIsFilterOpen] = useState(false); // yalnız mobile üçün
 
   // Cari kateqoriyanı tapırıq
-  const currentCategory = links.find(
+  const currentCategory = categoryDatas.find(
     (link) =>
       link.slug === pathname ||
       link.children?.some((child) => child.slug === pathname),
@@ -47,6 +49,7 @@ const CategorySidebar = () => {
 
       {/* Desktop-da həmişə görünür. Mobile-da tam ekran panel kimi açılıb-bağlanır */}
       <CategoryFilterPanelComponent
+       setPriceRange={setPriceRange}
         isFilterOpen={isFilterOpen}
         setIsFilterOpen={setIsFilterOpen}
         currentCategory={currentCategory}
@@ -55,4 +58,4 @@ const CategorySidebar = () => {
   );
 };
 
-export default CategorySidebar;
+export default CategorySidebarComponent;

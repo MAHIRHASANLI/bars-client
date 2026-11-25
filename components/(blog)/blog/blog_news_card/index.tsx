@@ -6,12 +6,14 @@ import { formatDate } from "@/utils/format_date";
 
 type Props = {
   item: NewsItem;
+  slug:string
 };
 
-const BlogNewsCard = ({ item }: Props) => {
+const BlogNewsCard = ({ item, slug }: Props) => {
+  const hrefDetail = `/blog/category/${slug}/${item.id}`;
   return (
     <Link
-      href={`/blog/${item.id}`}
+      href={hrefDetail}
       className="group min-w-0"
     >
       <div className="relative w-full aspect-video sm:aspect-auto sm:h-40 xl:h-48 rounded-xl overflow-hidden">

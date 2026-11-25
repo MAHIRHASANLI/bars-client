@@ -3,10 +3,11 @@ import Link from "next/link";
 import { NewsItem } from "@/types/links";
 import { formatDateDots } from "@/utils/format_date";
 
-const BlogListCardComponent = ({ item }: { item: NewsItem }) => {
+const BlogListCardComponent = ({ item ,slug}: { item: NewsItem , slug:string}) => {
+  const blogHref = `/blog/category/${slug}/${item.id}`;
   return (
     <Link
-      href={`/blog/${item.id}`}
+      href={blogHref}
       className="group grid grid-cols-1 gap-4 sm:grid-cols-[220px_minmax(0,1fr)] sm:gap-6 min-[1001px]:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)]"
     >
       {/* ŞƏKİL: sabit ölçü */}

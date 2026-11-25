@@ -1,25 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  FaFacebook,
-  FaInstagram,
-  FaTelegram,
-  FaTiktok,
-  FaYoutube,
-} from "react-icons/fa6";
+import { FaInstagram } from "react-icons/fa6";
 import {
   FaCcVisa,
   FaCcMastercard,
   FaApplePay,
   FaGooglePay,
 } from "react-icons/fa6";
-import { links } from "@/components/(main)/navbar/links";
 import numberOneLogo from "@/images/numberone-logo.png";
 import { MdOutlineMail } from "react-icons/md";
 import { CiFacebook } from "react-icons/ci";
 import { AiOutlineTikTok } from "react-icons/ai";
+import { categoryDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 
-const categoryLinks = links.filter((l) => l.slug?.startsWith("/category"));
+const categoryLinks = categoryDatas.filter((l) => l.slug?.startsWith("/category"));
 
 const columns = [
   {
@@ -52,7 +46,7 @@ const socials = [
   { label: "Instagram", href: "https://instagram.com/", Icon: FaInstagram },
   { label: "Facebook", href: "https://facebook.com/", Icon: CiFacebook },
   { label: "TikTok", href: "https://tiktok.com/", Icon: AiOutlineTikTok },
-  { label: "YouTube", href: "https://youtube.com/", Icon: MdOutlineMail},
+  { label: "YouTube", href: "https://youtube.com/", Icon: MdOutlineMail },
 ];
 
 const linkClass =
@@ -76,7 +70,7 @@ const FooterComponent = () => {
               {categoryLinks.map((item) => (
                 <li key={item.slug}>
                   <Link href={item.slug || ""} className={linkClass}>
-                    {item.title}
+                    {item.name}
                   </Link>
                 </li>
               ))}
@@ -117,21 +111,22 @@ const FooterComponent = () => {
 
         {/* Alt hissə */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-(--line-color) pt-8">
-         <div className="">
-           <div className="  flex flex-wrap items-center justify-start gap-4 max-[700px]:justify-start">
-            {payments.map(({ label, Icon, color }) => (
-              <Icon
-                key={label}
-                aria-label={label}
-                title={label}
-                className={`h-6 w-auto ${color}`}
-              />
-            ))}
+          <div className="">
+            <div className="  flex flex-wrap items-center justify-start gap-4 max-[700px]:justify-start">
+              {payments.map(({ label, Icon, color }) => (
+                <Icon
+                  key={label}
+                  aria-label={label}
+                  title={label}
+                  className={`h-6 w-auto ${color}`}
+                />
+              ))}
+            </div>
+            <p className="text-sm text-gray-500 mt-1">
+              {new Date().getFullYear()} BARS Azerbaijan. Bütün hüquqlar
+              qorunur.
+            </p>
           </div>
-          <p className="text-sm text-gray-500 mt-1">
-            {new Date().getFullYear()} BARS Azerbaijan. Bütün hüquqlar qorunur.
-          </p>
-         </div>
           {/* Onlayn ödəniş üsulları */}
 
           <div className="flex items-center gap-5">

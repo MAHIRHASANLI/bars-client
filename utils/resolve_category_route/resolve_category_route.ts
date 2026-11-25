@@ -1,4 +1,4 @@
-import { getCategoryByHref } from "@/utils/get_category_by_href";
+import { getCategoryByHref } from "@/utils/get_category_by_url";
 
 const MAX_CATEGORY_DEPTH = 2;
 const MAX_SLUG_LENGTH = MAX_CATEGORY_DEPTH + 1;

@@ -9,10 +9,9 @@ type Props = {
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
-
   if (slug.length == 1) return <CategoryContainer slug={slug[0]} />;
 
   else if (slug.length == 2) return <BlogDetailContainer id={slug[slug.length - 1]} />;
   
-  else notFound();
+  else return notFound();
 }

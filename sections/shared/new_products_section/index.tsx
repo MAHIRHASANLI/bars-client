@@ -1,7 +1,7 @@
 import SectionHeading from "@/components/shared/section_heading_component_h2";
 import GeneralCarouselComponent from "@/components/shared/carousels/content_carousel/content_carousel_component";
 import ContentCarouselCardComponent from "@/components/shared/carousels/content_carousel/content_carousel_card_component";
-import { newProductsCectionDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
+import { newProductsCectionDatas, productDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 
 //! Yeni məhsullar bölməsini göstərir.
 const NewProductsSection = () => {
@@ -14,7 +14,7 @@ const NewProductsSection = () => {
       {/* Yeni məhsulları karusel formasında göstərir. QEYD: KARUSEL BIR COX YERDE GOSTERILIR*/}
       <GeneralCarouselComponent preset="wide" className="min-[1000px]:pt-2">
         {/* Məhsullar massivini dövr edərək hər biri üçün kart yaradır. */}
-        {newProductsCectionDatas.map((item) => (
+        {productDatas.slice(productDatas.length-10 , productDatas.length-1).map((item) => (
           <ContentCarouselCardComponent key={item.id} item={item} />
         ))}
       </GeneralCarouselComponent>

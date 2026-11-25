@@ -5,7 +5,7 @@ import BenefitsSection from "@/sections/(main)/home/benefits_section";
 import BusinessAreasSection from "@/sections/(main)/home/business_areas_section";
 import EnerjiNProductsSection from "@/sections/shared/enerji_n_products_section";
 import MainSections from "@/sections/(main)/home/main_section";
-import NewProductsSection from "@/sections/(main)/home/new_products_section";
+import NewProductsSection from "@/sections/shared/new_products_section";
 import NewsPartnershipsSection from "@/sections/(main)/home/news_partnerships_section";
 import NewsSection from "@/sections/shared/news_section";
 import QuickOrderSection from "@/sections/(main)/home/quick_order_section";

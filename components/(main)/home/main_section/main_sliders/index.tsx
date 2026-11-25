@@ -6,19 +6,20 @@ import "swiper/css/pagination";
 import { Autoplay, Pagination } from "swiper/modules";
 import SwiperItem from "../main_slider_item";
 
-import img from "@/images/saygac-slider-img.png"
+import img from "@/images/saygac-slider-img.png";
 import { HeroSlide } from "@/types/links";
-
 
 const heroSlides: HeroSlide[] = [
   {
     id: 1,
     badge: "NÖMRƏ BİR",
     title: "Nömrə Bir yapışdırıcı",
-    subtitle: "Keyfiyyətli və dözümlü tikinti materialları ilə layihələrinizi gerçəkləşdirin.",
+    subtitle:
+      "Keyfiyyətli və dözümlü tikinti materialları ilə layihələrinizi gerçəkləşdirin.",
     image: img,
     imageAlt: "Nömrə Bir yapışdırıcı",
-    link: "/products/tikinti_materiallari",
+    // 1. Nömrə Bir yapışdırıcı
+    link: "/category/adhesives",
     cta: "Daha ətraflı",
     secondaryCta: { text: "Bizimlə əlaqə saxlayın", link: "/contact" },
     bg: "#BFDC6E",
@@ -30,10 +31,12 @@ const heroSlides: HeroSlide[] = [
     id: 2,
     badge: "YENİ",
     title: "Smart qaz sayğacları",
-    subtitle: "Modemli və NB-IoT sistemli yeni nəsil sayğaclar. Mexaniki, turbin, rotor və ultrasəs tiplər.",
+    subtitle:
+      "Modemli və NB-IoT sistemli yeni nəsil sayğaclar. Mexaniki, turbin, rotor və ultrasəs tiplər.",
     image: img,
     imageAlt: "Smart tipli qaz sayğacı",
-    link: "/products/qaz_avadanliqlari/saygaclar",
+    // 2. Smart qaz sayğacları
+    link: "/category/meters/smart-gas-meters",
     cta: "Sayğaclara bax",
     secondaryCta: { text: "Bizimlə əlaqə saxlayın", link: "/contact" },
     bg: "#CFE3F5",
@@ -45,10 +48,11 @@ const heroSlides: HeroSlide[] = [
     id: 3,
     badge: "SƏNAYE",
     title: "Qaz korrektorları",
-    subtitle: "Qazın həcmini təzyiq, temperatur və sıxılma əmsalına görə standart şəraitə avtomatik gətirir.",
+    subtitle:
+      "Qazın həcmini təzyiq, temperatur və sıxılma əmsalına görə standart şəraitə avtomatik gətirir.",
     image: img,
     imageAlt: "Qaz korrektoru",
-    link: "/products/qaz_avadanliqlari/korrektorlar",
+    link: "/category/meters/correctors",
     cta: "Daha ətraflı",
     secondaryCta: { text: "Bizimlə əlaqə saxlayın", link: "/contact" },
     bg: "#F3E3C3",
@@ -63,7 +67,8 @@ const heroSlides: HeroSlide[] = [
     subtitle: "Qaz xəttini çirkdən qoruyun, avadanlığın ömrünü uzadın.",
     image: img,
     imageAlt: "Qaz filtri",
-    link: "/products/qaz_avadanliqlari/filtrler",
+    // 4. Qaz filtrləri
+    link: "/category/gas-filters",
     cta: "Filtrlərə bax",
     secondaryCta: { text: "Bizimlə əlaqə saxlayın", link: "/contact" },
     bg: "#D8EBD9",
@@ -75,10 +80,11 @@ const heroSlides: HeroSlide[] = [
     id: 5,
     badge: "SERTİFİKATLI",
     title: "Qaz tənzimləyiciləri",
-    subtitle: "Təhlükəsiz və sertifikatlı qaz avadanlıqları. Məhsul seçimində peşəkar dəstək.",
+    subtitle:
+      "Təhlükəsiz və sertifikatlı qaz avadanlıqları. Məhsul seçimində peşəkar dəstək.",
     image: img,
     imageAlt: "Qaz tənzimləyicisi",
-    link: "/products/qaz_avadanliqlari/tenzimleyiciler",
+    link: "/category/gas-regulators",
     cta: "Tənzimləyicilərə bax",
     secondaryCta: { text: "Bizimlə əlaqə saxlayın", link: "/contact" },
     bg: "#E4DDF2",
@@ -87,7 +93,6 @@ const heroSlides: HeroSlide[] = [
     note: "Təzyiq göstəricilərinə uyğun tənzimləyici seçimi üçün bizimlə əlaqə saxlayın.",
   },
 ];
-
 
 const dotsClass = [
   "hero-dots",
@@ -112,10 +117,10 @@ const SwiperSliders = () => {
         autoplay={{ delay: 6000, disableOnInteraction: false }}
         loop={true}
         modules={[Pagination, Autoplay]}
-      className="mySwiper h-[450px] w-full max-[767px]:h-[380px]"
+        className="mySwiper h-112.5 w-full max-[767px]:h-95"
       >
         {heroSlides.map((slide, i) => (
-          <SwiperSlide key={slide.id} className="!h-full">
+          <SwiperSlide key={slide.id} className="h-full!">
             <SwiperItem slide={slide} priority={i === 0} />
           </SwiperSlide>
         ))}

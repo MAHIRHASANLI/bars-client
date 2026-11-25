@@ -1,6 +1,6 @@
 
 import { NewsItem } from "@/types/links";
-import { formatDateDots } from "@/utils/format_date";
+import { formatDate } from "@/utils/format_date";
 import { getDateDifference } from "@/utils/get_date_difference";
 
 type Props = {
@@ -17,7 +17,7 @@ const BlogMetaComponent = ({ blog }: Props) => {
       <span aria-hidden="true">•</span>
 
       <time dateTime={blog.date}>
-        {formatDateDots(blog.date)}
+        {formatDate(blog.date)}
       </time>
 
       <span aria-hidden="true">•</span>

@@ -1,7 +1,8 @@
- //* Ədədi Azərbaycan manatına uyğun formatlayır.
- export const formatPrice = (price: number): string => {
-  return `${new Intl.NumberFormat("az-AZ", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(price)}`;
+//TODO Ədədi Azərbaycan manatına uyğun formatlayır.
+export const formatPrice = (price: number): string => {
+  const [integer, decimal] = price.toFixed(2).split(".");
+
+  const formattedInteger = integer.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+
+  return `${formattedInteger}.${decimal}`;
 };

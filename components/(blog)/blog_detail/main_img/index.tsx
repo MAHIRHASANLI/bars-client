@@ -1,5 +1,5 @@
 import { NewsItem } from "@/types/links";
-import { formatDateDots } from "@/utils/format_date";
+import { formatDate } from "@/utils/format_date";
 import Image from "next/image";
 
  
@@ -31,7 +31,7 @@ const MainImageComponent = ({ blog }: { blog: NewsItem;}) => {
           dateTime={blog.date}
           className="mt-8 block text-sm text-white/90 sm:text-base"
         >
-          {formatDateDots(blog.date)}
+          {formatDate(blog.date)}
         </time>
 
         <div className="mt-5 h-px w-full bg-white/60" aria-hidden="true" />

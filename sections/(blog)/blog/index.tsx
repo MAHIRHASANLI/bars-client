@@ -8,13 +8,13 @@ import { NewsItem } from "@/types/links";
 type BlogSectionProps = {
   title: string;
   news: NewsItem[];
-  moreHref?: string;
+  slug: string
 };
 
 const BlogContentSection = ({
   title,
   news,
-  moreHref,
+  slug
 }: BlogSectionProps) => {
   if (!news?.length) return null;
 
@@ -27,12 +27,12 @@ const BlogContentSection = ({
       <div className="grid grid-cols-1 min-[1001px]:grid-cols-2 gap-6 sm:gap-8 my-6 sm:my-10">
         <BlogFeaturedCard
           item={featured}
-          moreHref={moreHref}
+          slug={slug}
         />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 content-start">
           {rest.map((item) => (
-            <BlogNewsCard key={item.id} item={item} />
+            <BlogNewsCard key={item.id} item={item} slug={slug}/>
           ))}
         </div>
       </div>

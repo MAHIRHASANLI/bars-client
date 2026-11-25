@@ -1,30 +1,108 @@
-import { ProductType } from "@/types/links";
-import FeaturedCardComponent from "@/components/shared/carousels/featured_carousel/feature_carousel_card_component";
+"use client";
 
-const CategoryProductsComponent = ({pathname, products }: {pathname: string| undefined,  products: ProductType[] }) => {
+import FeaturedCardComponent from "@/components/shared/carousels/featured_carousel/feature_carousel_card_component";
+import { productDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
+import ProductSortComponent from "./sort_products";
+import { useState } from "react";
+import ProductCardSkeletonComponent from "@/components/shared/skeletons/skeleton_feature_carousel_card";
+
+type Props = {
+  pathname?: string;
+  query?: string;
+  priceRange?: {
+    min: number | null;
+    max: number | null;
+  };
+};
+
+const CategoryProductsComponent = ({ pathname, query, priceRange }: Props) => {
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Seçilmiş sıralama növünü idarə edir.
+  const [sortType, setSortType] = useState("popular");
+
+  // Məhsulları axtarışa, kateqoriyaya və qiymətə görə süzürük.
+  const filteredProducts = productDatas.filter((p) => {
+    // Axtarış rejimi
+    if (query) {
+      const search = query.toLowerCase();
+
+      const matchesSearch =
+        p.title.toLowerCase().includes(search) ||
+        p.subtitle.toLowerCase().includes(search) ||
+        p.description?.toLowerCase().includes(search);
+
+      if (!matchesSearch) return false;
+    }
+
+    // Kateqoriya rejimi
+    if (pathname) {
+      const matchesCategory =
+        p.category === pathname || p.category.startsWith(`${pathname}/`);
+
+      if (!matchesCategory) return false;
+    } else if (!query) {
+      return false;
+    }
+
+    // Minimum qiymət yoxlanışı
+    if (priceRange?.min != null && p.price < priceRange.min) {
+      return false;
+    }
+
+    // Maksimum qiymət yoxlanışı
+    if (priceRange?.max != null && p.price > priceRange.max) {
+      return false;
+    }
+
+    return true;
+  });
+
+  // Süzülmüş məhsulları seçilmiş növə görə sıralayırıq.
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
+    switch (sortType) {
+      case "price-asc":
+        return a.price - b.price;
+
+      case "price-desc":
+        return b.price - a.price;
+
+      default:
+        return 0;
+    }
+  });
+
   return (
     <div className="pt-4 max-[1000px]:pt-0">
       {/* Yuxarı panel: məhsul sayı + sıralama */}
       <div className="flex items-center justify-between max-[1000px]:flex-col max-[1000px]:items-stretch max-[1000px]:gap-3">
         <span className="text-sm text-black px-2 pr-4 max-[1000px]:order-2 max-[1000px]:px-0">
-          {products.length} Məhsul
+          {sortedProducts.length} Məhsul
         </span>
 
-        <select
-          defaultValue="popular"
-          className="h-12 cursor-pointer rounded-sm border border-(--line-color) bg-white px-2 pr-4 text-sm outline-none max-[1000px]:order-1 max-[1000px]:w-full"
-        >
-          <option value="popular">Məşhur</option>
-          <option value="price-asc">Qiymət: ucuzdan bahaya</option>
-          <option value="price-desc">Qiymət: bahadan ucuza</option>
-        </select>
+        {/* Məhsulların sıralanma seçimini göstərir. */}
+        <ProductSortComponent sortType={sortType} setSortType={setSortType} />
       </div>
 
       {/* Kartlar */}
       <div className="mt-6 grid grid-cols-3 gap-x-6 gap-y-10 max-[1100px]:grid-cols-2 max-[1000px]:mt-4 max-[1000px]:gap-x-3 max-[1000px]:gap-y-8">
-        {products.map((item, i) => (
-          <FeaturedCardComponent pathname={pathname} key={i} item={item} />
-        ))}
+        {isLoading ? (
+          Array.from({ length: 6 }).map((_, index) => (
+            <ProductCardSkeletonComponent key={index} />
+          ))
+        ) : sortedProducts.length > 0 ? (
+          sortedProducts.map((item) => (
+            <FeaturedCardComponent
+              pathname={pathname}
+              key={item.id}
+              item={item}
+            />
+          ))
+        ) : (
+          <p className="col-span-full py-10 text-center text-gray-500">
+            Məhsul tapılmadı.
+          </p>
+        )}
       </div>
     </div>
   );

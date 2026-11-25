@@ -3,9 +3,9 @@ import { StaticImageData } from "next/image";
 export type LinkType = {
   slug?: string;
   title: string;
-  children?: LinkType[]
+  showInNavbar?: boolean;
+  children?: LinkType[];
 };
-
 
 // Main section SLIDERI 
 export type HeroSlide = {
@@ -23,8 +23,6 @@ export type HeroSlide = {
   accent?: string; // başlıq rəngi
   note?: string; // alt haşiyə mətni
 };
-
-// Ana səhifədə "Bütün məhsulları kəşf et"-sectionu üçün məlumat tipi
 export type ProductCategoryType = {
   id: number;
   title: string;
@@ -32,6 +30,27 @@ export type ProductCategoryType = {
   href: string;
   badge?: string; // məsələn "YENİ"
 };
+//! ESAS
+// Ana səhifədə "category üçün məlumat tipi
+export type NavLinkType = {
+  name: string;
+  slug: string;
+  showInNavbar: boolean;
+  order: number;
+};
+export type CategoryType = {
+  id: number;
+  name: string;
+  slug: string;
+  order: number;
+  imageUrl?: string | StaticImageData | null;
+  showInNavbar: boolean;
+  showInCategorySection: boolean,
+  parentId: number | null;
+  children: CategoryType[];
+};
+//TODO Navbarda istifade ucun iki massivi birlesdirecik. ondan oturu tiperide birlesdiririk
+export type NavigationType = NavLinkType | CategoryType;
 // Ana səhifədə "Yeni məhsullar"-sectionu üçün məlumat tipi
 // Məhsulun məlumatlarını müəyyən edən tip
 export type ProductType = {
@@ -44,8 +63,14 @@ export type ProductType = {
   oldPrice?: number;
   imgUrls: StaticImageData[];
   category: string;
+  createdAt?: string;
 };
-
+// Məhsulun məlumatlarını müəyyən edən tip
+export type ProductImageType = {
+  id: number;
+  imageUrl: string;
+};
+//! ESAS bura qeder
 // Kartın məlumatlarını və görünüş variantını müəyyən edir.
 export type BusinessAreaCardProps = {
   badge: string;

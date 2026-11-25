@@ -27,9 +27,9 @@ export default function BlogLayout({ children }: Props) {
   return (
     <>
       <NavbarSection />
-       <BreadcrumbComponent />
-       <main className="blog-container"> {children}</main>
-       <FooterSection/>
+      <BreadcrumbComponent />
+      <main className="blog-container"> {children}</main>
+      <FooterSection />
     </>
   );
 }
