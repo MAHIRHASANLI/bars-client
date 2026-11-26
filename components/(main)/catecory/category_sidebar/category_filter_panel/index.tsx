@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { links } from "@/components/(main)/navbar/links";
 import { useState } from "react";
 import FormPriceRangeFilterComponent from "../form_price_range_filter";
 import { PriceRange } from "@/sections/(main)/category/category_campaign";
+import { categoryDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
+import { generateCategoryUrl } from "@/utils/generate_category_url";
 
 type CategoryFilterPanelProps = {
   isFilterOpen: boolean;
   setIsFilterOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  currentCategory: (typeof links)[number];
+  currentCategory: (typeof categoryDatas)[number];
   setPriceRange: React.Dispatch<React.SetStateAction<PriceRange>>
 };
 
@@ -63,7 +64,7 @@ const CategoryFilterPanelComponent = ({
             onClick={() => setIsCategoryOpen((prev) => !prev)}
             className="flex w-full cursor-pointer items-center gap-2 text-left text-xl text-black max-[1000px]:text-lg"
           >
-            {currentCategory.title}
+            {currentCategory.name}
 
             <svg
               width="14"
@@ -82,14 +83,14 @@ const CategoryFilterPanelComponent = ({
 
           {isCategoryOpen && (
             <ul className="mt-3 flex flex-col gap-3 pl-7 max-[1000px]:pl-4">
-              {categoryItems.map(({ title, slug = "" }) => (
-                <li key={slug}>
+              {categoryItems.map((child) => (
+                <li key={child.slug}>
                   <Link
-                    href={slug}
+                    href={generateCategoryUrl(currentCategory,child) }
                     onClick={() => setIsFilterOpen(false)}
                     className="text-base text-black hover:text-(--logo-color)"
                   >
-                    {title}
+                    {child.name}
                   </Link>
                 </li>
               ))}

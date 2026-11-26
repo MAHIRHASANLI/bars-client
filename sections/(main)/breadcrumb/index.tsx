@@ -32,6 +32,7 @@ const breadcrumbItems = paths
     };
   })
   .filter((item) => item !== null);
+//  if (breadcrumbItems.length === 0) return null;
   return (
     <nav
       aria-label="Breadcrumb"

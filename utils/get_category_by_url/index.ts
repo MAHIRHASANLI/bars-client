@@ -8,7 +8,7 @@ export const getCategoryByUrl = (
   const normalizedPath = pathname.replace(/^\/|\/$/g, "");
 
   for (const category of categoryDatas) {
-    const categoryUrl = `category/${category.slug}`;
+    const categoryUrl = category.slug;
 
     if (normalizedPath === categoryUrl) {
       return category;

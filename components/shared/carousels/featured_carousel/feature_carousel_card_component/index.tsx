@@ -6,13 +6,7 @@ import Image from "next/image";
 import BtnBasketIconComponent from "../../../buttons/btn_basket";
 import { truncateLines } from "@/utils/truncate_lines";
 
-const FeaturedCardComponent = ({
-  pathname,
-  item,
-}: {
-  pathname?: string | undefined;
-  item: ProductType;
-}) => {
+const FeaturedCardComponent = ({ item }: { item: ProductType }) => {
   //TODO Endirimin olub-olmadığını yoxlayırıq.
   const hasDiscount =
     typeof item.oldPrice === "number" && item.oldPrice > item.price;
@@ -21,7 +15,8 @@ const FeaturedCardComponent = ({
   const savedAmount = hasDiscount ? item.oldPrice! - item.price : 0;
 
   //TODO Məhsul detail səhifəsinin URL-i
- 
+  const productSlug =`/product/${item.category}/${item.slug}`
+console.log("itemP ", productSlug)
   return (
     <div className="relative flex h-full min-h-98 flex-col items-center bg-white px-0 py-4 duration-300 max-[800px]:min-h-0">
       <div className="relative py-6 max-[800px]:py-4">
@@ -80,7 +75,9 @@ const FeaturedCardComponent = ({
 
         {/* Almaq düyməsi */}
         <div className="mt-7 w-full text-center max-[800px]:mt-4">
-          <PrimaryButton href={`${item.category}/${item.id}`}>Baxmaq</PrimaryButton>
+          <PrimaryButton href={productSlug}>
+            Baxmaq
+          </PrimaryButton>
         </div>
       </div>
 

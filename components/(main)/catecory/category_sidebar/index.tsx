@@ -1,15 +1,15 @@
-"use client";
-
 import { useState } from "react";
-import { usePathname } from "next/navigation";
 import CategoryFilterPanelComponent from "./category_filter_panel";
 import { PriceRange } from "@/sections/(main)/category/category_campaign";
 import { categoryDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 
- 
-const CategorySidebarComponent = ({ setPriceRange }: {setPriceRange: React.Dispatch<React.SetStateAction<PriceRange>>}) => {
-  const pathname = usePathname();
-  // const [isCategoryOpen, setIsCategoryOpen] = useState(true);
+const CategorySidebarComponent = ({
+  pathname,
+  setPriceRange,
+}: {
+  pathname: string;
+  setPriceRange: React.Dispatch<React.SetStateAction<PriceRange>>;
+}) => {
   const [isFilterOpen, setIsFilterOpen] = useState(false); // yalnız mobile üçün
 
   // Cari kateqoriyanı tapırıq
@@ -18,7 +18,6 @@ const CategorySidebarComponent = ({ setPriceRange }: {setPriceRange: React.Dispa
       link.slug === pathname ||
       link.children?.some((child) => child.slug === pathname),
   );
-
   // Cari kateqoriyanın alt kateqoriyaları
   if (!currentCategory) return null;
 
@@ -49,7 +48,7 @@ const CategorySidebarComponent = ({ setPriceRange }: {setPriceRange: React.Dispa
 
       {/* Desktop-da həmişə görünür. Mobile-da tam ekran panel kimi açılıb-bağlanır */}
       <CategoryFilterPanelComponent
-       setPriceRange={setPriceRange}
+        setPriceRange={setPriceRange}
         isFilterOpen={isFilterOpen}
         setIsFilterOpen={setIsFilterOpen}
         currentCategory={currentCategory}

@@ -11,21 +11,33 @@ import { MdOutlineSecurity } from "react-icons/md";
 import ShareComponent from "@/components/(main)/detail_category/shared_component";
 
 interface Props {
-  productId: string;
-  categoryPathname?: string;
+  params: Promise<{
+    slug: string[];
+  }>;
 }
 
-const ProductDetailSection = ({ productId, categoryPathname }: Props) => {
-  const product = productDatas.find((item) => item.id.toString() === productId);
+const ProductDetailSection = async ({ params }: Props) => {
+  // URL-dən gələn slug massivini əldə edirik.
+  const { slug } = await params;
+
+  // Slug massivinin sonuncu elementini məhsul ID-si kimi götürürük.
+  const productSlug = slug[slug.length - 1];
+
+  // Məhsulun kateqoriya yolunu və ID-sini birləşdirərək tam URL yaradırıq.
+  const productUrl = `product/${slug.slice(0, -1).join("/")}/${productSlug}`;
+
+  // Məhsulu adına görə tapırıq.
+  const product = productDatas.find(
+    (item) =>
+      item.slug.trim().toLocaleLowerCase() ===
+      productSlug.trim().toLocaleLowerCase(),
+  );
 
   // Məhsul tapılmadısa 404
   if (!product) notFound();
 
   const hasDiscount =
     typeof product.oldPrice === "number" && product.oldPrice > product.price;
-
-  // Paylaşma üçün tam URL
-  const productUrl = `${process.env.NEXT_PUBLIC_SITE_URL}${categoryPathname}/${product.id}`;
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-10">

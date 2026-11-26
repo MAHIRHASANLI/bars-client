@@ -5,9 +5,10 @@ import { productDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 import ProductSortComponent from "./sort_products";
 import { useState } from "react";
 import ProductCardSkeletonComponent from "@/components/shared/skeletons/skeleton_feature_carousel_card";
+import { notFound } from "next/navigation";
 
 type Props = {
-  pathname?: string;
+  pathname: string;
   query?: string;
   priceRange?: {
     min: number | null;
@@ -17,47 +18,48 @@ type Props = {
 
 const CategoryProductsComponent = ({ pathname, query, priceRange }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
-
   // Seçilmiş sıralama növünü idarə edir.
   const [sortType, setSortType] = useState("popular");
-
+  
   // Məhsulları axtarışa, kateqoriyaya və qiymətə görə süzürük.
-  const filteredProducts = productDatas.filter((p) => {
+  const filteredProducts = productDatas.filter((product) => {
+    // Kateqoriya rejimi
+    if (pathname) {
+      
+      const matchesCategory =
+        product.category === pathname || product.category.includes(pathname);
+  
+      if (!matchesCategory) return false;
+    } 
     // Axtarış rejimi
     if (query) {
       const search = query.toLowerCase();
 
       const matchesSearch =
-        p.title.toLowerCase().includes(search) ||
-        p.subtitle.toLowerCase().includes(search) ||
-        p.description?.toLowerCase().includes(search);
+       product.title.toLowerCase().includes(search) ||
+       product.subtitle.toLowerCase().includes(search) ||
+       product.description?.toLowerCase().includes(search);
 
       if (!matchesSearch) return false;
     }
 
-    // Kateqoriya rejimi
-    if (pathname) {
-      const matchesCategory =
-        p.category === pathname || p.category.startsWith(`${pathname}/`);
-
-      if (!matchesCategory) return false;
-    } else if (!query) {
-      return false;
-    }
+    // else if (!query) {
+    //   return false;
+    // }
 
     // Minimum qiymət yoxlanışı
-    if (priceRange?.min != null && p.price < priceRange.min) {
+    if (priceRange?.min != null && product.price < priceRange.min) {
       return false;
     }
 
     // Maksimum qiymət yoxlanışı
-    if (priceRange?.max != null && p.price > priceRange.max) {
+    if (priceRange?.max != null && product.price > priceRange.max) {
       return false;
     }
 
     return true;
   });
-
+if(!filteredProducts) notFound();
   // Süzülmüş məhsulları seçilmiş növə görə sıralayırıq.
   const sortedProducts = [...filteredProducts].sort((a, b) => {
     switch (sortType) {
@@ -93,7 +95,6 @@ const CategoryProductsComponent = ({ pathname, query, priceRange }: Props) => {
         ) : sortedProducts.length > 0 ? (
           sortedProducts.map((item) => (
             <FeaturedCardComponent
-              pathname={pathname}
               key={item.id}
               item={item}
             />

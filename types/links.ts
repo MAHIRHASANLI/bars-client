@@ -57,6 +57,7 @@ export type ProductType = {
   id: number;
   badge?: string;
   title: string;
+  slug:string;
   subtitle: string;
   description?  : string; // Ətraflı məhsul təsviri
   price: number;

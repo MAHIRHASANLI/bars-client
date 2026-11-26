@@ -4,9 +4,9 @@ import CategoryCampaignComponent from "../category_campaign";
 import { getCategoryByUrl } from "@/utils/get_category_by_url";
 
 const ContentCategorySection = ({ pathname }: { pathname: string }) => {
+
   const category = getCategoryByUrl(pathname);
   if (!category) notFound();
-
   return (
     <section className="py-8 max-[1000px]:pt-6">
       {/* SEHIFE BASLIQI H1 TEQI */}

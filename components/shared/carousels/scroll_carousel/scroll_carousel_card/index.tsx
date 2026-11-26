@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { CategoryType } from "@/types/links";
 import { truncateLines } from "@/utils/truncate_lines";
-// import { truncateLines } from "@/utils/truncate_lines";
 
 type Props = {
   item: CategoryType;
@@ -12,9 +11,10 @@ type Props = {
 const ScrollCarouselItemComponent = ({ item }: Props) => {
   const { slug, imageUrl, name } = item;
   const badge = "yeni";
+  const categorySlug = `/category/${slug}`;
   return (
     <Link
-      href={slug}
+      href={categorySlug}
       className=" transition-ease duration-300 group flex flex-row items-end justify-start gap-2 rounded-lg py-2 px-2 pr-6 text-left hover:bg-[rgba(0,0,0,0.04)] max-[800px]:w-44"
     >
       <div className="relative h-18 w-24 shrink-0 max-[800px]:h-14 max-[800px]:w-18">
