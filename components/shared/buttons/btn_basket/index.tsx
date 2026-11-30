@@ -19,6 +19,7 @@ const BtnBasketIconComponent = ({ product }: { product: ProductType }) => {
   );
 
   //! ZUSTAND: SƏBƏTƏ MƏHSUL ƏLAVƏ ETMƏK
+  // const addBasketItem = useBasketStore.getState().addBasketItem;
   const addBasketItem = useBasketStore((store) => store.addBasketItem);
   //! MƏHSULU SƏBƏTƏ ƏLAVƏ ETMƏK
   const handleAdBasket = async () => {

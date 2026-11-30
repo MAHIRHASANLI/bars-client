@@ -16,7 +16,6 @@ const FeaturedCardComponent = ({ item }: { item: ProductType }) => {
 
   //TODO Məhsul detail səhifəsinin URL-i
   const productSlug =`/product/${item.category}/${item.slug}`
-console.log("itemP ", productSlug)
   return (
     <div className="relative flex h-full min-h-98 flex-col items-center bg-white px-0 py-4 duration-300 max-[800px]:min-h-0">
       <div className="relative py-6 max-[800px]:py-4">
@@ -82,7 +81,7 @@ console.log("itemP ", productSlug)
       </div>
 
       <div className="absolute right-2 top-2 z-10 flex items-start gap-3">
-        <LikeButtonComponent />
+        <LikeButtonComponent item={item}/>
         <BtnBasketIconComponent product={item} />
       </div>
     </div>

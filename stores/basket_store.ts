@@ -1,7 +1,7 @@
 
-import { StaticImageData } from "next/image";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { StaticImageData } from "next/image";
 
 //* SƏBƏTDƏKİ MƏHSULUN TYPE-I
 export type CartItemType = {
@@ -15,6 +15,7 @@ export type CartItemType = {
   category: string;
   quantity: number;
 };
+
 
 //* TƏKLİF OLUNAN MƏHSULUN TYPE-I (quantity olmadan)
 export type CartSuggestionType = Omit<CartItemType, "quantity">;

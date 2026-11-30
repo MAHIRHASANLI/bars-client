@@ -1,40 +1,43 @@
 "use client";
 
-import { useState } from "react";
 import { CiHeart } from "react-icons/ci";
 import { IoMdHeart } from "react-icons/io";
 import { showToast } from "../../toast";
+import { FavoriteItemType, useFavoritesStore } from "@/stores/favorites_store";
 
-const LikeButtonComponent = () => {
-  const [isLiked, setIsLiked] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+const LikeButtonComponent = ({ item }: { item: FavoriteItemType }) => {
+  // Zustand store-dan seçilmiş məhsulları və əlavə/silmə funksiyasını götürürük
+  const favoritesDatas = useFavoritesStore(
+    (state) => state.favoritesDatas
+  );
 
-const handleLike = async () => {
-  if (isLoading) return;
+  const addFavoriteItem = useFavoritesStore(
+    (state) => state.addFavoriteItem
+  );
 
-  setIsLoading(true);
+  // Məhsulun seçilmişlər siyahısında olub-olmadığını yoxlayırıq
+  const isLiked = favoritesDatas.some(
+    (favorite) => favorite.id === item.id
+  );
 
-  try {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    const nextLiked = !isLiked;
-    setIsLiked(nextLiked);
+  // Məhsulu seçilmişlərə əlavə edir və ya siyahıdan çıxarır
+  const handleLike = () => {
+    addFavoriteItem(item);
 
     showToast(
-      nextLiked
-        ? "Məhsul bəyənilənlər siyahısına əlavə edildi."
-        : "Məhsul bəyənilənlər siyahısından çıxarıldı."
+      isLiked
+        ? "Məhsul seçilmişlər siyahısından çıxarıldı."
+        : "Məhsul seçilmişlər siyahısına əlavə edildi.",
+      ""
     );
-  } finally {
-    setIsLoading(false);
-  }
-};
+  };
+
   return (
     <button
       type="button"
-      disabled={isLoading}
-      onClick={handleLike}  
+      onClick={handleLike}
       aria-label={isLiked ? "Bəyənməni geri götür" : "Bəyən"}
+      aria-pressed={isLiked}
     >
       {isLiked ? (
         <IoMdHeart className="size-6 max-[1000px]:size-4 text-(--logo-color) cursor-pointer transition-colors duration-200" />

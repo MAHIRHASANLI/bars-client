@@ -42,6 +42,7 @@ const suggestedItems: ProductType[] = [
     id: 1,
     badge: "ENDİRİMLİ",
     title: "Qaz tənzimləyicisi",
+    slug: "qaz-tenzimleyicisi",
     subtitle: "Qaz təzyiqinin sabit saxlanılması üçün.",
     price: 85,
     oldPrice: 110,
@@ -50,8 +51,8 @@ const suggestedItems: ProductType[] = [
   },
   {
     id: 2,
-    badge: "",
     title: "Qaz filtri DN50",
+    slug: "qaz-filtri-dn50",
     subtitle: "Qaz xəttində mexaniki hissəciklərin təmizlənməsi üçün.",
     price: 145,
     imgUrls: [img],
@@ -61,6 +62,7 @@ const suggestedItems: ProductType[] = [
     id: 3,
     badge: "ENDİRİMLİ",
     title: "Elektromaqnit klapan",
+    slug: "elektromaqnit-klapan",
     subtitle: "Qaz axınının avtomatik idarə olunması üçün.",
     price: 120,
     oldPrice: 150,
@@ -69,8 +71,8 @@ const suggestedItems: ProductType[] = [
   },
   {
     id: 4,
-    badge: "",
     title: "Qaz detektoru",
+    slug: "qaz-detektoru",
     subtitle: "Qaz sızmasının aşkarlanması üçün təhlükəsizlik cihazı.",
     price: 55,
     imgUrls: [img],
@@ -78,8 +80,8 @@ const suggestedItems: ProductType[] = [
   },
   {
     id: 5,
-    badge: "",
     title: "Su sayğacı",
+    slug: "su-saygaci",
     subtitle: "Su sərfiyyatının dəqiq ölçülməsi üçün.",
     price: 45,
     imgUrls: [img],
@@ -89,6 +91,7 @@ const suggestedItems: ProductType[] = [
     id: 6,
     badge: "ENDİRİMLİ",
     title: "Qaz korrektoru",
+    slug: "qaz-korrektoru",
     subtitle: "Qaz həcminin temperatur və təzyiqə görə korreksiyası.",
     price: 650,
     oldPrice: 720,
@@ -97,8 +100,8 @@ const suggestedItems: ProductType[] = [
   },
   {
     id: 7,
-    badge: "",
     title: "Qaz sayğacı",
+    slug: "qaz-saygaci",
     subtitle: "Qaz sərfiyyatının ölçülməsi üçün sənaye tipli sayğac.",
     price: 280,
     imgUrls: [img],
@@ -106,8 +109,8 @@ const suggestedItems: ProductType[] = [
   },
   {
     id: 8,
-    badge: "",
     title: "Flanş DN80",
+    slug: "flans-dn80",
     subtitle: "Boru xətlərində birləşmələrin təmin edilməsi üçün.",
     price: 35,
     imgUrls: [img],
@@ -117,6 +120,7 @@ const suggestedItems: ProductType[] = [
     id: 9,
     badge: "ENDİRİMLİ",
     title: "Qaz klapanı",
+    slug: "qaz-klapani",
     subtitle: "Qaz xəttində axının idarə olunması üçün.",
     price: 95,
     oldPrice: 115,
@@ -125,8 +129,8 @@ const suggestedItems: ProductType[] = [
   },
   {
     id: 10,
-    badge: "",
     title: "Qaz təzyiq sensoru",
+    slug: "qaz-tezyiq-sensoru",
     subtitle: "Qaz sistemlərində təzyiqin ölçülməsi və nəzarəti üçün.",
     price: 175,
     imgUrls: [img],
@@ -228,7 +232,7 @@ const BasketModalComponent = ({
 
                     <div className="mt-2 flex items-center justify-center gap-10 max-[500px]:mt-1 max-[500px]:gap-5">
                       {/* FUNKSİONALLIQ: favoritlərə əlavə etmə (ürək) funksiyasını bura yazın */}
-                      <LikeButtonComponent />
+                      <LikeButtonComponent item={item}/>
 
                       {/* FUNKSİONALLIQ: məhsulu səbətdən silmə (zibil qutusu) funksiyasını bura yazın */}
                       <button

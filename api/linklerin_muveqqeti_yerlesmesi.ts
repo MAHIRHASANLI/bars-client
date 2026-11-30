@@ -673,6 +673,12 @@ export const navLinkDatas: NavLinkType[] = [
     showInNavbar: true,
     order: 200,
   },
+    {
+    name: "Seçilmişlər",
+    slug: "/favorites",
+    showInNavbar: false,
+    order: 200,
+  },
   {
     name: "Filiallar",
     slug: "/branches",

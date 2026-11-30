@@ -3,7 +3,6 @@
 import { FiHome, FiChevronRight } from "react-icons/fi";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { getCategoryByUrl } from "@/utils/get_category_by_url";
 import { getNavigationBySlug } from "@/utils/get_navigation_by_slug";
 
 const BreadcrumbSection = () => {
