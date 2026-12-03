@@ -73,7 +73,7 @@ const FeaturedCardComponent = ({ item }: { item: ProductType }) => {
         </div>
 
         {/* Almaq düyməsi */}
-        <div className="mt-7 w-full text-center max-[800px]:mt-4">
+        <div className="mt-7 w-full text-center max-[800px]:mt-4 max-w-46 m-auto">
           <PrimaryButton href={productSlug}>
             Baxmaq
           </PrimaryButton>

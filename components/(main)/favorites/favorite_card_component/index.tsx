@@ -1,12 +1,11 @@
 import PrimaryButton from "@/components/shared/buttons/primary_button";
 import { showToast } from "@/components/shared/toast";
 import { useBasketStore } from "@/stores/basket_store";
-import { FavoriteItemType } from "@/stores/favorites_store";
+import { FavoriteItemType, useFavoritesStore } from "@/stores/favorites_store";
 import { formatPrice } from "@/utils/format_price_component";
 import { truncateLines } from "@/utils/truncate_lines";
 import Image from "next/image";
 import { MdDeleteOutline } from "react-icons/md";
-import DeleteFavoriteComponent from "../delete_favorite_component";
 
 const FavoriteProductCardComponent = ({
   cardItem,
@@ -21,8 +20,11 @@ const FavoriteProductCardComponent = ({
   const savedAmount = hasDiscount ? cardItem.oldPrice! - cardItem.price : 0;
 
   //TODO Məhsulu Secilmislerden sil
-  function handleRemoveFavorite(){
- 
+  function handleRemoveFavorite() {
+    // if (confirm("Məhsul seçilmişlərdən silinsin?")) {
+      // Silmə əməliyyatını həyata keçiirirk
+      useFavoritesStore.getState().removeFavoriteItem(cardItem.id);
+    // }
   }
   // TODO Mehsulu sebete elave et
   const addBasketItem = useBasketStore((store) => store.addBasketItem);
@@ -31,10 +33,10 @@ const FavoriteProductCardComponent = ({
     const isInBasket = basketDatas.find(
       (basketItem) => basketItem.id === cardItem.id,
     );
-    if (isInBasket) showToast("Məhsul seçilmişlər siyahısına əlavə edilib");
+    if (isInBasket) showToast("Məhsul səbətə əlavə edilib", undefined, "error");
     else {
       addBasketItem(cardItem);
-      showToast("Məhsul seçilmişlər siyahısına əlavə edildi");
+      showToast("Məhsul səbətə əlavə edildi", undefined, "success");
     }
   }
   return (
@@ -94,14 +96,17 @@ const FavoriteProductCardComponent = ({
         </div>
 
         {/* Almaq ve sebete düyməsi */}
-        <div className="mt-7 w-full text-center max-[800px]:mt-4">
+        <div className="mt-7 w-full text-center max-[800px]:mt-4 max-w-46 m-auto">
           <PrimaryButton type="button" onClick={handleAddBasket}>
             Səbətə
           </PrimaryButton>
         </div>
       </div>
 
-      <button onClick={handleRemoveFavorite} className="absolute right-2 top-2 z-10 flex items-start gap-3  text-(--secondary-color) hover:text-(--logo-color) transition-2 cursor-pointer ">
+      <button
+        onClick={handleRemoveFavorite}
+        className="absolute right-2 top-2 z-10 flex items-start gap-3  text-(--secondary-color) hover:text-(--logo-color) transition-2 cursor-pointer "
+      >
         <MdDeleteOutline size="20" />
       </button>
     </div>

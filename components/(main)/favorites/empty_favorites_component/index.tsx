@@ -11,8 +11,9 @@ const EmptyFavoritesComponent = () => {
         className="mb-6"
         align="center"
       />
-
-      <PrimaryButton href="/" >Alış-verişə keçin</PrimaryButton>
+      <div className="max-w-54">
+        <PrimaryButton href="/">Məhsullara baxın</PrimaryButton>
+      </div>
     </div>
   );
 };

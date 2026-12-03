@@ -7,29 +7,23 @@ import { FavoriteItemType, useFavoritesStore } from "@/stores/favorites_store";
 
 const LikeButtonComponent = ({ item }: { item: FavoriteItemType }) => {
   // Zustand store-dan seçilmiş məhsulları və əlavə/silmə funksiyasını götürürük
-  const favoritesDatas = useFavoritesStore(
-    (state) => state.favoritesDatas
-  );
+  const favoritesDatas = useFavoritesStore((state) => state.favoritesDatas);
 
-  const addFavoriteItem = useFavoritesStore(
-    (state) => state.addFavoriteItem
-  );
+  const addFavoriteItem = useFavoritesStore((state) => state.addFavoriteItem);
 
   // Məhsulun seçilmişlər siyahısında olub-olmadığını yoxlayırıq
-  const isLiked = favoritesDatas.some(
-    (favorite) => favorite.id === item.id
-  );
+  const isLiked = favoritesDatas.some((favorite) => favorite.id === item.id);
 
   // Məhsulu seçilmişlərə əlavə edir və ya siyahıdan çıxarır
   const handleLike = () => {
     addFavoriteItem(item);
-
-    showToast(
-      isLiked
-        ? "Məhsul seçilmişlər siyahısından çıxarıldı."
-        : "Məhsul seçilmişlər siyahısına əlavə edildi.",
-      ""
-    );
+    if (!isLiked) {
+      showToast(
+        "Məhsul seçilmişlər siyahısına əlavə edildi",
+        "Seçilmişlər səhifəsinə baxmaq üçün <a href=\"/favorites\" class=\"underline\">bura</a> klikləyin",
+        "success",
+      );
+    } else showToast("Məhsul seçilmişlər siyahısından çıxarıldı.");
   };
 
   return (

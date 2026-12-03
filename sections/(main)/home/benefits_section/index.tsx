@@ -15,8 +15,8 @@ const BenefitsSection = () => {
             <div className="flex p-2 items-center justify-center rounded-xl bg-(--logo-color)/10 text-(--logo-color)">
               <Icon size={48} />
             </div>
-            <div className="text-center">
-              <SubheadingComponent title={title} description={description} />
+            <div>
+              <SubheadingComponent title={title} description={description} align="center"/>
             </div>
 
             <ContactServiceLinkComp content="Ətraflı >" href={href} />

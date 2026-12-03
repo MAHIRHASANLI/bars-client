@@ -1,8 +1,5 @@
-import FvoritesSection from '@/sections/(main)/favorites'
-import React from 'react'
+import FvoritesSection from "@/sections/(main)/favorites";
 
-const FavoritesContainer = () => {
-  return <FvoritesSection/>
-}
+const FavoritesContainer = () => <FvoritesSection />;
 
-export default FavoritesContainer
+export default FavoritesContainer;
