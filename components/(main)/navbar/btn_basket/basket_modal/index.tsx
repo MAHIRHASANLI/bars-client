@@ -232,7 +232,7 @@ const BasketModalComponent = ({
 
                     <div className="mt-2 flex items-center justify-center gap-10 max-[500px]:mt-1 max-[500px]:gap-5">
                       {/* FUNKSİONALLIQ: favoritlərə əlavə etmə (ürək) funksiyasını bura yazın */}
-                      <LikeButtonComponent item={item}/>
+                      {item && <LikeButtonComponent item={item} />}
 
                       {/* FUNKSİONALLIQ: məhsulu səbətdən silmə (zibil qutusu) funksiyasını bura yazın */}
                       <button

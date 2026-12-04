@@ -65,6 +65,8 @@ export type ProductType = {
   imgUrls: StaticImageData[];
   category: string;
   createdAt?: string;
+  metaTitle?: string;
+  metaDescription?: string;
 };
 // Məhsulun məlumatlarını müəyyən edən tip
 export type ProductImageType = {

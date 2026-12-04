@@ -51,7 +51,7 @@ const StickyBasketBarComponent = ({
           <PrimaryButton onClick={handleAddBasket} type="button">
             Səbətə
           </PrimaryButton>
-          <SecondaryButton type="button">1 kliklə al</SecondaryButton>
+          <SecondaryButton type="button" >İndi al</SecondaryButton>
         </div>
       </div>
     </div>

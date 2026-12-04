@@ -78,7 +78,7 @@ const ProductDetailSection = async ({ params }: Props) => {
 
           {/* Seçilmişlər */}
           <div className="flex items-center gap-2 text-sm text-gray-600">
-            <LikeButtonComponent />
+            <LikeButtonComponent item={product} />
             Seçilmişlərə at
           </div>
 

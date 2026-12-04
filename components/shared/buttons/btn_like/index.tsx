@@ -5,17 +5,18 @@ import { IoMdHeart } from "react-icons/io";
 import { showToast } from "../../toast";
 import { FavoriteItemType, useFavoritesStore } from "@/stores/favorites_store";
 
-const LikeButtonComponent = ({ item }: { item: FavoriteItemType }) => {
+const LikeButtonComponent = ({ item }: { item?: FavoriteItemType }) => {
   // Zustand store-dan seçilmiş məhsulları və əlavə/silmə funksiyasını götürürük
   const favoritesDatas = useFavoritesStore((state) => state.favoritesDatas);
 
   const addFavoriteItem = useFavoritesStore((state) => state.addFavoriteItem);
 
   // Məhsulun seçilmişlər siyahısında olub-olmadığını yoxlayırıq
-  const isLiked = favoritesDatas.some((favorite) => favorite.id === item.id);
+  const isLiked = item && favoritesDatas.some((favorite) => favorite.id === item.id);
 
   // Məhsulu seçilmişlərə əlavə edir və ya siyahıdan çıxarır
   const handleLike = () => {
+    if (!item) return;
     addFavoriteItem(item);
     if (!isLiked) {
       showToast(
