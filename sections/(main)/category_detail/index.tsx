@@ -67,7 +67,7 @@ const ProductDetailSection = async ({ params }: Props) => {
                 {product.badge}
               </span>
             )}
-            <h1 className="line-clamp-1 text-3xl font-bold leading-tight lg:text-4xl">
+            <h1 className="text-3xl font-bold leading-tight lg:text-4xl">
               {product.title}
             </h1>
             <p className="line-clamp-2 text-base text-gray-600">

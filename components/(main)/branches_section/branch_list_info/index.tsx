@@ -1,7 +1,8 @@
+import { StoreType } from "@/types/links";
 import React from "react";
 
-const InfoComponent = ({ store, placeUrl }:{ store: any; placeUrl: string }) => {
-    const link = "font-semibold text-[#0071e3] no-underline hover:underline ";
+const InfoComponent = ({ store, placeUrl }:{ store: StoreType; placeUrl: string }) => {
+    const link = "font-semibold text-(--logo-color) no-underline hover:underline ";
 
   return (
     <div>

@@ -52,19 +52,46 @@ export type CategoryType = {
 //TODO Navbarda istifade ucun iki massivi birlesdirecik. ondan oturu tiperide birlesdiririk
 export type NavigationType = NavLinkType | CategoryType;
 // Ana səhifədə "Yeni məhsullar"-sectionu üçün məlumat tipi
+export type ProductBrandType = {
+  id: number;
+  name: string;
+  logoUrl?: string;
+  websiteUrl?: string;
+
+  isActive: boolean;
+  order: number;
+
+  createdAt: string;
+  updatedAt?: string;
+};
 // Məhsulun məlumatlarını müəyyən edən tip
 export type ProductType = {
   id: number;
-  badge?: string;
+
   title: string;
-  slug:string;
   subtitle: string;
-  description?  : string; // Ətraflı məhsul təsviri
+  slug: string;
+  description?: string;
+
   price: number;
-  oldPrice?: number;
-  imgUrls: StaticImageData[];
-  category: string;
-  createdAt?: string;
+  discountPrice?: number;
+  stockQuantity: number;
+
+  badge?: string;
+
+  isPublished: boolean;
+  order: number;
+
+  brandId?: number;
+  brand?: ProductBrandType;
+
+  categoryId: number;
+  productCategory: ProductCategoryType;
+
+  // productImages: ProductImageType[];
+imgUrls : ProductImageType[];
+  createdAt: string;
+
   metaTitle?: string;
   metaDescription?: string;
 };

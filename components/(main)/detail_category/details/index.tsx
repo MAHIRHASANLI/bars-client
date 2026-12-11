@@ -1,5 +1,4 @@
 import { ProductType } from "@/types/links";
-import React from "react";
 
 const DetailsComponent = ({ product }: { product: ProductType }) => {
   return (

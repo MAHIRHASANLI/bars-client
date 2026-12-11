@@ -1,0 +1,121 @@
+"use client";
+
+import SearchInputComponent from "@/components/(main)/navbar/search_input";
+import { Outfit } from "next/font/google";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { HiOutlineBars3BottomLeft, HiOutlineBell, HiOutlineChevronDown } from "react-icons/hi2";
+import img from "@/images/mahir .png"
+const outfit = Outfit({ subsets: ["latin"] });
+
+const userLinks = [
+  { name: "Hesab parametrləri", path: "/profile" },
+  { name: "Çıxış et", path: "/signin" },
+];
+const buttonClass =
+  "relative flex size-10 cursor-pointer shrink-0 items-center justify-center rounded-xl border border-[#e4e7ec] text-[#667085] shadow-sm hover:bg-gray-100 dark:border-gray-800 dark:text-gray-400 dark:hover:bg-gray-800";
+
+const menuClass =
+  "absolute right-0 top-full mt-3 w-60 rounded-2xl border border-[#e4e7ec] bg-white p-3 text-sm shadow-lg dark:border-gray-800 dark:bg-gray-900";
+
+export default function NavbarComponent({
+  onToggleSidebar,
+}: {
+  onToggleSidebar?: () => void;
+}) {
+  const [openMenu, setOpenMenu] = useState<"bell" | "user" | null>(null);
+  const [hasNew, setHasNew] = useState(true);
+
+  const toggle = (menu: "bell" | "user") =>
+    setOpenMenu(openMenu === menu ? null : menu);
+
+  // Escape menyunu bağlayır
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenMenu(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  return (
+    <header
+      className={`${outfit.className} sticky top-0 z-50 flex h-16 w-full shrink-0 items-center gap-2 border-b border-[#e4e7ec] bg-white px-3 sm:gap-4 lg:h-[77px] lg:px-6 dark:border-gray-800 dark:bg-gray-900`}
+    >
+      <button
+        type="button"
+        onClick={onToggleSidebar}
+        aria-label="Toggle sidebar"
+        className={buttonClass}
+      >
+        <HiOutlineBars3BottomLeft size={20} />
+      </button>
+
+      {/* Axtarış qalan yeri tutur, mobildə daralır */}
+      <div className="min-w-0 max-w-[430px] flex-1">
+        <SearchInputComponent />
+      </div>
+
+      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="relative">
+          <button
+            type="button"
+            aria-label="Notifications"
+            onClick={() => {
+              toggle("bell");
+              setHasNew(false);
+            }}
+            className={buttonClass}
+          >
+            <HiOutlineBell size={20} />
+            {hasNew && (
+              <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-[#fd853a]" />
+            )}
+          </button>
+          {openMenu === "bell" && (
+            <div className={`${menuClass} text-[#667085]`}>Bildirişlər yoxdur</div>
+          )}
+        </div>
+
+        <div className="relative">
+          <button
+            type="button"
+            aria-label="User menu"
+            aria-expanded={openMenu === "user"}
+            onClick={() => toggle("user")}
+            className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#344054] dark:text-gray-300"
+          >
+            <Image
+              src={img}
+              alt="User"
+              width={44}
+              height={44}
+              className="size-10 rounded-xl object-cover lg:size-10"
+            />
+            <span className="hidden sm:block">Super Admin</span>
+            <HiOutlineChevronDown
+              size={18}
+              className={`hidden sm:block ${openMenu === "user" ? "rotate-180" : ""}`}
+            />
+          </button>
+          {openMenu === "user" && (
+            <ul className={menuClass}>
+              {userLinks.map((link) => (
+                <li key={link.name}>
+                  <Link
+                    href={link.path}
+                    onClick={() => setOpenMenu(null)}
+                    className="block rounded-lg px-3 py-2 text-[#344054] hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

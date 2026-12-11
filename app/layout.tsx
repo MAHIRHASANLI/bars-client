@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 import { Inter } from "next/font/google";
 
+
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
+ 
 export const metadata: Metadata = {
   title: "BARS",
   description: "BARS - Business Analytics Reporting System",

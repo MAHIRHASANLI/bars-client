@@ -15,7 +15,10 @@ const paths = pathname.split("/").filter(Boolean);
 
 const breadcrumbItems = paths
   .map((_, index) => {
-    const href = `/${paths.slice(0, index + 1).join("/")}`;
+    let href = `/${paths.slice(0, index + 1).join("/")}`;
+
+    // Product sözünü category ilə əvəz et
+    href = href.replace(/^\/product\//, "/category/");
 
     const item = getNavigationBySlug(
       href.startsWith("/category/")

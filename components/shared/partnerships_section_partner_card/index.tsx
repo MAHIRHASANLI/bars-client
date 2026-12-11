@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const PartnershipsCardItem = ({ item }: { item: PartnerType }) => {
   return (
-    <article className="group relative aspect-350/408 h-full w-full cursor-pointer overflow-hidden rounded-3xl bg-[#1d1d1f]">
+    <article className="cursor-grab group relative aspect-350/408 h-full w-full overflow-hidden rounded-3xl bg-[#1d1d1f]">
       {/* Fon: eyni şəkil, yumşaq blur, canlı rənglər */}
       <Image
         src={item.imgUrl}

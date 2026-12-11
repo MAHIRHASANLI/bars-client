@@ -1,7 +1,7 @@
 import FeaturedCarouselComponent from "@/components/shared/carousels/featured_carousel/feature_carousel_component";
 import ProductCardComponent from "@/components/shared/carousels/featured_carousel/feature_carousel_card_component";
 import SubheadingComponent from "@/components/shared/section_heading_component_h2";
-import { enerjiNProductsDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
+import { enerjiNProductsDatas, productDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 
 const EnerjiNProductsSection = () => {
 
@@ -10,7 +10,7 @@ const EnerjiNProductsSection = () => {
       <SubheadingComponent title="Peşəkar qaz həlləri — ENERJİ-N"/>
 
       <FeaturedCarouselComponent>
-        {enerjiNProductsDatas?.map((item) => (
+        {productDatas?.map((item) => (
           <ProductCardComponent key={item.id} item={item} />
         ))}
       </FeaturedCarouselComponent>

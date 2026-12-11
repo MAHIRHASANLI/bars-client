@@ -13,7 +13,7 @@ const ContentCarouselCardComponent = ({ item }: { item: ProductType }) => {
     ? Math.round((1 - item.price / item.oldPrice!) * 100)
     : 0;
   // Məhsulun linkini yaradır.
-  const productHref = `${item.category}/${item.id}`;
+  const productHref = `product/${item.category}/${item.slug}`;
   return (
     <Link
       href={productHref}

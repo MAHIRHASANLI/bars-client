@@ -11,7 +11,7 @@ const NotFound = () => {
           <p className="text-2xl mb-8 font-semibold tracking-[-0.28px] leading-7">
             Səhifə tapılmadı
           </p>
-          <PrimaryButton href="/">Alış-verişə davam edin</PrimaryButton>
+          <div className="w-60"><PrimaryButton href="/">Alış-verişə davam edin</PrimaryButton></div>
         </div>
       </section>
     </main>

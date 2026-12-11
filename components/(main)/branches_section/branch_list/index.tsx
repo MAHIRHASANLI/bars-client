@@ -122,7 +122,7 @@ function BranchListComponent({ stores, selectedId, onSelect }: Props) {
               <BranchCardComponent
                 key={item.id}
                 store={item}
-                isSelected={item.id === selectedId}
+                // isSelected={item.id === selectedId}
                 onSelect={() => onSelect(item)}
               />
             ))}

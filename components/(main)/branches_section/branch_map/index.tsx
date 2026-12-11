@@ -1,7 +1,6 @@
 import { StoreType } from "@/types/links";
 import InfoComponent from "../branch_list_info";
 
-const linkClass = "font-medium text-[#1a73e8] no-underline hover:underline";
 
 const BranchMapComponent = ({ selected }: { selected: StoreType }) => {
   // iframe və istiqamət üçün yerin adı, yoxdursa ünvan
@@ -35,7 +34,7 @@ const BranchMapComponent = ({ selected }: { selected: StoreType }) => {
             href={directionsUrl}
             target="_blank"
             rel="noreferrer"
-            className={`${linkClass} mt-4 inline-flex items-center gap-1`}
+            className="font-medium text-(--logo-color) no-underline hover:underline mt-4 inline-flex items-center gap-1"
           >
             İstiqamətləri əldə edin
             <svg

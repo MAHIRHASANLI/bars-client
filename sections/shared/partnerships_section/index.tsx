@@ -6,6 +6,7 @@ import ScrollCarouselComponent from "@/components/shared/carousels/scroll_carous
 {
   /*10 Tərəfdaş brendlər */
 }
+
 const PartnershipsSection = () => {
   return (
     <section className="py-8 pb-3 max-[1000px]:py-5">

@@ -67,7 +67,7 @@ const placeUrl =
             aria-expanded={open}
             aria-controls={moreId}
             onClick={() => setOpen((v) => !v)}
-            className="mt-2.5 text-sm hover:underline flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-semibold text-[#0071e3]"
+            className="my-2.5 text-sm hover:underline flex cursor-pointer items-center gap-1 border-0 bg-transparent p-0 font-semibold text-(--logo-color) outline-none"
           >
             {open ? "Daha az" : "Xidmətlərə baxın "}
             <FaAngleDown

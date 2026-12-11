@@ -14,8 +14,7 @@ const ServicesMoreCarouselItem = ({ service }: { service: ServiceType }) => {
   const color = toneClasses[service.tone];
 
   return (
-    <div className="max-w-73 h-44 p-4 rounded-2xl overflow-hidden transition-all max-[1000px]:max-w-full! duration-300 shadow-[0px_2px_8px_0px_rgba(99,99,99,0.125)] hover:shadow-[0px_2px_8px_0px_rgba(99,99,99,0.3)]">
-      <Link href="">
+    <div className="max-w-73 h-44 p-4 cursor-grab rounded-2xl overflow-hidden transition-all max-[1000px]:max-w-full! duration-300 shadow-[0px_2px_8px_0px_rgba(99,99,99,0.125)] hover:shadow-[0px_2px_8px_0px_rgba(99,99,99,0.3)]">
         <div>
           <div>
             <p
@@ -32,7 +31,6 @@ const ServicesMoreCarouselItem = ({ service }: { service: ServiceType }) => {
             ))}
           </h3>
         </div>
-      </Link>
     </div>
   );
 };

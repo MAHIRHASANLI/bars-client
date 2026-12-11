@@ -9,7 +9,7 @@ const BarsProductsSection = () => {
       <SubheadingComponent title="Keyfiyyət BARS ilə başlayır" />
 
       <FeaturedCarouselComponent>
-        { barsProductsDatas?.map((item) => (
+        { productDatas?.map((item) => (
           <FeaturedCardComponent key={item.id} item={item} />
         ))}
       </FeaturedCarouselComponent>

@@ -15,7 +15,8 @@ const FeaturedCardComponent = ({ item }: { item: ProductType }) => {
   const savedAmount = hasDiscount ? item.oldPrice! - item.price : 0;
 
   //TODO Məhsul detail səhifəsinin URL-i
-  const productSlug =`/product/${item.category}/${item.slug}`
+    const productHref = `/product/${item.category}/${item.slug}`;
+
   return (
     <div className="relative flex h-full min-h-98 flex-col items-center bg-white px-0 py-4 duration-300 max-[800px]:min-h-0">
       <div className="relative py-6 max-[800px]:py-4">
@@ -74,7 +75,7 @@ const FeaturedCardComponent = ({ item }: { item: ProductType }) => {
 
         {/* Almaq düyməsi */}
         <div className="mt-7 w-full text-center max-[800px]:mt-4 max-w-46 m-auto">
-          <PrimaryButton href={productSlug}>
+          <PrimaryButton href={productHref}>
             Baxmaq
           </PrimaryButton>
         </div>
