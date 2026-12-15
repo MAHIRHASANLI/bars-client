@@ -271,3 +271,34 @@ section.section {
   }
 }
 /* //? RESPONSIVE DESIGN BİTDİ */
+
+
+/* TODO ADMIN DASHBOARD ANIMASIYASI */
+@keyframes bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-animate,
+  .bar-label-animate {
+    animation: none !important;
+  }
+}
+
+/* TODO sonu */

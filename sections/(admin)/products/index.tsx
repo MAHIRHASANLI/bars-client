@@ -1,5 +1,7 @@
+"use client";
+
 import TableProductsComponent from "@/components/(admin)/products/table";
-import TableContainerComponent from "@/components/(admin)/products/table_container";
+import TableContainerComponent from "@/components/(admin)/common/table_container";
 
 const ProductAdminSection = () => {
   return (
@@ -8,7 +10,7 @@ const ProductAdminSection = () => {
         title="Məhsullar"
         desc="Mövcud məhsulları idarə edin və yeni məhsullar əlavə edin"
       >
-        <TableProductsComponent/>
+        <TableProductsComponent />
       </TableContainerComponent>
     </section>
   );

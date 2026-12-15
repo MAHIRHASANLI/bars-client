@@ -1,4 +1,4 @@
-import { BusinessAreaCardProps, CategoryType, NavigationType, NavLinkType, NewsItem, NewsPostType, PartnerType, ProductCategoryType, ProductType, StoreType } from "@/types/links";
+import { BranchType, BusinessAreaCardProps, CategoryType, NavigationType, NavLinkType, NewsItem, NewsPostType, PartnerType, ProductCategoryType, ProductType, StoreType } from "@/types/links";
 import img from "@/images/saygac-temiri-img.png";
 import { ServiceType } from "@/sections/(main)/home/services_and_more_section";
 
@@ -1117,16 +1117,16 @@ export const allNavigationDatas: NavigationType[] = [
  export const productDatas: ProductType[] = [
   // ───────── YAPIŞDIRICILAR ─────────
   { id: 1,isPublished:true, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",badge: "POPULYAR", title: "Mərmər yapışdırıcısı", slug: "mermer-yapishdiricisi", subtitle: "Mərmər və təbii daş üçün yüksək möhkəmlikli yapışdırıcı.", price: 14.5, imgUrls: [img,img,img], category: "marble-adhesives" },
-  { id: 2, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",badge: "YENİ", title: "Ağ mərmər yapışdırıcısı", slug: "ag-mermer-yapishdiricisi", subtitle: "Açıq rəngli daşlarda iz qoymayan xüsusi tərkib.", price: 18, oldPrice: 21, imgUrls: [img,img,img], category: "marble-adhesives" },
+  { id: 2, isPublished:true,description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",badge: "YENİ", title: "Ağ mərmər yapışdırıcısı", slug: "ag-mermer-yapishdiricisi", subtitle: "Açıq rəngli daşlarda iz qoymayan xüsusi tərkib.", price: 18, oldPrice: 21, imgUrls: [img,img,img], category: "marble-adhesives" },
 
   { id: 3, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",badge: "POPULYAR", title: "Sanitar silikon", slug: "sanitar-silikon", subtitle: "Rütubətə davamlı, göbələk əleyhinə silikon.", price: 6.5, imgUrls: [img,img,img], category: "silicones" },
   { id: 4, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",title: "Neytral silikon", slug: "neytral-silikon", subtitle: "Şüşə və metal səthlər üçün korroziya yaratmayan silikon.", price: 7.8, imgUrls: [img,img,img], category: "silicones" },
 
   { id: 5, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",badge: "ENDİRİM", title: "Montaj penası", slug: "montaj-penasi", subtitle: "Pəncərə və qapı boşluqlarının doldurulması üçün.", price: 9, oldPrice: 11, imgUrls: [img,img,img], category: "construction-foams" },
-  { id: 6, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",title: "Peşəkar pena (tapançalı)", slug: "peshekar-pena-tapanchali", subtitle: "Tapança ilə istifadə üçün yüksək həcmli pena.", price: 12.5, imgUrls: [img,img,img], category: "construction-foams" },
+  { id: 6, isPublished:true,description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",title: "Peşəkar pena (tapançalı)", slug: "peshekar-pena-tapanchali", subtitle: "Tapança ilə istifadə üçün yüksək həcmli pena.", price: 12.5, imgUrls: [img,img,img], category: "construction-foams" },
 
   { id: 7, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",badge: "POPULYAR", title: "Universal yapışdırıcı", slug: "universal-yapishdirici", subtitle: "Müxtəlif məişət və təmir işlərində istifadə üçün.", price: 10, imgUrls: [img,img,img], category: "universal-adhesives" },
-  { id: 8, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",badge: "YENİ", title: "Şəffaf universal yapışdırıcı", slug: "sheffaf-universal-yapishdirici", subtitle: "Quruduqdan sonra şəffaf qalan sürətli yapışdırıcı.", price: 8.5, imgUrls: [img,img,img], category: "universal-adhesives" },
+  { id: 8,isPublished:true, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",badge: "YENİ", title: "Şəffaf universal yapışdırıcı", slug: "sheffaf-universal-yapishdirici", subtitle: "Quruduqdan sonra şəffaf qalan sürətli yapışdırıcı.", price: 8.5, imgUrls: [img,img,img], category: "universal-adhesives" },
 
   { id: 9, description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir",badge: "SERTİFİKATLI", title: "Sənaye montaj yapışdırıcısı", slug: "senaye-montaj-yapishdiricisi", subtitle: "Ağır yüklər və sənaye istifadəsi üçün.", price: 24, imgUrls: [img,img,img], category: "industrial-adhesives" },
   { id: 10,description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir", title: "İki komponentli epoksi", slug: "iki-komponentli-epoksi", subtitle: "Metal və beton səthlər üçün yüksək möhkəmlik.", price: 32, oldPrice: 38, imgUrls: [img,img,img], category: "industrial-adhesives" },
@@ -1202,6 +1202,193 @@ export const allNavigationDatas: NavigationType[] = [
   { id: 53,description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir", badge: "SATIŞDA VAR", title: "Qaz sayğacı ehtiyat hissələri", slug: "qaz-saygaci-ehtiyat-hisseleri", subtitle: "Qaz sayğaclarının təmiri və texniki xidməti üçün ehtiyat hissələri.", price: 220, imgUrls: [img,img,img], category: "spare-parts/gas-meter-spare-parts" },
   { id: 54,description:"Yüksək keyfiyyətli materiallardan hazırlanmış bu məhsul etibarlı istifadə və uzunmüddətli istismar üçün nəzərdə tutulub. Praktik quruluşu və funksional xüsusiyyətləri sayəsində müxtəlif istifadə sahələrində rahatlıq və effektivlik təmin edir", title: "Sayğac membran dəsti", slug: "saygac-membran-desti", subtitle: "Mexaniki sayğaclar üçün membran və qaskel dəsti.", price: 85, oldPrice: 110, imgUrls: [img,img,img], category: "spare-parts/gas-meter-spare-parts" },
 ];
+//!BRANDS
+export type BrandType = {
+  id: number;
+  name: string;
+  slug: string;
+  productCount: number;
+  isPublished: boolean;
+  country?: string
+  websiteUrl?: string
+  order?:number
+};
+
+
+export const brandDatas: BrandType[] = [
+  {
+    id: 1,
+    name: "ELSTER",
+    slug: "elster",
+    productCount: 18,
+    isPublished: true,
+  },
+  {
+    id: 2,
+    name: "MADAS",
+    slug: "madas",
+    productCount: 12,
+    isPublished: true,
+  },
+  {
+    id: 3,
+    name: "FMG",
+    slug: "fmg",
+    productCount: 8,
+    isPublished: true,
+  },
+  {
+    id: 4,
+    name: "BAYPA",
+    slug: "baypa",
+    productCount: 6,
+    isPublished: false,
+  },
+  {
+    id: 5,
+    name: "TORK",
+    slug: "tork",
+    productCount: 4,
+    isPublished: true,
+  },
+];
+
+//!PARTNEERS
+
+ type PartnerType = {
+  id: number;
+  name: string;
+  slug: string;
+  legalName: string | null;
+  logoUrl: string | null;
+  websiteUrl: string | null;
+  country: string | null;
+  isPublished: boolean;
+  order: number;
+};
+export const partnerDatas: PartnerType[] = [
+  {
+    id: 1,
+    name: "Elster",
+    slug: "elster",
+    legalName: "Elster GmbH",
+    logoUrl: "/images/partners/elster.png",
+    websiteUrl: "https://www.elster.com",
+    country: "Almaniya",
+    isPublished: true,
+    order: 1,
+  },
+  {
+    id: 2,
+    name: "MADAS",
+    slug: "madas",
+    legalName: "MADAS S.r.l.",
+    logoUrl: "/images/partners/madas.png",
+    websiteUrl: "https://www.madas.it",
+    country: "İtaliya",
+    isPublished: true,
+    order: 2,
+  },
+  {
+    id: 3,
+    name: "TORK",
+    slug: "tork",
+    legalName: "TORK",
+    logoUrl: "/images/partners/tork.png",
+    websiteUrl: "https://www.tork.com",
+    country: "Türkiyə",
+    isPublished: true,
+    order: 3,
+  },
+  {
+    id: 4,
+    name: "FMG",
+    slug: "fmg",
+    legalName: "FMG",
+    logoUrl: "/images/partners/fmg.png",
+    websiteUrl: "https://www.fmg.it",
+    country: "İtaliya",
+    isPublished: false,
+    order: 4,
+  },
+  {
+    id: 5,
+    name: "Baypa",
+    slug: "baypa",
+    legalName: "Baypa",
+    logoUrl: "/images/partners/baypa.png",
+    websiteUrl: "https://www.baypa.com.tr",
+    country: "Türkiyə",
+    isPublished: true,
+    order: 5,
+  },
+];
+//!FILIALLAR
+
+
+export const branchesDatas: BranchType[] = [
+  {
+    id: 1,
+    order:1,
+    isPublished:true,
+    name: "ENERJİ-N MMC",
+    address: "Bakı şəhəri, Nizami rayonu, Oqtay Vəliyev küç. 72",
+    workingHours: "Bazar ertəsi – şənbə: 09:00–18:00",
+    phones: "+994 50 280 10 50",
+    imgUrl: img,
+    district: "Nizami rayonu",
+    url: "https://enerji-n.com",
+    mapUrl: "https://maps.app.goo.gl/78eKRiRHRgGpo1mh8?g_st=ac",
+    mapQuery: "Enerji-N MMC, Bakı",
+    services: [
+      "Qaz xətlərinin çəkilişi",
+      "Qaz sızmalarının tapılması və təmiri",
+      "Qaz avadanlıqlarının quraşdırılması və tənzimlənməsi",
+      "Layihə və texniki şərtlərin yoxlanması",
+    ],
+  },
+  {
+    id: 2,
+    order:2,
+    name: "BARS",
+    address: "EuroHome, Dərnəgül, 12 Ələsgər Qayıbov",
+    workingHours: "Bazar ertəsi – cümə: 09:00–18:00, şənbə: 10:00–18:00",
+    phones: "+994 99 795 10 50",
+    imgUrl: img,
+    district: "EuroHome, Dərnəgül",
+    url: "https://bars.com.az",
+    mapUrl: "https://maps.app.goo.gl/1KS14n8FiiPQd8H88?g_st=ac",
+    mapQuery: "Bars İnshaat, 12 Alaskar Gayibov St, Baku",
+    services: [
+      "Sertifikatlı qaz avadanlıqlarının satışı",
+      "Tikinti materialları və yapışdırıcıların satışı",
+      "Məhsul seçimində peşəkar məsləhət",
+      "15 gün ərzində geri qaytarma",
+    ],
+  },
+  {
+    id: 3,
+    order:3,
+    name: "EnergyServis",
+    address: "Bakı şəhəri, Nizami rayonu, Oqtay Vəliyev küç. 72",
+    workingHours: "Bazar ertəsi – şənbə: 09:00–18:00",
+    phones: "+994 70 280 10 50",
+    imgUrl: img,
+    district: "Nizami rayonu",
+    url: "https://energyservis.com",
+    mapUrl: "https://maps.app.goo.gl/78eKRiRHRgGpo1mh8?g_st=ac",
+    mapQuery: "EnergyServis, Bakı",
+    services: [
+      "Qaz tənzimləyici məntəqələrin (ŞQTM) istehsalı",
+      "Yüksək təzyiqli qaz tənzimləyici və filtr istehsalı",
+      "Satış sonrası montaj və kalibrləmə",
+      "Qazanxana sistemlərinin layihələndirilməsi və quraşdırılması",
+    ],
+  },
+];
+
+//!-------------
+
 //? --------------------------------------ANA SEHIFE BITDI--------------------------------------------------------------------------
 
 //? --------------------------------------BRANCHES(FİLİALLAR) SEHIFE--------------------------------------------------------------------------
@@ -1262,6 +1449,7 @@ mapUrl: "https://maps.app.goo.gl/78eKRiRHRgGpo1mh8?g_st=ac",
     ],
   },
 ];
+
 //? --------------------------------------BRANCHES(FİLİALLAR) SEHIFE BITDI--------------------------------------------------------------------------
 //? --------------------------------------BLOG blog SEHIFESI--------------------------------------------------------------------------
 export type BlogSectionData = {

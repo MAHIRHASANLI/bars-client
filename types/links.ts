@@ -43,11 +43,13 @@ export type CategoryType = {
   name: string;
   slug: string;
   order: number;
-  imageUrl?: string | StaticImageData | null;
+  imageUrl: string | null |StaticImageData;
   showInNavbar: boolean;
-  showInCategorySection: boolean,
+  showInCategorySection: boolean;
   parentId: number | null;
+  parent: CategoryType | null;
   children: CategoryType[];
+  products?: ProductType[];
 };
 //TODO Navbarda istifade ucun iki massivi birlesdirecik. ondan oturu tiperide birlesdiririk
 export type NavigationType = NavLinkType | CategoryType;
@@ -206,7 +208,7 @@ export type ServiceLocationType = {
   };
 };
 
-
+//silinecek
 export type StoreType = {
   id: string | number;
   name: string;
@@ -219,4 +221,21 @@ export type StoreType = {
   services?: string[];
     district: string;
   url?: string; // filialın öz səhifəsinə keçid
+};
+//eseas bu olacaq
+
+export type BranchType = {
+  id: number;
+  order:number;
+  name: string;
+  address: string;
+  workingHours: string;
+  phones: string;
+  imgUrl: string | StaticImageData;
+  district: string;
+  url: string;
+  mapUrl: string;
+  mapQuery: string;
+  services: string[];
+  isPublished?: boolean
 };

@@ -1,3 +1,4 @@
+"use client"
 import { HiOutlineCube, HiOutlineShoppingBag, HiOutlineTag, HiOutlineUsers } from "react-icons/hi2";
 import DashboardStatsItemComponent, { DashboardStat } from "@/components/(admin)/dashboard/stats/dashboard_stats_item";
 
@@ -11,8 +12,8 @@ const stats: DashboardStat[] = [
 const DashboardStatsComponent = () => {
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
-      {stats.map((stat) => (
-        <DashboardStatsItemComponent key={stat.title} {...stat} />
+      {stats.map((stat,i) => (
+        <DashboardStatsItemComponent key={stat.title} {...stat} index={i}/>
       ))}
     </div>
   );

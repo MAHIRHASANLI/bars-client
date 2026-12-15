@@ -105,8 +105,10 @@ const sections: { title: string; items: NavItem[] }[] = [
 ];
 
 const itemClass = (active: boolean) =>
-  `flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium ${
-    active ? "bg-[#ecf3ff] text-(--logo-color)" : "text-[#344054] hover:bg-gray-100"
+  `group relative flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium transition-all duration-200 ease-out ${
+    active
+      ? "bg-[#ecf3ff] text-(--logo-color) before:absolute before:left-0 before:top-1/2 before:h-6 before:w-1 before:-translate-y-1/2 before:rounded-r-full before:bg-(--logo-color)"
+      : "text-[#344054] hover:bg-[#ecf3ff]/70 hover:text-(--logo-color) hover:shadow-sm"
   }`;
 
 const findOpen = (pathname: string) =>
@@ -139,12 +141,14 @@ export default function SidebarComponent({
         mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"
       } ${collapsed ? "w-[90px]" : "w-[290px]"}`}
     >
-      <Link href="/" className="flex items-center gap-3 pb-7 pt-5">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-(--logo-color) text-white">
+      <Link href="/" className="group flex items-center gap-3 pb-7 pt-5">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-(--logo-color) text-white transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-lg group-hover:shadow-(--logo-color)/40">
           <HiOutlineChartBar size={20} />
         </span>
         {!collapsed && (
-          <span className="text-2xl font-semibold text-[#101828]">Admin</span>
+          <span className="text-2xl font-semibold text-[#101828] transition-colors duration-300 group-hover:text-(--logo-color)">
+            Admin
+          </span>
         )}
       </Link>
 
@@ -159,8 +163,16 @@ export default function SidebarComponent({
                 const isOpen = openMenu === name;
                 const content = (
                   <>
-                    <Icon size={22} strokeWidth={1.5} className="shrink-0" />
-                    {!collapsed && <span>{name}</span>}
+                    <Icon
+                      size={22}
+                      strokeWidth={1.5}
+                      className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    />
+                    {!collapsed && (
+                      <span className="transition-transform duration-200 group-hover:translate-x-1">
+                        {name}
+                      </span>
+                    )}
                   </>
                 );
 
@@ -178,13 +190,14 @@ export default function SidebarComponent({
                           <HiOutlineChevronDown
                             size={20}
                             strokeWidth={1.5}
-                            className={`ml-auto transition-transform ${isOpen ? "rotate-180" : ""}`}
+                            className={`ml-auto transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                           />
                         )}
                       </button>
                     ) : (
                       <Link
                         href={path!}
+                        title={collapsed ? name : undefined}
                         className={itemClass(pathname === path)}
                       >
                         {content}
@@ -192,7 +205,7 @@ export default function SidebarComponent({
                     )}
 
                     {isOpen && !collapsed && (
-                      <ul className="ml-9 mt-2 flex flex-col gap-1">
+                      <ul className="ml-9 mt-2 flex flex-col gap-1 animate-in fade-in slide-in-from-top-1 duration-200">
                         {subItems?.map((sub) => (
                           <li key={sub.path}>
                             <Link
