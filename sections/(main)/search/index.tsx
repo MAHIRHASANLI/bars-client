@@ -1,6 +1,6 @@
 
 import CategoryProductsComponent from "@/components/(main)/catecory/category_products";
-import PageHeading from "@/components/shared/page_heading_component_h1";
+import PageHeading from "@/components/shared/headings/page_heading_component_h1";
 
 const SearchSection = ({ query }: { query: string }) => {
   return (

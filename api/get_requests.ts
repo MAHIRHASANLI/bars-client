@@ -4,3 +4,4 @@ import { getFetchData } from "./base_request"
 export const getDataBlogCategories =  () => {
     return getFetchData("blogcategories")
 };
+

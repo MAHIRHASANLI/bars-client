@@ -120,7 +120,6 @@ const findOpen = (pathname: string) =>
 export default function SidebarComponent({
   collapsed = false,
   mobileOpen = false,
-  onClose,
 }: {
   collapsed?: boolean;
   mobileOpen?: boolean;
@@ -137,9 +136,9 @@ export default function SidebarComponent({
 
   return (
     <aside
-      className={`${outfit.className} fixed left-0 top-0 z-[70] flex h-dvh shrink-0 flex-col border-r border-[#e4e7ec] bg-white px-5 transition-all duration-300 lg:visible lg:sticky lg:z-auto lg:translate-x-0 ${
+      className={`${outfit.className} fixed left-0 top-0 z-70 flex h-dvh shrink-0 flex-col border-r border-[#e4e7ec] bg-white px-5 transition-all duration-300 lg:visible lg:sticky lg:z-auto lg:translate-x-0 ${
         mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"
-      } ${collapsed ? "w-[90px]" : "w-[290px]"}`}
+      } ${collapsed ? "w-22" : "w-64"}`}
     >
       <Link href="/" className="group flex items-center gap-3 pb-7 pt-5">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-(--logo-color) text-white transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-lg group-hover:shadow-(--logo-color)/40">

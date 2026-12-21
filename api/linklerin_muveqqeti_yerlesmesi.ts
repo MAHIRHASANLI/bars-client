@@ -1206,52 +1206,83 @@ export const allNavigationDatas: NavigationType[] = [
 export type BrandType = {
   id: number;
   name: string;
-  slug: string;
-  productCount: number;
+  logoUrl: string | null;
+  websiteUrl: string | null;
   isPublished: boolean;
-  country?: string
-  websiteUrl?: string
-  order?:number
+  order: number;
+  createdAt: string;
+  updatedAt: string | null;
+  country:string
 };
-
 
 export const brandDatas: BrandType[] = [
   {
     id: 1,
     name: "ELSTER",
-    slug: "elster",
-    productCount: 18,
+    logoUrl: null,
+    websiteUrl: null,
     isPublished: true,
+    order: 1,
+    createdAt: "2026-12-18T09:00:00",
+    updatedAt: null,
+    country: "Almaniya"
   },
   {
     id: 2,
     name: "MADAS",
-    slug: "madas",
-    productCount: 12,
+    logoUrl: null,
+    websiteUrl: null,
     isPublished: true,
+    order: 2,
+    createdAt: "2026-12-18T09:00:00",
+    updatedAt: null,
+    country: "Almaniya"
   },
   {
     id: 3,
     name: "FMG",
-    slug: "fmg",
-    productCount: 8,
+    logoUrl: null,
+    websiteUrl: null,
     isPublished: true,
+    order: 3,
+    createdAt: "2026-12-18T09:00:00",
+    updatedAt: null,
+    country: "Almaniya"
   },
   {
     id: 4,
     name: "BAYPA",
-    slug: "baypa",
-    productCount: 6,
+    logoUrl: null,
+    websiteUrl: null,
     isPublished: false,
+    order: 4,
+    createdAt: "2026-12-18T09:00:00",
+    updatedAt: null,
+    country: "Almaniya"
   },
   {
     id: 5,
     name: "TORK",
-    slug: "tork",
-    productCount: 4,
+    logoUrl: null,
+    websiteUrl: null,
     isPublished: true,
+    order: 5,
+    createdAt: "2026-12-18T09:00:00",
+    updatedAt: null,
+    country: "Almaniya"
   },
 ];
+import someImage from "@/images/saygac-temiri-img.png"
+export const categorieDatas: ProductCategoryType[] = [
+  {
+    id: 1,
+    title: "Qaz sayğacları",
+    image: someImage,
+    href: "/category/qaz-saygaclari",
+    order: 1
+  },
+];
+ 
 
 //!PARTNEERS
 

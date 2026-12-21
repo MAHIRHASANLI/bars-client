@@ -28,7 +28,8 @@ export type ProductCategoryType = {
   title: string;
   image: StaticImageData;
   href: string;
-  badge?: string; // məsələn "YENİ"
+  badge?: string;
+  order:number // məsələn "YENİ"
 };
 //! ESAS
 // Ana səhifədə "category üçün məlumat tipi
@@ -91,16 +92,18 @@ export type ProductType = {
   productCategory: ProductCategoryType;
 
   // productImages: ProductImageType[];
-imgUrls : ProductImageType[];
+  productImages : ProductImageType[];
   createdAt: string;
 
   metaTitle?: string;
   metaDescription?: string;
 };
+ 
 // Məhsulun məlumatlarını müəyyən edən tip
 export type ProductImageType = {
   id: number;
   imageUrl: string;
+  altText: string;
 };
 //! ESAS bura qeder
 // Kartın məlumatlarını və görünüş variantını müəyyən edir.

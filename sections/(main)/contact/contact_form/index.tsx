@@ -1,5 +1,5 @@
 import FormFeedbackComponent from "@/components/(main)/contact/form_feedback";
-import PageHeader from "@/components/shared/page_heading_component_h1";
+import PageHeader from "@/components/shared/headings/page_heading_component_h1";
 
 const ContactForm = () => {
   const pageHeader = {

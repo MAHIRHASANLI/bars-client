@@ -1,5 +1,5 @@
 import FavoritesListComponent from '@/components/(main)/favorites/favorites_list_component'
-import PageHeading from '@/components/shared/page_heading_component_h1'
+import PageHeading from '@/components/shared/headings/page_heading_component_h1'
 
 const FvoritesSection = () => {
   return (

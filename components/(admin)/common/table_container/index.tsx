@@ -1,6 +1,8 @@
-import Link from "next/link";
+"use client";
 import { HiOutlinePlus } from "react-icons/hi2";
 import SectionHeading from "@/components/shared/section_heading_component_h2";
+import { usePathname } from "next/navigation";
+import ButtonAdminComponent from "../button";
 
 interface ComponentCardProps {
   title: string;
@@ -14,9 +16,15 @@ const TableContainerComponent: React.FC<ComponentCardProps> = ({
   title,
   children,
   className = "",
-  desc = "",
+  desc,
   addLabel = "Yeni əlavə et",
 }) => {
+  const pathname = usePathname();
+
+  const pathSegments = pathname.split("/").filter(Boolean);
+
+  const createUrl =
+    pathSegments.length === 2 ? `/${pathSegments.join("/")}/create` : "";
   return (
     <div
       className={`rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3 ${className}`}
@@ -25,16 +33,19 @@ const TableContainerComponent: React.FC<ComponentCardProps> = ({
       <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
         <SectionHeading title={title} description={desc} />
 
-          <Link
-            href=""
-            className="group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-(--logo-color) px-5 text-sm font-semibold text-white transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg hover:shadow-(--logo-color)/30 active:translate-y-0"
+        {createUrl && (
+          <ButtonAdminComponent
+            href={createUrl}
+            icon={
+              <HiOutlinePlus
+                size={18}
+                className="transition-transform duration-200 group-hover:rotate-90"
+              />
+            }
           >
-            <HiOutlinePlus
-              size={18}
-              className="transition-transform duration-200 group-hover:rotate-90"
-            />
             {addLabel}
-          </Link>
+          </ButtonAdminComponent>
+        )}
       </div>
 
       {/* Card Body */}

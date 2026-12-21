@@ -1,4 +1,4 @@
-import ProductsAdminContainer from '@/containers/(admin)/products'
+import ProductsAdminContainer from '@/containers/(admin)/products/product'
 
 const ProductsAdminPage = () => <ProductsAdminContainer/>
 

@@ -1,4 +1,4 @@
-import BrandsAdminSection from "@/sections/(admin)/brands";
+import BrandsAdminSection from "@/sections/(admin)/brands/brand";
 
 const BrandsAdminContainer = () => <BrandsAdminSection />;
 

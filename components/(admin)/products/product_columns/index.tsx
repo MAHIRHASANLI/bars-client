@@ -6,7 +6,7 @@ import { DataTableColumn } from "../../common/data_table_types";
 import img from "@/images/korrektor-temiri-img.jpg";
 import { formatPrice } from "@/utils/format_price_component";
 import Link from "next/link";
-
+import {  formatDateDots } from "@/utils/format_date";
 export const productColumns: DataTableColumn<ProductType>[] = [
 {
   key: "image",
@@ -55,7 +55,7 @@ export const productColumns: DataTableColumn<ProductType>[] = [
     key: "date",
     title: "Tarix",
     render: (product) => (
-      <span className="text-sm text-gray-500">—</span>
+      <span className="text-sm text-gray-500">{formatDateDots(product.createdAt)}</span>
     ),
   },
   {
@@ -91,7 +91,7 @@ export const productColumns: DataTableColumn<ProductType>[] = [
     render: (product) => (
          <div className="flex items-center gap-2">
         <Link
-          href={`/admin/brands/edit/${product.id}`}
+          href={`/admin/products/${product.id}`}
           title="Redaktə et"
           aria-label={`${product.title} brendini redaktə et`}
           className="cursor-pointer flex size-9 items-center justify-center rounded-lg border border-gray-200 text-gray-500 transition hover:border-blue-500 hover:text-blue-600 dark:border-gray-700 dark:text-gray-400"

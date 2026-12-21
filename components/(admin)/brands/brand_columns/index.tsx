@@ -1,16 +1,11 @@
-
 import Link from "next/link";
-import {
-  HiOutlinePencilSquare,
-  HiOutlineTrash,
-} from "react-icons/hi2";
+import { HiOutlinePencilSquare, HiOutlineTrash } from "react-icons/hi2";
 
 import { DataTableColumn } from "../../common/data_table_types";
 import { BrandType } from "@/api/linklerin_muveqqeti_yerlesmesi";
 
-
 export const brandColumns: DataTableColumn<BrandType>[] = [
-    {
+  {
     key: "order",
     title: "Sıra",
     render: (brend) => (
@@ -28,8 +23,8 @@ export const brandColumns: DataTableColumn<BrandType>[] = [
       </span>
     ),
   },
-  
- {
+
+  {
     key: "country",
     title: "Ölkə",
     render: (brand) => (
@@ -38,16 +33,7 @@ export const brandColumns: DataTableColumn<BrandType>[] = [
       </span>
     ),
   },
-  {
-    key: "productCount",
-    title: "Məhsul sayı",
-    render: (brand) => (
-      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-        {brand.productCount}
-      </span>
-    ),
-  },
-  
+
   {
     key: "website",
     title: "Vebsayt",
@@ -87,7 +73,7 @@ export const brandColumns: DataTableColumn<BrandType>[] = [
     render: (brand) => (
       <div className="flex items-center gap-2">
         <Link
-          href={`/admin/brands/edit/${brand.id}`}
+          href={`/admin/brands/${brand.id}`}
           title="Redaktə et"
           aria-label={`${brand.name} brendini redaktə et`}
           className="cursor-pointer flex size-9 items-center justify-center rounded-lg border border-gray-200 text-gray-500 transition hover:border-blue-500 hover:text-blue-600 dark:border-gray-700 dark:text-gray-400"

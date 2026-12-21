@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
@@ -18,21 +17,15 @@ export default function TableBrandsComponent() {
   // Axtarış üçün istifadə ediləcək məlumatlar
   const getSearchValue = useCallback(
     (brand: BrandType) =>
-      [brand.name, brand.slug]
-        .filter(Boolean)
-        .join(" "),
+      [brand.name, brand.websiteUrl].filter(Boolean).join(" "),
     [],
   );
 
-  const {
-    searchQuery,
-    setSearchQuery,
-    filteredData,
-    handleSearch,
-  } = useSearch<BrandType>({
-    data: brandDatas,
-    getSearchValue,
-  });
+  const { searchQuery, setSearchQuery, filteredData, handleSearch } =
+    useSearch<BrandType>({
+      data: brandDatas,
+      getSearchValue,
+    });
 
   // Axtarışdan sonra status filtri
   const visibleData = useMemo(
@@ -40,9 +33,7 @@ export default function TableBrandsComponent() {
       filteredData.filter(
         (brand) =>
           filter === "all" ||
-          (filter === "active"
-            ? brand.isPublished
-            : !brand.isPublished),
+          (filter === "active" ? brand.isPublished : !brand.isPublished),
       ),
     [filteredData, filter],
   );

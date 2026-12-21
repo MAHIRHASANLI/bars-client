@@ -1,4 +1,4 @@
-import PageHeader from "@/components/shared/page_heading_component_h1";
+import PageHeader from "@/components/shared/headings/page_heading_component_h1";
 
 import RepairServicesComponent from "@/components/(main)/isupport/first_section/repair_services";
 import ContactServiceLinkComp from "@/utils/contact_service_link_comp";

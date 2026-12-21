@@ -1,4 +1,4 @@
-import PageHeading from "@/components/shared/page_heading_component_h1";
+import PageHeading from "@/components/shared/headings/page_heading_component_h1";
 import { notFound } from "next/navigation";
 import CategoryCampaignComponent from "../category_campaign";
 import { getCategoryByUrl } from "@/utils/get_category_by_url";

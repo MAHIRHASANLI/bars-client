@@ -1,5 +1,5 @@
 import PrimaryButton from "@/components/shared/buttons/primary_button";
-import PageHeading from "@/components/shared/page_heading_component_h1";
+import PageHeading from "@/components/shared/headings/page_heading_component_h1";
 import React from "react";
 
 const NotFound = () => {

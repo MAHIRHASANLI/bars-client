@@ -28,7 +28,7 @@ const AdminProviderLayoutComponent = ({
         <div
           aria-hidden="true"
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-[60] cursor-pointer bg-black/50 lg:hidden"
+          className="fixed inset-0 z-60 cursor-pointer bg-black/50 lg:hidden"
         />
       )}
 

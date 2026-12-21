@@ -1,7 +1,6 @@
+import SectionHeadingComponent from "@/components/shared/headings/heading_section_component";
 import Image from "next/image";
-import PageHeading from "@/components/shared/page_heading_component_h1";
-import StatisticComponent from "@/components/shared/heading_section_component";
-import SectionHeadingComponent from "@/components/shared/heading_section_component";
+ 
 
 // Tərəfdaş brendlərin loqo məlumatları
 // id: unikal identifikator

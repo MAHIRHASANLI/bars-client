@@ -1,0 +1,34 @@
+import FormField from "../form_field";
+import FormBlock from "../form_block";
+import TextareaField from "../textarea_field";
+import { ChangeHandler } from "../use_entity_form";
+
+ 
+
+export type SeoFields = {
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+};
+
+type Props = { values: SeoFields; onChange: ChangeHandler };
+
+export default function SeoSection({ values, onChange }: Props) {
+  return (
+    <FormBlock title="SEO məlumatları">
+      <FormField
+        label="SEO başlığı"
+        name="metaTitle"
+        value={values.metaTitle ?? ""}
+        onChange={onChange}
+        desc="Google nəticələrində görünməsi üçün başlıq"
+      />
+      <TextareaField
+        label="SEO açıqlaması"
+        name="metaDescription"
+        value={values.metaDescription ?? ""}
+        onChange={onChange}
+        desc="Google nəticələrində görünə biləcək açıqlama"
+      />
+    </FormBlock>
+  );
+}

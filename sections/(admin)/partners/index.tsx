@@ -7,6 +7,7 @@ const PartnersAdminSection = () => {
       <TableContainerComponent
         title="Tərəfdaşlar"
         desc="Mövcud tərəfdaşları idarə edin və yeni tərəfdaşlar əlavə edin"
+        addLabel="Yeni tərəfdaş yarat"
       >
         <TablePartnersComponent />
       </TableContainerComponent>
