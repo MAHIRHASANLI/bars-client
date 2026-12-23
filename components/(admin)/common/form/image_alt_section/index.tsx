@@ -11,6 +11,7 @@ import {
 
 import FormBlock from "../form_block";
 import FormField from "../form_field";
+import { ProductImageDto } from "@/types/product";
 
 export type ImageItem = {
   id: number | string;
@@ -22,7 +23,7 @@ export type ImageItem = {
 type Props<T extends ImageItem> = {
   title?: string;
   images?: T[];
-  fallbackAlt: string;
+  fallbackAlt?: string;
   onChange: (images: T[]) => void;
 };
 
@@ -37,7 +38,7 @@ const iconBtn =
 export default function ImageAltSection<T extends ImageItem>({
   title = "Şəkillər",
   images = [],
-  fallbackAlt,
+  fallbackAlt = "",
   onChange,
 }: Props<T>) {
   const inputRef = useRef<HTMLInputElement>(null);

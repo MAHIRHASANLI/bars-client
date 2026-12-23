@@ -1,55 +1,28 @@
-import { ProductImageType } from "@/types/links";
+import { ProductAdminFormValues } from "@/types/product";
 
-export type ProductFormValues = {
-  id: number;
+export const createProductInitialValues = (): ProductAdminFormValues => ({
+    id: 0,
+    title: "",
+    subtitle: "",
+    description: "",
+    slug: "",
 
-  title: string;
-  subtitle: string;
-  slug: string;
-  description: string;
+    price: 0,
+    discountPrice: null,
+    stockQuantity: 0,
 
-  price: number;
-  discountPrice: number | null;
-  stockQuantity: number;
+    metaTitle: "",
+    metaDescription: "",
 
-  badge: string;
+    isPublished: false,
+    order: 0,
 
-  isPublished: boolean;
-  order: number;
+    brandId: null,
+    categoryId: 0,
+    badge: "",
 
-  brandId: number | null;
-  categoryId: number | null;
+    productSectionRelations: [],
+    images: [],
 
-  productImages: ProductImageType[];
-
-  createdAt: string;
-
-  metaTitle: string;
-  metaDescription: string;
-};
-export const createProductInitialValues = (): ProductFormValues => ({
-  id: 0,
-  title: "",
-  subtitle: "",
-  description: "",
-  slug: "",
-
-  price: 0,
-  discountPrice: null,
-  stockQuantity: 0,
-
-  badge: "",
-
-  isPublished: false,
-  order: 0,
-
-  brandId: null,
-  categoryId: null,
-
-  productImages: [],
-
-  createdAt: "",
-
-  metaTitle: "",
-  metaDescription: "",
+    createdAt: "",
 });

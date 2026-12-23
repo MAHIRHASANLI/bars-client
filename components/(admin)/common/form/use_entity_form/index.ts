@@ -47,16 +47,17 @@ export function useEntityForm<T extends object>(
     });
   };
 
-  const setField = <K extends keyof T>(key: K, value: T[K]) => {
-    setValues((prev) => ({ ...prev, [key]: value }));
+const setField = <K extends keyof T>(key: K, value: T[K]) => {
+  console.log("SET FIELD:", key, value);
 
-    setErrors((prev) => {
-      const updated = { ...prev };
-      delete updated[String(key)];
-      return updated;
-    });
-  };
+  setValues((prev) => ({ ...prev, [key]: value }));
 
+  setErrors((prev) => {
+    const updated = { ...prev };
+    delete updated[String(key)];
+    return updated;
+  });
+};
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 

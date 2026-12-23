@@ -1,4 +1,4 @@
-import SectionHeadingComponent from "@/components/shared/heading_section_component";
+import SectionHeadingComponent from "@/components/shared/headings/heading_section_component";
 
 const MainBranchesSection = () => {
   return (

@@ -4,14 +4,14 @@ import TableProductsComponent from "@/components/(admin)/products/table";
 // Cədvəli əhatə edən ümumi konteyner
 import TableContainerComponent from "@/components/(admin)/common/table_container";
 // Backend-dən məhsulları gətirən API funksiyası
-import { getDataProducts } from "@/api/products_request";
+import { getDataProductsAdmin } from "@/api/products_request";
 
 
 // Server Component
 const ProductAdminSection = async () => {
   // Backend-dən bütün məhsulları əldə edirik
   // await cavab gələnə qədər gözləyir
-  const productDatas = await getDataProducts();
+  const productDatas = await getDataProductsAdmin();
   return (
     <section>
       {/* Cədvəlin başlıq və təsvir hissəsi */}

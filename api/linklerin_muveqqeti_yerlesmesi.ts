@@ -115,6 +115,15 @@ export const allProductsCatecorySectionDatas: ProductCategoryType[] = [
   },
 ];
 
+export const productSections = [
+  { id: 1, title: "Keyfiyyət BARS ilə başlayır" },
+  { id: 2, title: "Yeni məhsullar" },
+  { id: 3, title: "Peşəkar qaz həlləri — ENERJİ-N" },
+  { id: 4, title: "Sifarişinizi tez bir zamanda rəsmiləşdirin" },
+  { id: 5, title: "Ehtiyat hissələri" },
+  { id: 6, title: "Sürətli alış" },
+];
+
 //! ANA SEHIFEDE-3-cu section | Yeni məhsullar bölməsinin datalari 
 export const newProductsCectionDatas: ProductType[] = [
   {
@@ -184,6 +193,7 @@ export const newProductsCectionDatas: ProductType[] = [
     category: "adhesives",
   },
 ];
+
 //! ANA SEHIFEDE-5-cu section | ServicesAndMoreSection Xidmətlər, çatdırılma və digər imkanlar
 export  const servicesAndMoreSectionDatas: ServiceType[] = [
     {

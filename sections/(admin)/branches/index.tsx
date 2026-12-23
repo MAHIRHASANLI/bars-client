@@ -1,6 +1,5 @@
 import TableBranchesComponent from "@/components/(admin)/branches/table";
 import TableContainerComponent from "@/components/(admin)/common/table_container";
-import React from "react";
 
 const BranchesAdminSection = () => {
   return (

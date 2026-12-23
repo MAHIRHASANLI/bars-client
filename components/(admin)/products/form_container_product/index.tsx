@@ -5,23 +5,23 @@ import FormActions from "@/components/(admin)/common/form/form_actions";
 import FormBlock from "@/components/(admin)/common/form/form_block";
 import ImageAltSection from "@/components/(admin)/common/form/image_alt_section";
 import MetaSection from "@/components/(admin)/common/form/meta_section";
-import TextareaField from "@/components/(admin)/common/form/textarea_field";
 import { useEntityForm } from "@/components/(admin)/common/form/use_entity_form";
 import SeoSection from "../../common/form/seo_section";
-import {
-  createProductInitialValues,
-  ProductFormValues,
-} from "./product_initial_values";
+import { createProductInitialValues } from "./product_initial_values";
 import {
   brandDatas,
   categorieDatas,
+  productSections,
 } from "@/api/linklerin_muveqqeti_yerlesmesi";
 import { FormMode } from "@/types/common";
 import { productSchema } from "@/validations/(admin)/product_validation";
-import RichTextField from "@/components/(admin)/common/form/textarea_field";
+import RichTextareaField from "../../common/form/rich_textarea_field";
+import { ProductAdminFormValues } from "@/types/product";
+import SelectField from "../../common/select_field";
+import CheckboxGroup from "../../common/checkbox_group";
 
 interface Props {
-  product?: ProductFormValues;
+  product?: ProductAdminFormValues;
   mode: FormMode;
 }
 
@@ -88,11 +88,11 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
           error={errors.description}
           desc="Məhsulun xüsusiyyətlərini və istifadə sahələrini ətraflı təsvir edin."
         /> */}
-        <RichTextField
+        <RichTextareaField
           label="Məhsul haqqında"
           name="description"
           value={p.description ?? ""}
-        placeholder="Məsələn: Məhsulun texniki xüsusiyyətlərini və istifadə sahəsini qeyd edin..."
+          placeholder="Məsələn: Məhsulun texniki xüsusiyyətlərini və istifadə sahəsini qeyd edin..."
           onChange={(html) => setField("description", html)}
         />
         <FormField
@@ -156,83 +156,60 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
       {/* Məhsul şəkilləri */}
       <ImageAltSection
         title="Məhsul şəkilləri"
-        images={p.productImages}
+        images={p.images}
         fallbackAlt={p.title}
-        onChange={(imgs) => setField("productImages", imgs)}
+        onChange={(images) => setField("images", images)}
       />
 
       {/* Kateqoriya və brend */}
       <FormBlock title="Kateqoriya və brend">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="categoryId"
-              className="mb-2 block text-sm font-medium"
-            >
-              Məhsul kateqoriyası
-            </label>
+          <SelectField
+            id="categoryId"
+            name="categoryId"
+            label="Məhsul kateqoriyası"
+            placeholder="Kateqoriya seçin"
+            value={p.categoryId}
+            options={sortedCategories.map((category) => ({
+              id: category.id,
+              title: category.title,
+            }))}
+            error={errors.categoryId}
+            onChange={(value) => setField("categoryId", value ?? 0)}
+          />
 
-            <select
-              id="categoryId"
-              name="categoryId"
-              value={p.categoryId ?? ""}
-              onChange={(e) =>
-                setField(
-                  "categoryId",
-                  e.target.value ? Number(e.target.value) : null,
-                )
-              }
-              className={`w-full rounded-xl border bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-blue-500 dark:bg-gray-900 ${
-                errors.categoryId
-                  ? "border-red-500"
-                  : "border-gray-200 dark:border-gray-700"
-              }`}
-            >
-              <option value="">Kateqoriya seçin</option>
-
-              {sortedCategories.map((category) => (
-                <option key={category.id} value={category.id}>
-                  {category.title}
-                </option>
-              ))}
-            </select>
-
-            {errors.categoryId && (
-              <p className="mt-2 text-xs text-red-500">{errors.categoryId}</p>
-            )}
-          </div>
-
-          <div>
-            <label htmlFor="brandId" className="mb-2 block text-sm font-medium">
-              Məhsulun brendi
-            </label>
-
-            <select
-              id="brandId"
-              name="brandId"
-              value={p.brandId ?? ""}
-              onChange={(e) =>
-                setField(
-                  "brandId",
-                  e.target.value ? Number(e.target.value) : null,
-                )
-              }
-              className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-blue-500 dark:border-gray-700 dark:bg-gray-900"
-            >
-              <option value="">Brend seçin</option>
-
-              {activeBrands.map((brand) => (
-                <option key={brand.id} value={brand.id}>
-                  {brand.name}
-                </option>
-              ))}
-            </select>
-
-            {errors.brandId && (
-              <p className="mt-2 text-xs text-red-500">{errors.brandId}</p>
-            )}
-          </div>
+          <SelectField
+            id="brandId"
+            name="brandId"
+            label="Məhsulun brendi"
+            placeholder="Brend seçin"
+            value={p.brandId}
+            options={activeBrands.map((brand) => ({
+              id: brand.id,
+              title: brand.name,
+            }))}
+            error={errors.brandId}
+            onChange={(value) => setField("brandId", value)}
+          />
         </div>
+      </FormBlock>
+
+      {/* Məhsulun göstəriləcəyi section-lar */}
+      <FormBlock title="Məhsulun göstəriləcəyi section-lar">
+        <CheckboxGroup
+          options={productSections}
+          selectedIds={p.productSectionRelations.map(
+            (item) => item.productSectionId,
+          )}
+          onChange={(selectedIds) =>
+            setField(
+              "productSectionRelations",
+              selectedIds.map((id) => ({
+                productSectionId: id,
+              })),
+            )
+          }
+        />
       </FormBlock>
 
       {/* Meta məlumatları */}
