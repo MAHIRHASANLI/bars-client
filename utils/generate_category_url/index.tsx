@@ -1,4 +1,4 @@
-import { CategoryType } from "@/types/links";
+import { CategoryType } from "@/types/category";
 
 // Kateqoriyanın tam URL-ini yaradır.
 export const generateCategoryUrl = (

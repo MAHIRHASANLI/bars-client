@@ -1,27 +1,89 @@
-
-import { allNavigationDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
-import { generateCategoryUrl  } from "@/utils/generate_category_url";
+"use client";
+import { getDataAllCategories } from "@/api/categories_request";
+import { CategoryType, NavigationTypes, NavLinkType } from "@/types/category";
+import { generateCategoryUrl } from "@/utils/generate_category_url";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
-
+const navLinkDatas: NavLinkType[] = [
+  {
+    name: "Axtarış nəticələri",
+    slug: "/search",
+    showInNavbar: false,
+    order: 100,
+  },
+  {
+    name: "Ustalar üçün",
+    slug: "/ustalar-ucun",
+    showInNavbar: true,
+    order: 200,
+  },
+  {
+    name: "Seçilmişlər",
+    slug: "/favorites",
+    showInNavbar: false,
+    order: 200,
+  },
+  {
+    name: "Filiallar",
+    slug: "/branches",
+    showInNavbar: true,
+    order: 300,
+  },
+  {
+    name: "Texniki servis",
+    slug: "/isupport",
+    showInNavbar: true,
+    order: 400,
+  },
+  {
+    name: "Brendlər",
+    slug: "/brands",
+    showInNavbar: true,
+    order: 500,
+  },
+  {
+    name: "Əlaqə",
+    slug: "/contact",
+    showInNavbar: true,
+    order: 600,
+  },
+];
 
 export const LinksComponent = ({
   handleCloseMenu,
 }: {
   handleCloseMenu?: () => void;
 }) => {
-  // Link klikini idarə edir.
-  const handleLinkClick = (
-    e: React.MouseEvent<HTMLAnchorElement>
-  ) => {
+  const [categoryDatas, setCategoryDatas] = useState<CategoryType[]>([]);
+
+useEffect(() => {
+  const fetchCategories = async () => {
+    try {
+      const response = await getDataAllCategories();
+      setCategoryDatas(response);
+    } catch (error) {
+      console.error("Kateqoriyalar yüklənmədi:", error);
+    }
+  };
+
+  fetchCategories();
+}, []);
+
+  console.log("ss: ", categoryDatas)
+const allNavigationDatas: NavigationTypes[] = [
+  ...categoryDatas,
+  ...navLinkDatas,
+].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.currentTarget.blur();
 
     setTimeout(() => {
       handleCloseMenu?.();
     }, 300);
   };
-
 
   // Linklərin ümumi CSS class-ı.
   const classLink =
@@ -41,20 +103,14 @@ export const LinksComponent = ({
           const hasChildren = children.length > 0;
 
           // Kateqoriya və ya adi link üçün URL.
-          const href = isCategory
-            ? generateCategoryUrl(item)
-            : item.slug;
+          const href = isCategory ? generateCategoryUrl(item) : item.slug;
 
           // Ustalar üçün linkini ayırır.
           const isSeparated = item.slug === "/ustalar-ucun";
 
           return (
             <li
-              key={
-                isCategory
-                  ? `category-${item.id}`
-                  : `link-${item.slug}`
-              }
+              key={isCategory ? `category-${item.id}` : `link-${item.slug}`}
               className={`
                 group relative
                 max-[1000px]:border-px
@@ -70,11 +126,7 @@ export const LinksComponent = ({
               `}
             >
               {/* Əsas link */}
-              <Link
-                href={href}
-                className={classLink}
-                onClick={handleLinkClick}
-              >
+              <Link href={href} className={classLink} onClick={handleLinkClick}>
                 {item.name}
               </Link>
 
