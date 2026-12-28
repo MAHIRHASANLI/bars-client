@@ -1,14 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CategoryType } from "@/types/links";
 import { truncateLines } from "@/utils/truncate_lines";
+import { CategorySectionDtoType } from "@/types/category";
 
-type Props = {
-  item: CategoryType;
-  // məsələn "YENİ"
-};
-
-const ScrollCarouselItemComponent = ({ item }: Props) => {
+ 
+const ScrollCarouselItemComponent = ({ item }: {item: CategorySectionDtoType}) => {
   const { slug, imageUrl, name } = item;
   const badge = "yeni";
   const categorySlug = `/category/${slug}`;

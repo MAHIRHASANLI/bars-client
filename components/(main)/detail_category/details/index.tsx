@@ -1,6 +1,7 @@
 import { ProductType } from "@/types/links";
+import { ProductDetail } from "@/types/product";
 
-const DetailsComponent = ({ product }: { product: ProductType }) => {
+const DetailsComponent = ({ product }: { product: ProductDetail }) => {
   return (
     <div className="mt-16 border-t border-gray-200 py-8">
       <div className="grid gap-10 lg:grid-cols-2">

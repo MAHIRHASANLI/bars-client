@@ -1,17 +1,17 @@
 "use client";
-import { ProductType } from "@/types/links";
 import { CiDeliveryTruck } from "react-icons/ci";
 import { IoStorefrontOutline } from "react-icons/io5";
 import { useBasketStore } from "@/stores/basket_store";
 import { showToast } from "@/components/shared/toast";
 import PrimaryButton from "@/components/shared/buttons/primary_button";
 import SecondaryButton from "@/components/shared/buttons/secondary_btn";
+import { ProductDetail } from "@/types/product";
 
 const StickyBasketBarComponent = ({
   product,
   hasDiscount,
 }: {
-  product: ProductType;
+  product: ProductDetail;
   hasDiscount?: boolean;
 }) => {
   const addBasketItem = useBasketStore((store) => store.addBasketItem);
@@ -42,7 +42,7 @@ const StickyBasketBarComponent = ({
           <p className="text-2xl font-bold">{product.price} ₼</p>
           {hasDiscount && (
             <p className="text-base text-gray-400 line-through">
-              {product.oldPrice} ₼
+              {product.discountPrice} ₼
             </p>
           )}
         </div>

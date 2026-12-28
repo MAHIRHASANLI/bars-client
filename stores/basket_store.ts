@@ -1,18 +1,17 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { StaticImageData } from "next/image";
 
 //* SƏBƏTDƏKİ MƏHSULUN TYPE-I
 export type CartItemType = {
   id: number;
-  badge?: string;
   title: string;
   subtitle: string;
-  price: number; // Cari satış qiyməti
-  oldPrice?: number; // Endirimdən əvvəlki qiymət
-  imgUrls: string[]| StaticImageData[];
-  category: string;
+  slug: string;
+  price: number;
+  discountPrice: number | null;
+  badge: string | null;
+  imageUrl: string | null;
   quantity: number;
 };
 

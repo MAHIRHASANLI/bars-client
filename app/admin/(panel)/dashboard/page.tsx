@@ -1,4 +1,4 @@
-import { getDataBlogCategories } from "@/api/get_requests";
+import { getDataBlogCategories } from "@/api/blogs_requests";
 import DashboardContainer from "@/containers/(admin)/dashboard";
 
 const DashboardAdminPage = async () => {

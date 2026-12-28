@@ -13,130 +13,7 @@ import PrimaryButton from "@/components/shared/buttons/primary_button";
 import SecondaryButton from "@/components/shared/buttons/secondary_btn";
 import QuantitySelectorComponent from "@/components/shared/quantity_selector";
 import { ProductType } from "@/types/links";
-
-//!Məhsul kiçik təsviri SEKIL VE BASKETDE SAYI
-const ProductThumb = ({
-  src,
-  alt,
-  badge,
-}: {
-  src: string | StaticImageData;
-  alt: string;
-  badge?: number;
-}) => (
-  <div className="relative size-18 shrink-0 rounded-md border border-(--line-color) bg-white max-[500px]:size-16">
-    {badge !== undefined && (
-      <span className="absolute -left-2 -top-2 z-10 flex size-6 items-center justify-center rounded-full bg-[#4b4b4f] text-xs font-semibold text-white">
-        {badge}
-      </span>
-    )}
-    <div className="absolute inset-2">
-      <Image src={src} alt={alt} fill sizes="72px" className="object-contain" />
-    </div>
-  </div>
-);
-
-// Siz də bəyənə bilərsiniz bolmesi
-const suggestedItems: ProductType[] = [
-  {
-    id: 1,
-    badge: "ENDİRİMLİ",
-    title: "Qaz tənzimləyicisi",
-    slug: "qaz-tenzimleyicisi",
-    subtitle: "Qaz təzyiqinin sabit saxlanılması üçün.",
-    price: 85,
-    oldPrice: 110,
-    imgUrls: [img],
-    category: "qaz-tenzimleyicisi",
-  },
-  {
-    id: 2,
-    title: "Qaz filtri DN50",
-    slug: "qaz-filtri-dn50",
-    subtitle: "Qaz xəttində mexaniki hissəciklərin təmizlənməsi üçün.",
-    price: 145,
-    imgUrls: [img],
-    category: "qaz-filtri-dn50",
-  },
-  {
-    id: 3,
-    badge: "ENDİRİMLİ",
-    title: "Elektromaqnit klapan",
-    slug: "elektromaqnit-klapan",
-    subtitle: "Qaz axınının avtomatik idarə olunması üçün.",
-    price: 120,
-    oldPrice: 150,
-    imgUrls: [img],
-    category: "elektromaqnit-klapan",
-  },
-  {
-    id: 4,
-    title: "Qaz detektoru",
-    slug: "qaz-detektoru",
-    subtitle: "Qaz sızmasının aşkarlanması üçün təhlükəsizlik cihazı.",
-    price: 55,
-    imgUrls: [img],
-    category: "qaz-detektoru",
-  },
-  {
-    id: 5,
-    title: "Su sayğacı",
-    slug: "su-saygaci",
-    subtitle: "Su sərfiyyatının dəqiq ölçülməsi üçün.",
-    price: 45,
-    imgUrls: [img],
-    category: "su-saygaci",
-  },
-  {
-    id: 6,
-    badge: "ENDİRİMLİ",
-    title: "Qaz korrektoru",
-    slug: "qaz-korrektoru",
-    subtitle: "Qaz həcminin temperatur və təzyiqə görə korreksiyası.",
-    price: 650,
-    oldPrice: 720,
-    imgUrls: [img],
-    category: "qaz-korrektoru",
-  },
-  {
-    id: 7,
-    title: "Qaz sayğacı",
-    slug: "qaz-saygaci",
-    subtitle: "Qaz sərfiyyatının ölçülməsi üçün sənaye tipli sayğac.",
-    price: 280,
-    imgUrls: [img],
-    category: "qaz-saygaci",
-  },
-  {
-    id: 8,
-    title: "Flanş DN80",
-    slug: "flans-dn80",
-    subtitle: "Boru xətlərində birləşmələrin təmin edilməsi üçün.",
-    price: 35,
-    imgUrls: [img],
-    category: "flans-dn80",
-  },
-  {
-    id: 9,
-    badge: "ENDİRİMLİ",
-    title: "Qaz klapanı",
-    slug: "qaz-klapani",
-    subtitle: "Qaz xəttində axının idarə olunması üçün.",
-    price: 95,
-    oldPrice: 115,
-    imgUrls: [img],
-    category: "qaz-klapani",
-  },
-  {
-    id: 10,
-    title: "Qaz təzyiq sensoru",
-    slug: "qaz-tezyiq-sensoru",
-    subtitle: "Qaz sistemlərində təzyiqin ölçülməsi və nəzarəti üçün.",
-    price: 175,
-    imgUrls: [img],
-    category: "qaz-tezyiq-sensoru",
-  },
-];
+import ProductThumbnailComponent from "../product_thumbnail_component";
 
 const BasketModalComponent = ({
   handleCloseModal,
@@ -152,9 +29,6 @@ const BasketModalComponent = ({
   const basketDatas = useBasketStore((state) => state.basketDatas);
 
   // Səbətdə olan məhsullar təkliflərdə təkrar görünməsin
-  const suggestions = suggestedItems.filter(
-    (s) => !basketDatas.some((c) => c.id === s.id),
-  );
 
   //!Zustand BASKETDEN KART SILMEK
   const removeBasketItem = useBasketStore((store) => store.removeBasketItem);
@@ -166,9 +40,7 @@ const BasketModalComponent = ({
     (total, item) => total + item.price * item.quantity,
     0,
   );
-  //!Zustand BASKETE KART ELAVE ETMEK Təklif olunan məhsulu səbətə əlavə etmək
-  const addBasketItem = useBasketStore((state) => state.addBasketItem);
-  const addBasketData = (newCard: CartSuggestionType) => addBasketItem(newCard);
+ 
   // const clearBasketData = useBasketStore((state) => state.clearBasket);
   // const handleClearBtn = () => {
   //   clearBasketData();
@@ -213,8 +85,8 @@ const BasketModalComponent = ({
                   key={item.id}
                   className="flex items-center gap-4 border-b border-(--line-color) py-4"
                 >
-                  <ProductThumb
-                    src={item.imgUrls[0]}
+                  <ProductThumbnailComponent
+                    src=""
                     alt={item.title}
                     badge={item.quantity}
                   />
@@ -249,40 +121,6 @@ const BasketModalComponent = ({
                 </li>
               ))}
             </ul>
-          )}
-
-          {suggestions.length > 0 && (
-            <section className="pb-6 pt-12 max-[500px]:pt-8">
-              <h3 className="mb-6 text-2xl font-semibold text-[#1d1d1f] max-[500px]:text-xl">
-                Siz də bəyənə bilərsiniz
-              </h3>
-              <ul className="border-t border-(--line-color)">
-                {suggestions.map((s) => (
-                  <li
-                    key={s.id}
-                    className="flex items-center gap-4 border-b border-(--line-color) py-4"
-                  >
-                    <ProductThumb src={s.imgUrls[0]} alt={s.title} />
-                    <div className="min-w-0 flex-1">
-                      <p className="line-clamp-2 text-base font-medium text-[#1d1d1f] max-[500px]:text-sm">
-                        {s.title}
-                      </p>
-                      <p className="mt-1 text-sm text-[#1d1d1f]">
-                        {formatPrice(s.price)} ₼
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      // / burada basket elave olunma isleyir
-                      onClick={() => addBasketData?.(s)}
-                      className="cursor-pointer text-base font-semibold text-(--logo-color) duration-300 hover:text-(--logo-color-hover) max-[500px]:text-sm"
-                    >
-                      Səbətə
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
           )}
         </div>
 

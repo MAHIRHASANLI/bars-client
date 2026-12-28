@@ -1,51 +1,47 @@
 "use client";
 
-import { useBasketStore } from "@/stores/basket_store";
-import { ProductType } from "@/types/links";
 import { useState } from "react";
 import { BiSolidBasket } from "react-icons/bi";
 import { CiShoppingBasket } from "react-icons/ci";
+import { useBasketStore } from "@/stores/basket_store";
+import { ProductCard } from "@/types/product";
 import { showToast } from "../../toast";
 
-const BtnBasketIconComponent = ({ product }: { product: ProductType }) => {
+const BtnBasketIconComponent = ({ product }: { product: ProductCard }) => {
   const [isLoading, setIsLoading] = useState(false);
+
   //! MƏHSULUN SƏBƏTDƏ OLUB-OLMADIĞINI YOXLAMAQ
-  const basketData = useBasketStore((store) => store.basketDatas);
-  const isActiveIcon = basketData.some(
-    (item) =>
-      item.id === product.id &&
-      item.title === product.title &&
-      product.category === product.category,
+  const isInBasket = useBasketStore((store) =>
+    store.basketDatas.some((item) => item.id === product.id),
   );
 
   //! ZUSTAND: SƏBƏTƏ MƏHSUL ƏLAVƏ ETMƏK
-  // const addBasketItem = useBasketStore.getState().addBasketItem;
   const addBasketItem = useBasketStore((store) => store.addBasketItem);
-  //! MƏHSULU SƏBƏTƏ ƏLAVƏ ETMƏK
-  const handleAdBasket = async () => {
-    if (isLoading || isActiveIcon) return;
+
+  const handleAddBasket = async () => {
+    if (isLoading || isInBasket) return;
 
     setIsLoading(true);
-
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
       addBasketItem(product);
-      showToast("Qaz təzyiq tənzimləyicisi səbətə əlavə edildi");
+      showToast(`${product.title} səbətə əlavə edildi`);
     } finally {
       setIsLoading(false);
     }
   };
+
   return (
     <button
       type="button"
-      disabled={isLoading || isActiveIcon}
-      onClick={handleAdBasket}
-      aria-label={isActiveIcon ? "Bəyənməni geri götür" : "Bəyən"}
+      disabled={isLoading || isInBasket}
+      onClick={handleAddBasket}
+      aria-label={isInBasket ? "Səbətdədir" : "Səbətə əlavə et"}
     >
-      {isActiveIcon ? (
-        <BiSolidBasket className="size-6 max-[1000px]:size-4 text-(--logo-color) cursor-pointer transition-colors duration-200" />
+      {isInBasket ? (
+        <BiSolidBasket className="size-6 cursor-pointer text-(--logo-color) transition-colors duration-200 max-[1000px]:size-4" />
       ) : (
-        <CiShoppingBasket className="size-6 max-[1000px]:size-4 text-(--secondary-color) hover:text-(--logo-color) cursor-pointer transition-colors duration-200" />
+        <CiShoppingBasket className="size-6 cursor-pointer text-(--secondary-color) transition-colors duration-200 hover:text-(--logo-color) max-[1000px]:size-4" />
       )}
     </button>
   );

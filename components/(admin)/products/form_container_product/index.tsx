@@ -8,17 +8,19 @@ import MetaSection from "@/components/(admin)/common/form/meta_section";
 import { useEntityForm } from "@/components/(admin)/common/form/use_entity_form";
 import SeoSection from "../../common/form/seo_section";
 import { createProductInitialValues } from "./product_initial_values";
-import {
-  brandDatas,
-  categorieDatas,
-  productSections,
-} from "@/api/linklerin_muveqqeti_yerlesmesi";
+import { brandDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 import { FormMode } from "@/types/common";
 import { productSchema } from "@/validations/(admin)/product_validation";
 import RichTextareaField from "../../common/form/rich_textarea_field";
 import { ProductAdminFormValues } from "@/types/product";
 import SelectField from "../../common/select_field";
 import CheckboxGroup from "../../common/checkbox_group";
+import { useEffect, useState } from "react";
+import { getDataAllSection } from "@/api/sections_request";
+import { ProductSectionDtoType } from "@/types/section";
+import { CategoryChildDtoType } from "@/types/category";
+import { getDataAllCategoryChild } from "@/api/categories_request";
+import { getDataAllBrands } from "@/api/brands_request";
 
 interface Props {
   product?: ProductAdminFormValues;
@@ -27,6 +29,31 @@ interface Props {
 
 const FormContainerProductComponent = ({ product, mode }: Props) => {
   const initialValues = product ?? createProductInitialValues();
+  const [productSections, setProduCtSections] = useState<
+    ProductSectionDtoType[]
+  >([]);
+
+  const [productCategoryChild, setProductCategoryChild] = useState<
+    CategoryChildDtoType[]
+  >([]);
+  
+  const [productBrands, setProductBrands] = useState<
+    CategoryChildDtoType[]
+  >([]);
+
+  useEffect(() => {
+    getDataAllSection<ProductSectionDtoType>().then((response) =>
+      setProduCtSections(response),
+    );
+
+    getDataAllCategoryChild<CategoryChildDtoType>().then((response) =>
+      setProductCategoryChild(response),
+    );
+
+        getDataAllBrands<CategoryChildDtoType>().then((response) =>
+      setProductBrands(response),
+    );
+  }, []);
 
   const {
     values: p,
@@ -54,10 +81,6 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
     .filter((brand) => brand.isPublished)
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
-  const sortedCategories = [...categorieDatas].sort(
-    (a, b) => (a.order ?? 0) - (b.order ?? 0),
-  );
-
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
       {/* Əsas məlumatlar */}
@@ -80,14 +103,6 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
           placeholder="Məsələn: Sənaye qaz sistemləri üçün qaz filtri"
         />
 
-        {/* <TextareaField
-          label="Məhsul haqqında"
-          name="description"
-          value={p.description ?? ""}
-          onChange={handleChange}
-          error={errors.description}
-          desc="Məhsulun xüsusiyyətlərini və istifadə sahələrini ətraflı təsvir edin."
-        /> */}
         <RichTextareaField
           label="Məhsul haqqında"
           name="description"
@@ -113,7 +128,7 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
             label="Qiymət (AZN)"
             name="price"
             type="number"
-            value={p.price}
+            value={p.price == 0 ? "" : p.price}
             onChange={handleChange}
             error={errors.price}
             placeholder="Məsələn: 85"
@@ -133,7 +148,7 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
             label="Anbar qalığı"
             name="stockQuantity"
             type="number"
-            value={p.stockQuantity}
+            value={p.stockQuantity == 0 ? "" : p.stockQuantity}
             onChange={handleChange}
             error={errors.stockQuantity}
             placeholder="Məsələn: 30"
@@ -170,9 +185,9 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
             label="Məhsul kateqoriyası"
             placeholder="Kateqoriya seçin"
             value={p.categoryId}
-            options={sortedCategories.map((category) => ({
+            options={productCategoryChild.map((category) => ({
               id: category.id,
-              title: category.title,
+              title: category.name,
             }))}
             error={errors.categoryId}
             onChange={(value) => setField("categoryId", value ?? 0)}
@@ -184,7 +199,7 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
             label="Məhsulun brendi"
             placeholder="Brend seçin"
             value={p.brandId}
-            options={activeBrands.map((brand) => ({
+            options={productBrands.map((brand) => ({
               id: brand.id,
               title: brand.name,
             }))}
@@ -215,11 +230,11 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
       {/* Meta məlumatları */}
       <MetaSection
         order={p.order}
-        createdAt={p.createdAt}
         isPublished={p.isPublished}
+        mode={mode}
         publishLabel="Məhsul dərc edilib"
         onChange={handleChange}
-        onPublishChange={(v) => setField("isPublished", v)}
+        onPublishChange={(value) => setField("isPublished", value)}
       />
 
       <FormActions loading={loading} message={message} />

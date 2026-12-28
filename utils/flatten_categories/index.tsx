@@ -1,5 +1,4 @@
 import {
-  allNavigationDatas,
   categoryDatas,
 } from "@/api/linklerin_muveqqeti_yerlesmesi";
 import { NavigationType } from "@/types/links";
@@ -11,7 +10,7 @@ export const flattenNavigation = (items: NavigationType[]) =>
   );
 
 //! Bütün naviqasiya elementləri.
-export const flattenAllNavigationDatas = flattenNavigation(allNavigationDatas);
+// export const flattenAllNavigationDatas = flattenNavigation(allNavigationDatas);
 
 //! Kateqoriyalar və birbaşa alt kateqoriyaları.
 export const flattenCategoryDatas = categoryDatas.flatMap((category) => [

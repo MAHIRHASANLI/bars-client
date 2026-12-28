@@ -27,25 +27,29 @@ export function useEntityForm<T extends object>(
   const [message, setMessage] = useState<FormMessage>(null);
   const [errors, setErrors] = useState<FormErrors>({});
 
-  const handleChange: ChangeHandler = (e) => {
-    const { name, value, type } = e.target;
+const handleChange: ChangeHandler = (e) => {
+  const { name, value, type } = e.target;
 
-    setValues((prev) => ({
-      ...prev,
-      [name]:
-        type === "number"
-          ? value === ""
-            ? ""
-            : Number(value)
-          : value,
-    }) as T);
+  const newValue =
+    type === "checkbox"
+      ? (e.target as HTMLInputElement).checked
+      : type === "number"
+        ? value === ""
+          ? ""
+          : Number(value)
+        : value;
 
-    setErrors((prev) => {
-      const updated = { ...prev };
-      delete updated[name];
-      return updated;
-    });
-  };
+  setValues((prev) => ({
+    ...prev,
+    [name]: newValue,
+  }) as T);
+
+  setErrors((prev) => {
+    const updated = { ...prev };
+    delete updated[name];
+    return updated;
+  });
+};
 
 const setField = <K extends keyof T>(key: K, value: T[K]) => {
   console.log("SET FIELD:", key, value);

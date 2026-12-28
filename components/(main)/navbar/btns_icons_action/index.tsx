@@ -1,7 +1,7 @@
 import BtnFolloverComponent from "../btn_icon_follover";
 import BtnIconUserComponent from "../btn_icon_user/icon";
 import PhoneIconComponent from "../btn_phone_icon/icon";
-import BasketIconComponent from "../btn_basket/icon";
+import BasketIconComponent from "../basket/icon";
 
 //* NAVBAR-DAKI ƏMƏLİYYAT İKONLARI
 // Telefon, istifadəçi hesabı, izləmə siyahısı və səbət ikonlarını bir araya gətirir.

@@ -1,37 +1,51 @@
 import { deleteFetchData, getFetchData, getFetchDataByPath, postFetchData, putFetchData } from "./base_request";
 import { ProductAdminFormValues } from "@/types/product";
 
+const PRODUCT_ENDPOINT = "product";
+const PRODUCT_ADMIN_ENDPOINT = `${PRODUCT_ENDPOINT}/admin`;
+
 //! PRODUCTS CLIENT REQUEST
-export const getDataProducts = () => {
-    return getFetchData("product");
+export const getDataProducts = <T>(): Promise<T[]> => {
+    return getFetchData<T>(PRODUCT_ENDPOINT);
 };
 
 //! PRODUCT BY SLUG CLIENT REQUEST
-export const getDataProductBySlug = (slug: string) => {
-    return getFetchDataByPath(`product/${slug}`);
+export const getDataProductBySlug = <T>(slug: string):Promise<T> => {
+    return getFetchDataByPath<T>(`${PRODUCT_ENDPOINT}/${slug}`);
 };
 //! PRODUCTS ADMIN REQUEST
-export const getDataProductsAdmin = (page: number = 1, pageSize: number = 20) => {
-    return getFetchData(
-        `product/admin?page=${page}&pageSize=${pageSize}`
+export const getDataProductsAdmin = <T>(page: number = 1, pageSize: number = 20):Promise<T[]> => {
+    return getFetchData<T>(
+        `${PRODUCT_ADMIN_ENDPOINT}?page=${page}&pageSize=${pageSize}`
     );
 };
 //! PRODUCT BY ID ADMIN REQUEST
-export const getDataProductByIdAdmin = (id: number) => {
-    return getFetchDataByPath(`product/admin/${id}`);
+export const getDataProductByIdAdmin = <T>(id: number):Promise<T> => {
+    return getFetchDataByPath<T>(`${PRODUCT_ADMIN_ENDPOINT}/${id}`);
 };
 
 //! PRODUCT UPDATE ADMIN
-export const putDataProductAdmin = (id: number, product: ProductAdminFormValues) => {
-    return putFetchData<ProductAdminFormValues>(`product/admin/${id}`, product);
-}
+export const putDataProductAdmin = (
+    id: number,
+    product: ProductAdminFormValues
+) => {
+    return putFetchData<ProductAdminFormValues>(
+        `${PRODUCT_ADMIN_ENDPOINT}/${id}`,
+        product
+    );
+};
 
 //! PRODUCT POST ADMIN
-export const postDataProductAdmin = (product: ProductAdminFormValues) => {
-    return postFetchData<ProductAdminFormValues>("product/admin", product);
-}
+export const postDataProductAdmin = (
+    product: ProductAdminFormValues
+) => {
+    return postFetchData<ProductAdminFormValues>(
+        PRODUCT_ADMIN_ENDPOINT,
+        product
+    );
+};
 
-//! PEODUCT DELETE ADMIN    
-export const deleteDataProductAdmin = (id: number) =>{
-     return deleteFetchData(`product/admin/${id}`);
-}
+//! PRODUCT DELETE ADMIN
+export const deleteDataProductAdmin = (id: number) => {
+    return deleteFetchData(`${PRODUCT_ADMIN_ENDPOINT}/${id}`);
+};

@@ -61,7 +61,7 @@ export const LinksComponent = ({
 useEffect(() => {
   const fetchCategories = async () => {
     try {
-      const response = await getDataAllCategories();
+      const response = await getDataAllCategories<CategoryType>();
       setCategoryDatas(response);
     } catch (error) {
       console.error("Kateqoriyalar yüklənmədi:", error);
@@ -71,12 +71,12 @@ useEffect(() => {
   fetchCategories();
 }, []);
 
-  console.log("ss: ", categoryDatas)
-const allNavigationDatas: NavigationTypes[] = [
-  ...categoryDatas,
-  ...navLinkDatas,
-].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-
+  // console.log("ss: ", categoryDatas)
+  const allNavigationDatas: NavigationTypes[] = [
+    ...categoryDatas,
+    ...navLinkDatas,
+  ].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+ 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.currentTarget.blur();
 
@@ -110,7 +110,7 @@ const allNavigationDatas: NavigationTypes[] = [
 
           return (
             <li
-              key={isCategory ? `category-${item.id}` : `link-${item.slug}`}
+              key={item.slug}
               className={`
                 group relative
                 max-[1000px]:border-px

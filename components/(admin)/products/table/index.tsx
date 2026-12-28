@@ -11,12 +11,11 @@ import { StatusFilter } from "../../common/status_filter";
 
 // Məhsul cədvəlinin sütun konfiqurasiyası
 import { productColumns } from "../product_columns";
-
-// Məhsulun TypeScript tipi
-import { ProductType } from "@/types/links";
+ 
 
 // Axtarış üçün custom Hook
 import useSearch from "@/hooks/use_search";
+import { ProductAdminListItemDto } from "@/types/product";
 
 // API-dən məhsulları əldə etmək üçün funksiya
 // import { getDataProducts } from "@/api/get_requests";
@@ -24,19 +23,17 @@ import useSearch from "@/hooks/use_search";
 export default function TableProductsComponent({
   productDatas,
 }: {
-  productDatas: ProductType[];
+  productDatas: ProductAdminListItemDto[];
 }) {
   const [filter, setFilter] = useState<StatusFilter>("all");
 
   // Məhsulların hansı məlumatlara görə axtarılacağını müəyyən edirik
   const getSearchValue = useCallback(
-    (product: ProductType) =>
+    (product: ProductAdminListItemDto) =>
       [
         product.title,
-        product.subtitle,
-        product.slug,
-        product.brand?.name,
-        product.productCategory?.title,
+        // product.brand?,
+        // product.productCategory?.title,
       ]
         // Boş və null dəyərləri siyahıdan çıxarırıq
         .filter(Boolean)
@@ -47,7 +44,7 @@ export default function TableProductsComponent({
 
   // Custom useSearch Hook vasitəsilə axtarış funksionallığını əldə edirik
   const { searchQuery, setSearchQuery, filteredData, handleSearch } =
-    useSearch<ProductType>({
+    useSearch<ProductAdminListItemDto>({
       // Axtarış aparılacaq məhsul siyahısı
       data: productDatas,
       // Axtarış zamanı istifadə ediləcək məlumatlar

@@ -1,8 +1,13 @@
 const BASE_URL = "https://localhost:7078/api";
 
 //TODO GET - Bütün məlumatlar
-export const getFetchData = async <T>(pathname: string): Promise<T> => {
-  const response = await fetch(`${BASE_URL}/${pathname}`);
+export const getFetchData = async <T>(
+  pathname: string,
+  cache: RequestCache = "default",
+): Promise<T[]> => {
+  const response = await fetch(`${BASE_URL}/${pathname}`, {
+    cache,
+  });
 
   if (!response.ok) {
     const errorData = await response.text();
@@ -14,38 +19,40 @@ export const getFetchData = async <T>(pathname: string): Promise<T> => {
       url: `${BASE_URL}/${pathname}`,
     });
 
-    throw new Error(
-      `API Error: ${response.status} - ${errorData}`
-    );
+    throw new Error(`API Error: ${response.status} - ${errorData}`);
   }
 
   return response.json();
 };
 
-//TODO GET BY ID
-export const getFetchDataByPath = async (pathname: string) => {
+// TODO GET BY ID
+export const getFetchDataByPath = async <T>(
+  pathname: string,
+  cache: RequestCache = "default",
+): Promise<T> => {
   try {
-    const response = await fetch(`${BASE_URL}/${pathname}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      // cache: "no-store",
+    const url = `${BASE_URL}/${pathname}`;
+
+    console.log("API URL:", url);
+
+    const response = await fetch(url, {
+      cache,
     });
 
-    const data = await response.text();
-
     if (!response.ok) {
-      throw new Error(`API Error: ${response.status} - ${data}`);
+      const errorData = await response.text();
+
+      throw new Error(
+        `API Error: ${response.status} - ${errorData}`,
+      );
     }
 
-    return JSON.parse(data);
+    return response.json();
   } catch (error) {
-    console.error("GET BY Pathname ERROR:", error);
+    console.error("Fetch error:", error);
     throw error;
   }
 };
-
 //TODO PUT SORGUSU
 export const putFetchData = async <TRequest, TResponse = TRequest>(pathname: string, dto: TRequest): Promise<TResponse | null> => {
   try {

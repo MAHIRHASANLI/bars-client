@@ -1,45 +1,17 @@
-import { ImageItem } from "@/components/(admin)/common/form/image_alt_section";
-
-// ProductCardDto: kartlar
-export type ProductCard = {
-  id: number;
-  title: string;
-  subtitle: string;
-  slug: string;
-  price: number;
-  discountPrice: number | null;
-  badge: string | null;
-  mainImageUrl: string | null;
-};
-
-// SectionWithProductsDto: ana səhifə
-export type ProductSection = {
-  id: number;
-  name: string;
-  products: ProductCard[];
-};
-
-// ProductDetailDto: məhsul səhifəsi
-export type ProductDetail = Omit<ProductCard, "mainImageUrl"> & {
-  description: string | null;
-  inStock: boolean;
-  brandName: string | null;
-  categoryName: string;
-  imageUrls: string[];
-  metaTitle: string | null;
-  metaDescription: string | null;
-};
+ 
 
 // ProductAdminListDto: admin cədvəli
-export type ProductAdminListItem = {
+export type ProductAdminListItemDto = {
   id: number;
   title: string;
   price: number;
+  brand?: string;
   stockQuantity: number;
   isPublished: boolean;
   order: number;
   categoryName: string;
   createdAt: string;
+  discountPrice: number | null;
 };
 
 // ProductAdminFormDto: əlavə et və redaktə
@@ -74,3 +46,33 @@ export interface ProductImageDto {
     altText: string;
     file?: File;
 }
+// ProductCardDto
+export type ProductCard = {
+  id: number;
+  title: string;
+  subtitle: string;
+  slug: string;
+  price: number;
+  discountPrice: number | null;
+  badge: string | null;
+  mainImage: ProductImageDto | null;
+};
+
+// ProductSectionWithProductsDto
+export type ProductSection = {
+  id: number;
+  title: string;
+  slug: string;
+  products: ProductCard[];
+};
+
+// ProductDetailDto
+export type ProductDetail = Omit<ProductCard, "mainImage"> & {
+  description: string | null;
+  inStock: boolean;
+  brand: string | null;
+  brandCountry: string | null;
+  images: ProductImageDto[];
+  metaTitle: string | null;
+  metaDescription: string | null;
+};

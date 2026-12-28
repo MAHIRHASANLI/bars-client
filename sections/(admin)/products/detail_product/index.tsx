@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 
 const UpdateProductSection = async ({ id }: { id: string }) => {
   const product = await getDataProductByIdAdmin(Number(id));
-  console.log("product-; ",product)
-  console.log("Product Images: ", product.images)
+ 
   if (!product) notFound();
 
   return <FormContainerProductComponent product={product} mode="update" />;

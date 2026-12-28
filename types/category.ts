@@ -1,5 +1,5 @@
 // 1. CategoryType
-export type CategoryType = {
+export type CategoryDtoType = {
   id: number;
   name: string;
   slug: string;
@@ -8,8 +8,24 @@ export type CategoryType = {
   showInNavbar: boolean;
   showInCategorySection: boolean;
   parentId: number | null;
-  children: CategoryType[];
+  children: CategoryDtoType[];
 };
+
+
+export type CategoryChildDtoType = {
+  id: number;
+  name: string;
+};
+
+export type CategorySectionDtoType = {
+  id: number;
+  name: string;
+  slug: string;
+  order: number | null;
+  imageUrl: string | null;
+  showInCategorySection: boolean;
+}
+
 // 2. CategorySaveType
 export type CategorySaveType = {
   name: string;
@@ -23,13 +39,13 @@ export type CategorySaveType = {
 
 
 // 3. CategoryResponseType
-export type CategoryResponseType = CategoryType & {
+export type CategoryResponseType = CategoryDtoType & {
   children: CategoryResponseType[];
 };
 
 
 // 4. CategoryUpdateType
- 
+
 export type CategoryUpdateType = CategorySaveType;
 
 
@@ -40,4 +56,4 @@ export type NavLinkType = {
   order: number;
 };
 
-export type NavigationTypes = NavLinkType | CategoryType;
+export type NavigationTypes = NavLinkType | CategoryDtoType;

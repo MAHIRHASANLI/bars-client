@@ -1,13 +1,12 @@
 import FormField from "../form_field";
 import FormBlock from "../form_block";
 import { ChangeHandler } from "../use_entity_form";
-
- 
+import { FormMode } from "@/types/common";
 
 type Props = {
-  order?: number | null;
-  createdAt?: string;
+  order: number;
   isPublished: boolean;
+  mode: FormMode;
   publishLabel?: string;
   onChange: ChangeHandler;
   onPublishChange: (value: boolean) => void;
@@ -15,26 +14,25 @@ type Props = {
 
 export default function MetaSection({
   order,
-  createdAt,
   isPublished,
+  mode,
   publishLabel = "Dərc edilib",
   onChange,
   onPublishChange,
 }: Props) {
   return (
     <FormBlock title="Əlavə məlumatlar">
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <FormField label="Sıralama nömrəsi" name="order" type="number" value={order ?? ""} onChange={onChange} />
-        {createdAt && (
+      {mode === "update" && (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <FormField
-            label="Yaradılma tarixi"
-            name="createdAt"
-            value={new Date(createdAt).toLocaleDateString("az-AZ")}
-            onChange={() => {}}
-            // readOnly
+            label="Sıralama nömrəsi"
+            name="order"
+            type="number"
+            value={order === 0 ? "" : order}
+            onChange={onChange}
           />
-        )}
-      </div>
+        </div>
+      )}
 
       <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-gray-700 dark:text-gray-300">
         <input

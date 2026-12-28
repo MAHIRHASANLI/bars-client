@@ -9,6 +9,9 @@ import { IoStorefrontOutline } from "react-icons/io5";
 import { CiDeliveryTruck } from "react-icons/ci";
 import { MdOutlineSecurity } from "react-icons/md";
 import ShareComponent from "@/components/(main)/detail_category/shared_component";
+import { getDataProductBySlug } from "@/api/products_request";
+import { ProductDetail } from "@/types/product";
+import { getPrice } from "@/utils/get_price";
 
 interface Props {
   params: Promise<{
@@ -27,31 +30,25 @@ const ProductDetailSection = async ({ params }: Props) => {
   const productUrl = `product/${slug.slice(0, -1).join("/")}/${productSlug}`;
 
   // Məhsulu adına görə tapırıq.
-  const product = productDatas.find(
-    (item) =>
-      item.slug.trim().toLocaleLowerCase() ===
-      productSlug.trim().toLocaleLowerCase(),
-  );
+  const product = await getDataProductBySlug<ProductDetail>(productSlug);
+ 
 
   // Məhsul tapılmadısa 404
   if (!product) notFound();
-
-  const hasDiscount =
-    typeof product.oldPrice === "number" && product.oldPrice > product.price;
-
+  const { hasDiscount, currentPrice } = getPrice(product);
   return (
     <section className="mx-auto max-w-7xl px-4 py-10">
       <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
         {/* Sol: şəkillər yuxarıdan aşağı */}
         <div className="flex flex-col gap-4">
-          {product.imgUrls.map((src, i) => (
+          {product.images.map((img, i) => (
             <div
               key={i}
               className="flex items-center justify-center rounded-2xl bg-gray-50 p-6"
             >
               <Image
-                src={src}
-                alt={`${product.title} - ${i + 1}`}
+                src={img.imageUrl}
+                alt={img.altText || product.title}
                 priority={i === 0}
                 className="max-h-130 w-auto object-contain"
               />
@@ -84,18 +81,26 @@ const ProductDetailSection = async ({ params }: Props) => {
 
           {/* Qiymət */}
           <div className="flex items-baseline gap-3">
-            <p className="text-3xl font-bold">{product.price} ₼</p>
+            <p className="text-3xl font-bold">{currentPrice} ₼</p>
             {hasDiscount && (
               <p className="text-lg text-gray-400 line-through">
-                {product.oldPrice} ₼
+                {hasDiscount} ₼
               </p>
             )}
           </div>
 
           {/* Miqdar */}
           <div>
+            
             <span className="block mb-2 font-semibold">Miqdarı</span>
-            <QuantitySelectorComponent item={product} />
+            <QuantitySelectorComponent item={{id:product.id,
+              title:product.title,
+              subtitle: product.title,
+              slug: product.slug,
+              price:product.price,
+              discountPrice: product.discountPrice,
+              badge: product.badge,
+            }} />
           </div>
 
           {/* Çatdırılma */}

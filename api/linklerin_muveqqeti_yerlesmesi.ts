@@ -2,6 +2,51 @@ import { BranchType, BusinessAreaCardProps, CategoryType, NavigationType, NavLin
 import img from "@/images/saygac-temiri-img.png";
 import { ServiceType } from "@/sections/(main)/home/services_and_more_section";
 
+export const navLinkDatas = [
+  {
+    name: "Axtarış nəticələri",
+    slug: "/search",
+    showInNavbar: false,
+    order: 100,
+  },
+  {
+    name: "Ustalar üçün",
+    slug: "/ustalar-ucun",
+    showInNavbar: true,
+    order: 200,
+  },
+  {
+    name: "Seçilmişlər",
+    slug: "/favorites",
+    showInNavbar: false,
+    order: 200,
+  },
+  {
+    name: "Filiallar",
+    slug: "/branches",
+    showInNavbar: true,
+    order: 300,
+  },
+  {
+    name: "Texniki servis",
+    slug: "/isupport",
+    showInNavbar: true,
+    order: 400,
+  },
+  {
+    name: "Brendlər",
+    slug: "/brands",
+    showInNavbar: true,
+    order: 500,
+  },
+  {
+    name: "Əlaqə",
+    slug: "/contact",
+    showInNavbar: true,
+    order: 600,
+  },
+];
+
 //? --------------------------------------ANA SEHIFE--------------------------------------------------------------------------
 //! ANA SEHIFEDE-2-cu section | butun mehsullar ve category sehifesinde ilk section datalari
 export const allProductsCatecorySectionDatas: ProductCategoryType[] = [
@@ -670,50 +715,7 @@ export const sparePartsSectionDatas: ProductType[] = [
 ];
 
  //!---ESASLAR___________________------------------------------------------
-export const navLinkDatas: NavLinkType[] = [
-  {
-    name: "Axtarış nəticələri",
-    slug: "/search",
-    showInNavbar: false,
-    order: 100,
-  },
-  {
-    name: "Ustalar üçün",
-    slug: "/ustalar-ucun",
-    showInNavbar: true,
-    order: 200,
-  },
-    {
-    name: "Seçilmişlər",
-    slug: "/favorites",
-    showInNavbar: false,
-    order: 200,
-  },
-  {
-    name: "Filiallar",
-    slug: "/branches",
-    showInNavbar: true,
-    order: 300,
-  },
-  {
-    name: "Texniki servis",
-    slug: "/isupport",
-    showInNavbar: true,
-    order: 400,
-  },
-  {
-    name: "Brendlər",
-    slug: "/brands",
-    showInNavbar: true,
-    order: 500,
-  },
-  {
-    name: "Əlaqə",
-    slug: "/contact",
-    showInNavbar: true,
-    order: 600,
-  },
-];
+
 export const categoryDatas: CategoryType[] = [
   {
     id: 1,
@@ -1119,10 +1121,6 @@ export const categoryDatas: CategoryType[] = [
   
 ];
   // Kateqoriyaları və adi linkləri birləşdirir.
-export const allNavigationDatas: NavigationType[] = [
-    ...categoryDatas,
-    ...navLinkDatas,
-  ].sort((a, b) => a.order - b.order);
 
  export const productDatas: ProductType[] = [
   // ───────── YAPIŞDIRICILAR ─────────

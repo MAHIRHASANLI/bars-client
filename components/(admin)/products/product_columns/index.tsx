@@ -1,13 +1,13 @@
 
 import Image from "next/image";
 import { HiOutlinePencilSquare, HiOutlineTrash } from "react-icons/hi2";
-import { ProductType } from "@/types/links";
 import { DataTableColumn } from "../../common/data_table_types";
 import img from "@/images/korrektor-temiri-img.jpg";
 import { formatPrice } from "@/utils/format_price_component";
 import Link from "next/link";
 import {  formatDateDots } from "@/utils/format_date";
-export const productColumns: DataTableColumn<ProductType>[] = [
+import { ProductAdminListItemDto } from "@/types/product";
+export const productColumns: DataTableColumn<ProductAdminListItemDto>[] = [
 {
   key: "image",
   title: "Şəkil",
@@ -45,9 +45,9 @@ export const productColumns: DataTableColumn<ProductType>[] = [
         <span className="font-medium text-gray-800 dark:text-white">
           {product.title}
         </span>
-        <span className="text-xs text-gray-500">
+        {/* <span className="text-xs text-gray-500">
           {product.subtitle}
-        </span>
+        </span> */}
       </div>
     ),
   },
@@ -67,15 +67,15 @@ export const productColumns: DataTableColumn<ProductType>[] = [
       </span>
     ),
   },
-  {
-    key: "category",
-    title: "Kateqoriya",
-    render: (product) => (
-      <span className="text-gray-600 dark:text-gray-300">
-        {product.productCategory?.title ?? "—"}
-      </span>
-    ),
-  },
+  // {
+  //   key: "category",
+  //   title: "Kateqoriya",
+  //   render: (product) => (
+  //     <span className="text-gray-600 dark:text-gray-300">
+  //       {product.productCategory?.title ?? "—"}
+  //     </span>
+  //   ),
+  // },
   {
     key: "status",
     title: "Status",
