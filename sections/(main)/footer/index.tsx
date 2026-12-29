@@ -11,9 +11,9 @@ import numberOneLogo from "@/images/numberone-logo.png";
 import { MdOutlineMail } from "react-icons/md";
 import { CiFacebook } from "react-icons/ci";
 import { AiOutlineTikTok } from "react-icons/ai";
-import { categoryDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
+// import { categoryDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 
-const categoryLinks = categoryDatas.filter((l) => l.slug?.startsWith("/category"));
+// const categoryLinks = categoryDatas.filter((l) => l.slug?.startsWith("/category"));
 
 const columns = [
   {
@@ -67,13 +67,13 @@ const FooterComponent = () => {
           <div>
             <h3 className={titleClass}>Mağaza</h3>
             <ul className="flex flex-col gap-3">
-              {categoryLinks.map((item) => (
+              {/* {categoryLinks.map((item) => (
                 <li key={item.slug}>
                   <Link href={item.slug || ""} className={linkClass}>
                     {item.name}
                   </Link>
                 </li>
-              ))}
+              ))} */}
             </ul>
           </div>
 

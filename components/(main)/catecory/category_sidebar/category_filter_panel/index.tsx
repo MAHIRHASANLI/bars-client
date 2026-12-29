@@ -4,16 +4,15 @@ import Link from "next/link";
 import { useState } from "react";
 import FormPriceRangeFilterComponent from "../form_price_range_filter";
 import { PriceRange } from "@/sections/(main)/category/category_campaign";
-import { categoryDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
+import { CategoryWithProductType } from "@/types/category";
 import { generateCategoryUrl } from "@/utils/generate_category_url";
 
 type CategoryFilterPanelProps = {
   isFilterOpen: boolean;
   setIsFilterOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  currentCategory: (typeof categoryDatas)[number];
-  setPriceRange: React.Dispatch<React.SetStateAction<PriceRange>>
+  currentCategory: CategoryWithProductType;
+  setPriceRange: React.Dispatch<React.SetStateAction<PriceRange>>;
 };
-
 const CategoryFilterPanelComponent = ({
   isFilterOpen,
   setIsFilterOpen,
@@ -81,7 +80,7 @@ const CategoryFilterPanelComponent = ({
             </svg>
           </button>
 
-          {isCategoryOpen && (
+         {isCategoryOpen && categoryItems.length > 0 && (
             <ul className="mt-3 flex flex-col gap-3 pl-7 max-[1000px]:pl-4">
               {categoryItems.map((child) => (
                 <li key={child.slug}>

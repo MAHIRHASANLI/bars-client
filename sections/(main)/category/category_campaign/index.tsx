@@ -1,31 +1,27 @@
 "use client";
+
+import { useState } from "react";
 import CategoryProductsComponent from "@/components/(main)/catecory/category_products";
 import CategorySidebarComponent from "@/components/(main)/catecory/category_sidebar";
-import { CategoryType } from "@/types/links";
-import { useState } from "react";
+import { CategoryWithProductType } from "@/types/category";
+
 export type PriceRange = {
   min: number | null;
   max: number | null;
 };
+
+// Yalnız category qəbul edir, setPriceRange yoxdur
 const CategoryCampaignComponent = ({
   category,
 }: {
-  category: CategoryType;
+  category: CategoryWithProductType;
 }) => {
-  // Qiymət aralığını idarə edir.
-  const [priceRange, setPriceRange] = useState<PriceRange>({min: null,max: null,});
-
- 
+  const [priceRange, setPriceRange] = useState<PriceRange>({ min: null, max: null });
 
   return (
-    <div className="grid grid-cols-[290px_minmax(0,1fr)] gap-8 mt-2 py-8 border-t border-(--line-color) max-[1000px]:grid-cols-1 max-[1000px]:gap-4 max-[1000px]:py-4">
-      {/* Sol tərəf: Filterlər */}
-      <CategorySidebarComponent setPriceRange={setPriceRange}   pathname={category.slug}/>
-      {/* Sağ tərəf: Məhsullar */}
-      <CategoryProductsComponent
-        pathname={category.slug}
-        priceRange={priceRange}
-      />
+    <div className="mt-2 grid grid-cols-[290px_minmax(0,1fr)] gap-8 border-t border-(--line-color) py-8 max-[1000px]:grid-cols-1 max-[1000px]:gap-4 max-[1000px]:py-4">
+      <CategorySidebarComponent category={category} setPriceRange={setPriceRange} />
+   <CategoryProductsComponent products={category.products} priceRange={priceRange} />
     </div>
   );
 };

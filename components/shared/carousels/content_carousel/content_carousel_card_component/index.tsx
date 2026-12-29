@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPrice } from "@/utils/format_price_component";
 import { ProductCard } from "@/types/product";
+import { getImageUrl } from "@/utils/image_url";
 
 const ContentCarouselCardComponent = ({ item }: { item: ProductCard }) => {
   // Endirimin olub-olmadığını yoxlayırıq.
@@ -44,8 +45,8 @@ const ContentCarouselCardComponent = ({ item }: { item: ProductCard }) => {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 rounded-b-2xl bg-linear-to-t from-(--img-bg-color) via-(--img-bg-color)/40 to-transparent transition-opacity duration-500 ease-out group-hover:opacity-0 motion-reduce:transition-none" />
 
           <Image
-            src={item.mainImageUrl?.imageUrl ?? "/no-image.png"}
-            alt={item.mainImageUrl?.altText || item.title}
+            src={getImageUrl(item.mainImage?.imageUrl ?? "/no-image.png")}
+            alt={item.mainImage?.altText || item.title}
             fill
             sizes="(max-width: 800px) 80vw, 33vw"
             className="object-contain mix-blend-multiply"

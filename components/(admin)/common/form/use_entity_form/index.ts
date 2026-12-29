@@ -27,41 +27,41 @@ export function useEntityForm<T extends object>(
   const [message, setMessage] = useState<FormMessage>(null);
   const [errors, setErrors] = useState<FormErrors>({});
 
-const handleChange: ChangeHandler = (e) => {
-  const { name, value, type } = e.target;
+  const handleChange: ChangeHandler = (e) => {
+    const { name, value, type } = e.target;
 
-  const newValue =
-    type === "checkbox"
-      ? (e.target as HTMLInputElement).checked
-      : type === "number"
-        ? value === ""
-          ? ""
-          : Number(value)
-        : value;
+    const newValue =
+      type === "checkbox"
+        ? (e.target as HTMLInputElement).checked
+        : type === "number"
+          ? value === ""
+            ? ""
+            : Number(value)
+          : value;
 
-  setValues((prev) => ({
-    ...prev,
-    [name]: newValue,
-  }) as T);
+    setValues((prev) => ({
+      ...prev,
+      [name]: newValue,
+    }) as T);
 
-  setErrors((prev) => {
-    const updated = { ...prev };
-    delete updated[name];
-    return updated;
-  });
-};
+    setErrors((prev) => {
+      const updated = { ...prev };
+      delete updated[name];
+      return updated;
+    });
+  };
 
-const setField = <K extends keyof T>(key: K, value: T[K]) => {
-  console.log("SET FIELD:", key, value);
+  const setField = <K extends keyof T>(key: K, value: T[K]) => {
+    // console.log("SET FIELD:", key, value);
 
-  setValues((prev) => ({ ...prev, [key]: value }));
+    setValues((prev) => ({ ...prev, [key]: value }));
 
-  setErrors((prev) => {
-    const updated = { ...prev };
-    delete updated[String(key)];
-    return updated;
-  });
-};
+    setErrors((prev) => {
+      const updated = { ...prev };
+      delete updated[String(key)];
+      return updated;
+    });
+  };
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -81,7 +81,16 @@ const setField = <K extends keyof T>(key: K, value: T[K]) => {
             validationErrors[field] = issue.message;
           }
         });
-
+        if (!result.success) {
+          console.table(
+            result.error.issues.map((i) => ({
+              field: i.path.join("."),
+              message: i.message,
+              code: i.code,
+            })),
+          );
+          console.log("values:", values);
+        }
         setErrors(validationErrors);
         return;
       }

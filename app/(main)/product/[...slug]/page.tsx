@@ -1,80 +1,49 @@
 import type { Metadata } from "next";
-
-import CategoriesContainer from "@/containers/(main)/categories_layout";
+import { cache } from "react";
+import { notFound } from "next/navigation";
 import ProductDetailSection from "@/sections/(main)/category_detail";
-import { ProductType } from "@/types/links";
+import { getDataProductBySlug } from "@/api/products_request";
+import { ProductDetailDtoType } from "@/types/product";
+import { getImageUrl } from "@/utils/image_url";
 
-// URL-dən gələn parametrlərin tipi.
-type Props = {
-  params: Promise<{
-    slug: string[];
-  }>;
-};
-
-// Səhifənin SEO məlumatları.
-// export async function generateMetadata({
-//   params,
-// }: Props): Promise<Metadata> {
-//   const { slug } = await params;
-
-//   const category = slug[0];
-//   const productSlug = slug[1];
-
-//   if (!category || !productSlug) {
-//     return {
-//       title: "Məhsul tapılmadı | BARS",
-//     };
-//   }
-
-//   const product = await getProductBySlug(category, productSlug);
-
-//   if (!product) {
-//     return {
-//       title: "Məhsul tapılmadı | BARS",
-//     };
-//   }
-
-//   return {
-//     title: product.metaTitle || product.title,
-//     description: product.metaDescription || product.description || "",
-//   };
-// }
-
-// Səhifənin görünən hissəsi.
-export default function ProductPage({ params }: Props) {
-  return (
-    <CategoriesContainer>
-      <ProductDetailSection params={params} />
-    </CategoriesContainer>
-  );
+interface Props {
+  params: Promise<{ slug: string[] }>;
 }
 
-
-
-
-// Slug vasitəsilə məhsulu backend-dən gətirir.
-export async function getProductBySlug(
-  category: string,
-  productSlug: string,
-): Promise<ProductType | null> {
+  
+const getProduct = cache(async (slug: string) => {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/products/${category}/${productSlug}`,
-      {
-        method: "GET",
-        cache: "no-store",
-      },
-    );
-
-    if (!response.ok) {
-      return null;
-    }
-
-    const product: ProductType = await response.json();
-
-    return product;
+    return await getDataProductBySlug<ProductDetailDtoType>(slug);
   } catch (error) {
-    console.error("Məhsul gətirilərkən xəta baş verdi:", error);
-    return null;
+    if (error instanceof Error && error.message.includes("API Error: 404")) notFound();
+    throw error;
   }
+});
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const product = await getProduct(slug[slug.length - 1]);
+
+  const title = product.metaTitle || product.title;
+  const description = product.metaDescription || product.subtitle;
+  const image = product.images[0];
+
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    title,
+    description,
+    alternates: { canonical: `/product/${slug.join("/")}` },
+    openGraph: {
+      title,
+      description,
+      images: image ? [getImageUrl(image.imageUrl)] : [],
+    },
+  };
+}
+
+export default async function ProductPage({ params }: Props) {
+  const { slug } = await params;
+  const product = await getProduct(slug[slug.length - 1]);
+
+  return <ProductDetailSection product={product} url={`product/${slug.join("/")}`} />;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@/styles/globals.css";
 import { Inter } from "next/font/google";
+import BasketToastComponent from "@/components/shared/toast";
 
 
 const inter = Inter({
@@ -22,6 +23,7 @@ export default function RootLayout({
     <html lang="az">
       <body className={`${inter.className}`}>
         {children}
+        <BasketToastComponent />
       </body>
     </html>
   );

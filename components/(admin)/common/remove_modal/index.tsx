@@ -9,34 +9,25 @@ interface RemoveModalProps {
   onClose: () => void;
 }
 
-const RemoveModalComponent = ({ onClose }: RemoveModalProps) => {
-  // Təsdiqləndikdə bütün favoritləri silir
-  const handleConfirm = () => {
-    onClose();
+interface RemoveModalProps {
+  title: string;
+  description: string;
+  onClose: () => void;
+  onConfirm: () => void;
+}
 
-    showToast("Seçilmişlər siyahısı təmizləndi", undefined, "success");
-  };
+const RemoveModalComponent = ({ title, description, onClose, onConfirm }: RemoveModalProps) => (
+  <ModalComponent handleCloseModal={onClose}>
+    <div className="flex flex-col gap-5 p-5">
+      <div className="flex flex-col gap-2">
+        <h3 className="text-center text-xl font-semibold">{title}</h3>
+        <p className="text-center text-sm text-(--text-secondary)">{description}</p>
+      </div>
 
-  return (
-    <ModalComponent handleCloseModal={onClose}>
-      <div className="flex flex-col gap-5 p-5">
-        <div className="flex flex-col gap-2">
-          <h3 className="text-xl font-semibold text-center">
-            Məhsulu silmək istəyirsiniz?
-          </h3>
-
-          <p className="text-sm text-(--text-secondary) text-center">
-            Bu məhsulu siyahıdan silmək istədiyinizə əminsiniz? Bu əməliyyatı
-            geri qaytarmaq mümkün olmayacaq.
-          </p>
-        </div>
-
-        <PrimaryButton onClick={onClose}>Ləğv et</PrimaryButton>
-
-        <SecondaryButton onClick={handleConfirm}>Bəli, sil</SecondaryButton>
-      </div>  
-    </ModalComponent>
-  );
-};
+      <PrimaryButton onClick={onClose}>Ləğv et</PrimaryButton>
+      <SecondaryButton onClick={onConfirm}>Bəli, sil</SecondaryButton>
+    </div>
+  </ModalComponent>
+);
 
 export default RemoveModalComponent;

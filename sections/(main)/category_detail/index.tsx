@@ -1,6 +1,4 @@
 import Image from "next/image";
-import { notFound } from "next/navigation";
-import { productDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 import StickyBasketBarComponent from "@/components/(main)/detail_category/sticky_basket_bar";
 import DetailsComponent from "@/components/(main)/detail_category/details";
 import QuantitySelectorComponent from "@/components/shared/quantity_selector";
@@ -9,48 +7,62 @@ import { IoStorefrontOutline } from "react-icons/io5";
 import { CiDeliveryTruck } from "react-icons/ci";
 import { MdOutlineSecurity } from "react-icons/md";
 import ShareComponent from "@/components/(main)/detail_category/shared_component";
-import { getDataProductBySlug } from "@/api/products_request";
-import { ProductDetail } from "@/types/product";
 import { getPrice } from "@/utils/get_price";
+import { getImageUrl } from "@/utils/image_url";
+import { ProductDetailDtoType, ProductImageDto } from "@/types/product";
 
 interface Props {
-  params: Promise<{
-    slug: string[];
-  }>;
+  product: ProductDetailDtoType;
+  url: string;
 }
 
-const ProductDetailSection = async ({ params }: Props) => {
-  // URL-dən gələn slug massivini əldə edirik.
-  const { slug } = await params;
-
-  // Slug massivinin sonuncu elementini məhsul ID-si kimi götürürük.
-  const productSlug = slug[slug.length - 1];
-
-  // Məhsulun kateqoriya yolunu və ID-sini birləşdirərək tam URL yaradırıq.
-  const productUrl = `product/${slug.slice(0, -1).join("/")}/${productSlug}`;
-
-  // Məhsulu adına görə tapırıq.
-  const product = await getDataProductBySlug<ProductDetail>(productSlug);
- 
-
-  // Məhsul tapılmadısa 404
-  if (!product) notFound();
+const ProductDetailSection = ({ product, url }: Props) => {
   const { hasDiscount, currentPrice } = getPrice(product);
+
+  // Google üçün strukturlaşdırılmış məlumat
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.metaDescription || product.subtitle,
+    image: product.images.map((img: ProductImageDto) =>
+      getImageUrl(img.imageUrl),
+    ),
+    sku: String(product.id),
+    ...(product.brand && { brand: { "@type": "Brand", name: product.brand } }),
+    offers: {
+      "@type": "Offer",
+      price: product.discountPrice ?? product.price,
+      priceCurrency: "AZN",
+      availability: `https://schema.org/${product.inStock ? "InStock" : "OutOfStock"}`,
+    },
+  };
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
-        {/* Sol: şəkillər yuxarıdan aşağı */}
+        {/* Sol: şəkillər */}
         <div className="flex flex-col gap-4">
           {product.images.map((img, i) => (
             <div
-              key={i}
-              className="flex items-center justify-center rounded-2xl bg-gray-50 p-6"
+              key={img.id}
+              className="flex items-center justify-center rounded-2xl bg-(--img-bg-color) p-6"
             >
               <Image
-                src={img.imageUrl}
+                src={getImageUrl(img.imageUrl)}
                 alt={img.altText || product.title}
-                priority={i === 0}
-                className="max-h-130 w-auto object-contain"
+                width={800}
+                height={800}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                className="max-h-96 w-fill object-contain"
               />
             </div>
           ))}
@@ -60,84 +72,109 @@ const ProductDetailSection = async ({ params }: Props) => {
         <div className="flex flex-col gap-6 lg:sticky lg:top-4 lg:self-start">
           <div className="flex flex-col gap-3">
             {product.badge && (
-              <span className="w-fit rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold uppercase text-white">
+              <span className="w-fit rounded-full bg-(--logo-color) px-3 py-1 text-xs font-semibold uppercase text-white">
                 {product.badge}
               </span>
             )}
             <h1 className="text-3xl font-bold leading-tight lg:text-4xl">
               {product.title}
             </h1>
-            <p className="line-clamp-2 text-base text-gray-600">
+            <p className="line-clamp-2 text-base text-(--secondary-color)">
               {product.subtitle}
             </p>
-            <p className="text-sm text-gray-500">Kod: {product.id}</p>
+            <p className="text-sm text-(--color-tone-neutral)">
+              Kod: {product.id}
+            </p>
+
+            {product.brand && (
+              <p className="text-sm text-(--color-tone-neutral)">
+                Brend:{" "}
+                <span className="font-semibold text-(--color-tone-blue)">
+                  {product.brand}
+                </span>
+                {product.brandCountry && ` (${product.brandCountry})`}
+              </p>
+            )}
+
+            <p
+              className={`text-sm font-semibold ${
+                product.inStock
+                  ? "text-(--color-tone-green)"
+                  : "text-(--color-tone-red)"
+              }`}
+            >
+              {product.inStock ? "Anbarda var" : "Anbarda yoxdur"}
+            </p>
           </div>
 
-          {/* Seçilmişlər */}
-          <div className="flex items-center gap-2 text-sm text-gray-600">
+          <div className="flex items-center gap-2 text-sm text-(--secondary-color)">
             <LikeButtonComponent item={product} />
             Seçilmişlərə at
           </div>
 
-          {/* Qiymət */}
           <div className="flex items-baseline gap-3">
-            <p className="text-3xl font-bold">{currentPrice} ₼</p>
+            <p
+              className={`text-3xl font-bold ${hasDiscount ? "text-(--color-tone-orange)" : ""}`}
+            >
+              {currentPrice} ₼
+            </p>
             {hasDiscount && (
-              <p className="text-lg text-gray-400 line-through">
-                {hasDiscount} ₼
+              <p className="text-lg text-(--color-tone-neutral) line-through">
+                {product.price} ₼ {/* köhnə qiymət */}
               </p>
             )}
           </div>
 
-          {/* Miqdar */}
-          <div>
-            
-            <span className="block mb-2 font-semibold">Miqdarı</span>
-            <QuantitySelectorComponent item={{id:product.id,
-              title:product.title,
-              subtitle: product.title,
-              slug: product.slug,
-              price:product.price,
-              discountPrice: product.discountPrice,
-              badge: product.badge,
-            }} />
-          </div>
+          {product.inStock && (
+            <div>
+              <span className="mb-2 block font-semibold">Miqdarı</span>
+              <QuantitySelectorComponent
+                item={{
+                  id: product.id,
+                  title: product.title,
+                  subtitle: product.subtitle,
+                  slug: product.slug,
+                  price: product.price,
+                  discountPrice: product.discountPrice,
+                  badge: product.badge,
+                }}
+              />
+            </div>
+          )}
 
-          {/* Çatdırılma */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 border-y border-(--line-color) py-4">
             <p className="text-lg font-semibold">Çatdırılma</p>
             <div className="flex flex-col gap-1 text-sm">
               <div>
-                <p className="font-semibold flex gap-2 items-center text-sm">
-                  <IoStorefrontOutline className="text-(--secondary-color) size-5" />{" "}
+                <p className="flex items-center gap-2 text-sm font-semibold">
+                  <IoStorefrontOutline className="size-5 text-(--secondary-color)" />
                   Özün götürmə
                 </p>
-                <p className="text-green-700 pl-7 mt-px">
+                <p className="mt-px pl-7 text-(--color-tone-green)">
                   Mağazadan təhvil almaq mümkün olacaq.
                 </p>
               </div>
-              <p className="font-semibold flex gap-2 items-center text-sm mt-2">
-                <CiDeliveryTruck className="text-(--secondary-color) size-5" />
+              <p className="mt-2 flex items-center gap-2 text-sm font-semibold">
+                <CiDeliveryTruck className="size-5 text-(--secondary-color)" />
                 Çatdırılma
               </p>
             </div>
           </div>
 
           <p className="flex items-center gap-2 text-lg font-semibold">
-            <MdOutlineSecurity className="text-(--secondary-color) size-5" />{" "}
+            <MdOutlineSecurity className="size-5 text-(--secondary-color)" />
             Rəsmi zəmanət — 12 ayadək
           </p>
 
-          {/* Paylaşmaq + sosial şəbəkələr */}
-          <ShareComponent url={productUrl} title={product.title} />
+          <ShareComponent url={url} title={product.title} />
         </div>
       </div>
 
-      {/* Ətraflı */}
       <DetailsComponent product={product} />
 
-      {/* Aşağıda sabit səbət paneli */}
-      <StickyBasketBarComponent product={product} hasDiscount={hasDiscount} />
+      {product.inStock && (
+        <StickyBasketBarComponent product={product} />
+      )}
     </section>
   );
 };

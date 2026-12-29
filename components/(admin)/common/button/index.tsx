@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { ReactNode } from "react";
 
@@ -46,18 +45,17 @@ const ButtonAdminComponent = ({
 
   if (href) {
     return (
-      <Link href={href} className={`${baseClass} ${disabled ? "pointer-events-none opacity-70" : ""}`}>
+      <Link
+        href={href}
+        className={`${baseClass} ${disabled ? "pointer-events-none opacity-70" : ""}`}
+      >
         {content}
       </Link>
     );
   }
 
   return (
-    <button
-      type={type}
-      disabled={disabled || loading}
-      className={baseClass}
-    >
+    <button type={type} disabled={disabled || loading} className={baseClass}>
       {content}
     </button>
   );

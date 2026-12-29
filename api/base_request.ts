@@ -1,4 +1,6 @@
-const BASE_URL = "https://localhost:7078/api";
+import { notFound } from "next/navigation";
+
+const BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}/api`;
 
 //TODO GET - Bütün məlumatlar
 export const getFetchData = async <T>(
@@ -50,43 +52,25 @@ export const getFetchDataByPath = async <T>(
     return response.json();
   } catch (error) {
     console.error("Fetch error:", error);
+    if (error instanceof Error && error.message.includes("API Error: 404")) notFound();
     throw error;
   }
 };
-//TODO PUT SORGUSU
-export const putFetchData = async <TRequest, TResponse = TRequest>(pathname: string, dto: TRequest): Promise<TResponse | null> => {
-  try {
-    const response = await fetch(`${BASE_URL}/${pathname}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(dto),
-    })
-    const data = await response.text();
 
-    if (!response.ok) {
-      throw new Error(`API Error: ${response.status} - ${data}`);
-    }
-    return data ? JSON.parse(data) : null;
-  } catch (error) {
-    console.error("GET PUT ERROR:", error);
-    throw error
-  }
-}
-
-// TODO: CREATE REQUEST
-export const postFetchData = async <TRequest, TResponse = TRequest>(
+// POST və PUT üçün ortaq funksiya
+const sendFetchData = async <TResponse>(
+  method: "POST" | "PUT",
   pathname: string,
-  dto: TRequest
+  dto: unknown,
 ): Promise<TResponse | null> => {
+  const isFormData = dto instanceof FormData;
+
   try {
     const response = await fetch(`${BASE_URL}/${pathname}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(dto),
+      method,
+      // FormData üçün Content-Type-ı brauzer özü qoyur
+      headers: isFormData ? undefined : { "Content-Type": "application/json" },
+      body: isFormData ? dto : JSON.stringify(dto),
     });
 
     const data = await response.text();
@@ -95,13 +79,24 @@ export const postFetchData = async <TRequest, TResponse = TRequest>(
       throw new Error(`API Error: ${response.status} - ${data}`);
     }
 
-    return data ? JSON.parse(data) as TResponse : null;
-
+    return data ? (JSON.parse(data) as TResponse) : null;
   } catch (error) {
-    console.error("POST ERROR:", error);
+    console.error(`${method} ERROR:`, error);
     throw error;
   }
 };
+
+//TODO PUT SORGUSU
+export const putFetchData = <TRequest, TResponse = TRequest>(
+  pathname: string,
+  dto: TRequest,
+) => sendFetchData<TResponse>("PUT", pathname, dto);
+
+// TODO: CREATE REQUEST
+export const postFetchData = <TRequest, TResponse = TRequest>(
+  pathname: string,
+  dto: TRequest,
+) => sendFetchData<TResponse>("POST", pathname, dto);
 
 // TODO: DELETE REQUEST
 export const deleteFetchData = async <TResponse = void>(pathname: string): Promise<TResponse | null> => {
@@ -112,7 +107,7 @@ export const deleteFetchData = async <TResponse = void>(pathname: string): Promi
 
     const data = await response.text();
 
-    if (!response.ok) { 
+    if (!response.ok) {
       throw new Error(`API Error: ${response.status} - ${data}`);
     }
 

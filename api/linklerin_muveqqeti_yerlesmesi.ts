@@ -716,7 +716,7 @@ export const sparePartsSectionDatas: ProductType[] = [
 
  //!---ESASLAR___________________------------------------------------------
 
-export const categoryDatas: CategoryType[] = [
+  const categoryDatas: CategoryType[] = [
   {
     id: 1,
     name: "Yapışdırıcılar",

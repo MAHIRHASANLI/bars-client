@@ -1,7 +1,7 @@
 import Image, { StaticImageData } from "next/image";
 
 type ProductThumbnailComponentProps = {
-  src: string | StaticImageData;
+  src?: string | StaticImageData | null;
   alt: string;
   badge?: number;
 };
@@ -20,13 +20,15 @@ const ProductThumbnailComponent = ({
       )}
 
       <div className="absolute inset-2">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="72px"
-        //   className="object-contain"
-        />
+        {src && (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            sizes="72px"
+            className="object-contain"
+          />
+        )}
       </div>
     </div>
   );

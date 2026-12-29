@@ -11,7 +11,7 @@ export type CartItemType = {
   price: number;
   discountPrice: number | null;
   badge: string | null;
-  imageUrl: string | null;
+  imageUrl?: string | null;
   quantity: number;
 };
 

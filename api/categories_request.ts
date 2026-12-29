@@ -25,6 +25,11 @@ export const getDataAllCategoryToSection = <T>(): Promise<T[]> => {
   return getFetchData<T>(`${CATEGORY_ENDPOINT}/section`);
 };
 
+//! CATEGORY SEHIFE: SLUG-yə görə konkret kateqoriyanı gətirir
+export const getDataBySlugCategory = <T>(slug: string): Promise<T> => {
+  return getFetchDataByPath<T>(`${CATEGORY_ENDPOINT}/${slug}`);
+};
+
 //! ADMIN: ID-yə görə konkret kateqoriyanı gətirir
 export const getDataByIdCategory = <T>(id: number): Promise<T> => {
   return getFetchDataByPath<T>(`${CATEGORY_ADMIN_ENDPOINT}/${id}`,"no-store",);

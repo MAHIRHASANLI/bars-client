@@ -1,3 +1,5 @@
+import { ProductCard } from "./product";
+
 // 1. CategoryType
 export type CategoryDtoType = {
   id: number;
@@ -15,6 +17,7 @@ export type CategoryDtoType = {
 export type CategoryChildDtoType = {
   id: number;
   name: string;
+  
 };
 
 export type CategorySectionDtoType = {
@@ -57,3 +60,13 @@ export type NavLinkType = {
 };
 
 export type NavigationTypes = NavLinkType | CategoryDtoType;
+
+
+export interface CategoryWithProductType {
+    id: number;
+    name: string;
+    slug: string;
+    parent?: CategoryWithProductType | null;
+    children: CategoryWithProductType[];
+    products: ProductCard[];
+}

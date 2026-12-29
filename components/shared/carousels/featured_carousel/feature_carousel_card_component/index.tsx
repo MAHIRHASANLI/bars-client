@@ -5,6 +5,7 @@ import BtnBasketIconComponent from "../../../buttons/btn_basket";
 import { ProductCard } from "@/types/product";
 import { formatPrice } from "@/utils/format_price_component";
 import { truncateLines } from "@/utils/truncate_lines";
+import { getImageUrl } from "@/utils/image_url";
 
 const FeaturedCardComponent = ({ item }: { item: ProductCard }) => {
   // Endirimin olub-olmadığını yoxlayırıq.
@@ -21,12 +22,12 @@ const FeaturedCardComponent = ({ item }: { item: ProductCard }) => {
 
   // Məhsul səhifəsinin URL-i.
   const productHref = `/product/${item.slug}`;
-
+console.log("img: ", item.mainImage)
   return (
     <div className="relative flex h-full min-h-98 flex-col items-center bg-white px-0 py-4 duration-300 max-[800px]:min-h-0">
       <div className="relative py-6 max-[800px]:py-4">
         <Image
-          src={item.mainImage?.imageUrl ?? "/no-image.png"}
+         src={getImageUrl(item.mainImage?.imageUrl ?? "/no-image.png")}
           alt={item.mainImage?.altText || item.title}
           width={256}
           height={240}

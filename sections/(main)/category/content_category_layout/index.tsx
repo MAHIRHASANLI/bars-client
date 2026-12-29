@@ -1,19 +1,20 @@
 import PageHeading from "@/components/shared/headings/page_heading_component_h1";
 import { notFound } from "next/navigation";
 import CategoryCampaignComponent from "../category_campaign";
-import { getCategoryByUrl } from "@/utils/get_category_by_url";
+import { getDataBySlugCategory } from "@/api/categories_request";
+import { CategoryWithProductType } from "@/types/category";
 
-const ContentCategorySection = ({ pathname }: { pathname: string }) => {
-console.log("pathname : ",pathname)
+const ContentCategorySection = async ({ pathname }: { pathname: string }) => {
+  const slug = pathname.split("/").filter(Boolean).at(-1) ?? "";
 
-  const category = getCategoryByUrl(pathname);
+  const category =
+    await getDataBySlugCategory<CategoryWithProductType>(slug);
+
   if (!category) notFound();
-  
+
   return (
     <section className="py-8 max-[1000px]:pt-6">
-      {/* SEHIFE BASLIQI H1 TEQI */}
       <PageHeading title={category.name} className="pb-6 max-[1000px]:pb-3" />
-      {/* CATEGORIYA SEHIFENIN CONTENTI, SIDEBAR VE MEHSULLAR OLAN HISSE */}
       <CategoryCampaignComponent category={category} />
     </section>
   );

@@ -9,7 +9,7 @@ import DataToolbarComponent from "../../common/data_toolbar";
 import { StatusFilter } from "../../common/status_filter";
 
 import { categoriesColumns } from "../categories_columns";
-import { categoryDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
+// import { categoryDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 import { CategoryType } from "@/types/links";
 import useSearch from "@/hooks/use_search";
 
@@ -20,21 +20,21 @@ export default function TableCategoriesComponent() {
   const flattenedCategories = useMemo(() => {
     const result: CategoryType[] = [];
 
-    const roots = [...categoryDatas].sort(
-      (a, b) => a.order - b.order,
-    );
+    // const roots = [...categoryDatas].sort(
+    //   (a, b) => a.order - b.order,
+    // );
 
-    roots.forEach((parent) => {
-      result.push(parent);
+    // roots.forEach((parent) => {
+    //   result.push(parent);
 
-      const children = [...(parent.children ?? [])].sort(
-        (a, b) => a.order - b.order,
-      );
+    //   const children = [...(parent.children ?? [])].sort(
+    //     (a, b) => a.order - b.order,
+    //   );
 
-      children.forEach((child) => {
-        result.push(child);
-      });
-    });
+    //   children.forEach((child) => {
+    //     result.push(child);
+    //   });
+    // });
 
     return result;
   }, []);

@@ -1,19 +1,18 @@
  
 
 // ProductAdminListDto: admin cədvəli
-export type ProductAdminListItemDto = {
-  id: number;
-  title: string;
-  price: number;
-  brand?: string;
-  stockQuantity: number;
-  isPublished: boolean;
-  order: number;
-  categoryName: string;
-  createdAt: string;
-  discountPrice: number | null;
-};
-
+export interface ProductAdminListItemDtoType {
+    id: number;
+    title: string;
+    price: number;
+    discountPrice: number | null;
+    stockQuantity: number;
+    isPublished: boolean;
+    order: number;
+    categoryName: string;
+    createdAt: string;
+    imageUrl: string | null;
+}
 // ProductAdminFormDto: əlavə et və redaktə
 export interface ProductAdminFormValues {
     id: number;
@@ -41,7 +40,7 @@ export interface ProductSectionRelationDto {
 }
 
 export interface ProductImageDto {
-    id: number | string;
+    id: number ;
     imageUrl: string;
     altText: string;
     file?: File;
@@ -67,12 +66,19 @@ export type ProductSection = {
 };
 
 // ProductDetailDto
-export type ProductDetail = Omit<ProductCard, "mainImage"> & {
+export type ProductDetailDtoType = {
+  id: number;
+  title: string;
+  subtitle: string;
   description: string | null;
+  slug: string;
+  price: number;
+  discountPrice: number | null;
+  badge: string | null;
   inStock: boolean;
   brand: string | null;
   brandCountry: string | null;
-  images: ProductImageDto[];
+  images:  ProductImageDto[];
   metaTitle: string | null;
   metaDescription: string | null;
 };

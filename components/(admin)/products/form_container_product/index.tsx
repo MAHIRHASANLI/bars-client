@@ -8,7 +8,6 @@ import MetaSection from "@/components/(admin)/common/form/meta_section";
 import { useEntityForm } from "@/components/(admin)/common/form/use_entity_form";
 import SeoSection from "../../common/form/seo_section";
 import { createProductInitialValues } from "./product_initial_values";
-import { brandDatas } from "@/api/linklerin_muveqqeti_yerlesmesi";
 import { FormMode } from "@/types/common";
 import { productSchema } from "@/validations/(admin)/product_validation";
 import RichTextareaField from "../../common/form/rich_textarea_field";
@@ -21,6 +20,12 @@ import { ProductSectionDtoType } from "@/types/section";
 import { CategoryChildDtoType } from "@/types/category";
 import { getDataAllCategoryChild } from "@/api/categories_request";
 import { getDataAllBrands } from "@/api/brands_request";
+import {
+  postDataProductAdmin,
+  putDataProductAdmin,
+} from "@/api/products_request";
+import { toFormData } from "@/utils/to_form_data";
+ 
 
 interface Props {
   product?: ProductAdminFormValues;
@@ -29,30 +34,23 @@ interface Props {
 
 const FormContainerProductComponent = ({ product, mode }: Props) => {
   const initialValues = product ?? createProductInitialValues();
-  const [productSections, setProduCtSections] = useState<
+
+  const [productSections, setProductSections] = useState<
     ProductSectionDtoType[]
   >([]);
-
   const [productCategoryChild, setProductCategoryChild] = useState<
     CategoryChildDtoType[]
   >([]);
-  
-  const [productBrands, setProductBrands] = useState<
-    CategoryChildDtoType[]
-  >([]);
+  const [productBrands, setProductBrands] = useState<CategoryChildDtoType[]>(
+    [],
+  );
 
   useEffect(() => {
-    getDataAllSection<ProductSectionDtoType>().then((response) =>
-      setProduCtSections(response),
+    getDataAllSection<ProductSectionDtoType>().then(setProductSections);
+    getDataAllCategoryChild<CategoryChildDtoType>().then(
+      setProductCategoryChild,
     );
-
-    getDataAllCategoryChild<CategoryChildDtoType>().then((response) =>
-      setProductCategoryChild(response),
-    );
-
-        getDataAllBrands<CategoryChildDtoType>().then((response) =>
-      setProductBrands(response),
-    );
+    getDataAllBrands<CategoryChildDtoType>().then(setProductBrands);
   }, []);
 
   const {
@@ -66,20 +64,22 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
   } = useEntityForm(
     initialValues,
     async (data) => {
+      // Əvvəl şəkillər yüklənir, sonra məhsul saxlanılır
+    const body = toFormData({
+    ...data,
+    discountPrice: Number(data.discountPrice) || null,
+    stockQuantity: Number(data.stockQuantity),
+    order: Number(data.order),
+  });
+
       if (mode === "create") {
-        console.log("Yeni məhsul:", data);
-        // POST sorğusu
+        await postDataProductAdmin(body);
       } else {
-        console.log("Məhsul yenilənir:", data);
-        // PUT sorğusu
+        await putDataProductAdmin(data.id, body);
       }
     },
     productSchema,
   );
-
-  const activeBrands = brandDatas
-    .filter((brand) => brand.isPublished)
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
@@ -110,6 +110,7 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
           placeholder="Məsələn: Məhsulun texniki xüsusiyyətlərini və istifadə sahəsini qeyd edin..."
           onChange={(html) => setField("description", html)}
         />
+
         <FormField
           label="URL ünvanı"
           name="slug"
@@ -173,6 +174,7 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
         title="Məhsul şəkilləri"
         images={p.images}
         fallbackAlt={p.title}
+        error={errors.images}
         onChange={(images) => setField("images", images)}
       />
 
@@ -216,12 +218,11 @@ const FormContainerProductComponent = ({ product, mode }: Props) => {
           selectedIds={p.productSectionRelations.map(
             (item) => item.productSectionId,
           )}
+          error={errors.productSectionRelations}
           onChange={(selectedIds) =>
             setField(
               "productSectionRelations",
-              selectedIds.map((id) => ({
-                productSectionId: id,
-              })),
+              selectedIds.map((id) => ({ productSectionId: id })),
             )
           }
         />

@@ -11,10 +11,10 @@ import {
 
 import FormBlock from "../form_block";
 import FormField from "../form_field";
-import { ProductImageDto } from "@/types/product";
+import { getImageUrl } from "@/utils/image_url";
 
 export type ImageItem = {
-  id: number | string;
+  id?: number;
   imageUrl: string;
   altText: string;
   file?: File;
@@ -24,6 +24,8 @@ type Props<T extends ImageItem> = {
   title?: string;
   images?: T[];
   fallbackAlt?: string;
+  error?: string;
+  max?: number;
   onChange: (images: T[]) => void;
 };
 
@@ -39,22 +41,23 @@ export default function ImageAltSection<T extends ImageItem>({
   title = "Şəkillər",
   images = [],
   fallbackAlt = "",
+  error,
+  max = 10,
   onChange,
 }: Props<T>) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const replaceIndex = useRef<number | null>(null); // render tələb etmir
+  const replaceIndex = useRef<number | null>(null);
 
   // index verilərsə həmin şəkli dəyişir, null olarsa yeni şəkil əlavə edir
   const openPicker = (index: number | null) => {
     replaceIndex.current = index;
     if (inputRef.current) {
-      inputRef.current.multiple = index === null;
+      inputRef.current.multiple = index === null && max > 1;
       inputRef.current.click();
     }
   };
 
   const handleFiles = (files: FileList | null) => {
-    // input təmizlənəndə FileList boşalır, ona görə əvvəlcə massivə çeviririk
     const selected = Array.from(files ?? []).filter((f) =>
       f.type.startsWith("image/"),
     );
@@ -69,15 +72,18 @@ export default function ImageAltSection<T extends ImageItem>({
       onChange(
         images.map((img, i) =>
           i === index
-            ? { ...img, imageUrl: URL.createObjectURL(selected[0]), file: selected[0] }
+            ? {
+                ...img,
+                imageUrl: URL.createObjectURL(selected[0]),
+                file: selected[0],
+              }
             : img,
         ),
       );
       return;
     }
 
-    const added = selected.map((file) => ({
-      id: crypto.randomUUID(),
+    const added = selected.slice(0, max - images.length).map((file) => ({
       imageUrl: URL.createObjectURL(file),
       altText: fallbackAlt,
       file,
@@ -91,15 +97,15 @@ export default function ImageAltSection<T extends ImageItem>({
     onChange(images.filter((_, i) => i !== index));
   };
 
-  const handleAltChange = (id: ImageItem["id"], altText: string) =>
-    onChange(images.map((img) => (img.id === id ? { ...img, altText } : img)));
+  const handleAltChange = (index: number, altText: string) =>
+    onChange(images.map((img, i) => (i === index ? { ...img, altText } : img)));
 
   return (
     <FormBlock title={title}>
       <input
         ref={inputRef}
         type="file"
-        accept="image/*"
+        accept=".jpg,.jpeg,.png,.webp"
         hidden
         onChange={(e) => handleFiles(e.target.files)}
       />
@@ -107,25 +113,24 @@ export default function ImageAltSection<T extends ImageItem>({
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {images.map((image, index) => (
           <div
-            key={image.id}
+            key={image.id ?? image.imageUrl}
             className="flex flex-col gap-3 rounded-xl border border-(--line-color) p-3 dark:border-gray-800"
           >
             <div className="relative aspect-square overflow-hidden rounded-lg bg-(--img-bg-color) dark:bg-gray-900">
               <Image
-                src={image.imageUrl}
+                src={getImageUrl(image.imageUrl)}
                 alt={image.altText || fallbackAlt}
                 fill
-                unoptimized={image.imageUrl.startsWith("blob:")}
-                sizes="(max-width: 640px) 50vw, 25vw"
+                unoptimized
                 className="object-contain p-2"
               />
             </div>
 
             <FormField
               label="Alt Text"
-              name={`image_${image.id}`}
+              name={`image_${index}`}
               value={image.altText}
-              onChange={(e) => handleAltChange(image.id, e.target.value)}
+              onChange={(e) => handleAltChange(index, e.target.value)}
             />
 
             <div className="flex gap-2">
@@ -150,16 +155,24 @@ export default function ImageAltSection<T extends ImageItem>({
           </div>
         ))}
 
-        <button
-          type="button"
-          onClick={() => openPicker(null)}
-          className="flex min-h-48 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-(--line-color) text-(--secondary-color) transition-colors hover:border-(--logo-color) hover:text-(--logo-color) dark:border-gray-700"
-        >
-          <HiOutlinePlus size={28} />
-          <span className="text-sm font-medium">Şəkil əlavə et</span>
-          <HiOutlinePhoto size={20} />
-        </button>
+        {images.length < max && (
+          <button
+            type="button"
+            onClick={() => openPicker(null)}
+            className="flex min-h-48 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-(--line-color) text-(--secondary-color) transition-colors hover:border-(--logo-color) hover:text-(--logo-color) dark:border-gray-700"
+          >
+            <HiOutlinePlus size={28} />
+            <span className="text-sm font-medium">Şəkil əlavə et</span>
+            <HiOutlinePhoto size={20} />
+          </button>
+        )}
       </div>
+
+      {error && (
+        <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+          {error}
+        </p>
+      )}
     </FormBlock>
   );
 }

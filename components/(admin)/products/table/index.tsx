@@ -3,6 +3,7 @@
 // React Hook-ları import edirik
 import { useCallback, useMemo, useState } from "react";
 
+import { showToast } from "@/components/shared/toast";
 // Cədvəl və admin panelinin ümumi komponentləri
 import DataTableComponent from "../../common/data_table";
 import DataStatsComponent from "../../common/data_stats";
@@ -10,12 +11,13 @@ import DataToolbarComponent from "../../common/data_toolbar";
 import { StatusFilter } from "../../common/status_filter";
 
 // Məhsul cədvəlinin sütun konfiqurasiyası
-import { productColumns } from "../product_columns";
- 
 
 // Axtarış üçün custom Hook
 import useSearch from "@/hooks/use_search";
-import { ProductAdminListItemDto } from "@/types/product";
+import { ProductAdminListItemDtoType } from "@/types/product";
+import { getProductColumns } from "../product_columns";
+import RemoveModalComponent from "../../common/remove_modal";
+import { deleteDataProductAdmin } from "@/api/products_request";
 
 // API-dən məhsulları əldə etmək üçün funksiya
 // import { getDataProducts } from "@/api/get_requests";
@@ -23,30 +25,26 @@ import { ProductAdminListItemDto } from "@/types/product";
 export default function TableProductsComponent({
   productDatas,
 }: {
-  productDatas: ProductAdminListItemDto[];
+  productDatas: ProductAdminListItemDtoType[];
 }) {
   const [filter, setFilter] = useState<StatusFilter>("all");
 
+  const [products, setProducts] = useState(productDatas);
+  const [selected, setSelected] = useState<ProductAdminListItemDtoType | null>(
+    null,
+  );
   // Məhsulların hansı məlumatlara görə axtarılacağını müəyyən edirik
   const getSearchValue = useCallback(
-    (product: ProductAdminListItemDto) =>
-      [
-        product.title,
-        // product.brand?,
-        // product.productCategory?.title,
-      ]
-        // Boş və null dəyərləri siyahıdan çıxarırıq
-        .filter(Boolean)
-        // Bütün məlumatları bir mətn formasında birləşdiririk
-        .join(" "),
+    (product: ProductAdminListItemDtoType) =>
+      [product.title].filter(Boolean).join(" "),
     [],
   );
 
   // Custom useSearch Hook vasitəsilə axtarış funksionallığını əldə edirik
   const { searchQuery, setSearchQuery, filteredData, handleSearch } =
-    useSearch<ProductAdminListItemDto>({
+    useSearch<ProductAdminListItemDtoType>({
       // Axtarış aparılacaq məhsul siyahısı
-      data: productDatas,
+      data: products,
       // Axtarış zamanı istifadə ediləcək məlumatlar
       getSearchValue,
     });
@@ -81,6 +79,25 @@ export default function TableProductsComponent({
     inactive: productDatas.filter((product) => !product.isPublished).length,
   };
 
+
+  // Zibil qutusu yalnız modalı açır
+  const handleDelete = (product: ProductAdminListItemDtoType) =>
+    setSelected(product);
+
+  // "Bəli, sil" basılanda silinir
+  const handleConfirmDelete = async () => {
+    if (!selected) return;
+    const { id } = selected;
+    setSelected(null); // ikinci klikin qarşısını alır
+
+    try {
+      await deleteDataProductAdmin(id);
+      setProducts((prev) => prev.filter((p) => p.id !== id));
+      showToast("Məhsul silindi", undefined, "success");
+    } catch {
+      showToast("Məhsul silinmədi", undefined, "error");
+    }
+  };
   return (
     <div className="space-y-5">
       {/* Ümumi, aktiv və deaktiv məhsul statistikasını göstəririk */}
@@ -125,12 +142,20 @@ export default function TableProductsComponent({
         // Cədvələ ötürülən məhsul siyahısı
         data={visibleData}
         // Cədvəlin sütunlarının konfiqurasiyası
-        columns={productColumns}
+        columns={getProductColumns(handleDelete)}
         // Hər sətrin unikal identifikatoru
         getRowKey={(product) => product.id}
         // Bir səhifədə göstəriləcək məhsulların sayı
         pageSize={10}
       />
+      {selected && (
+        <RemoveModalComponent
+          title="Məhsulu silmək istəyirsiniz?"
+          description={`"${selected.title}" silinəcək. Bu əməliyyatı geri qaytarmaq mümkün olmayacaq.`}
+          onClose={() => setSelected(null)}
+          onConfirm={handleConfirmDelete}
+        />
+      )}
     </div>
   );
 }
