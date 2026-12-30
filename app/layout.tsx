@@ -12,8 +12,8 @@ const inter = Inter({
 
  
 export const metadata: Metadata = {
-  title: "BARS",
-  description: "BARS - Business Analytics Reporting System",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: { default: "BARS", template: "%s | BARS" },
 };
 
 export default function RootLayout({

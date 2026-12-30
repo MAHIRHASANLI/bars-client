@@ -1,6 +1,5 @@
 import SearchSection from "@/sections/(main)/search";
 import NewProductsSection from "@/sections/shared/new_products_section";
-import React from "react";
 
 const SearchContainer = ({ query }: { query: string }) => {
   return (

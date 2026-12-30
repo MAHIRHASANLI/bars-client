@@ -1,28 +1,17 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { ProductCard } from "@/types/product";
 
 //* SƏBƏTDƏKİ MƏHSULUN TYPE-I
-export type CartItemType = {
-  id: number;
-  title: string;
-  subtitle: string;
-  slug: string;
-  price: number;
-  discountPrice: number | null;
-  badge: string | null;
-  imageUrl?: string | null;
-  quantity: number;
+type CartSuggestionType = Omit<ProductCard, "slug" | "badge"> & {
+  quantity: number
 };
-
-
-//* TƏKLİF OLUNAN MƏHSULUN TYPE-I (quantity olmadan)
-export type CartSuggestionType = Omit<CartItemType, "quantity">;
 
 //* ZUSTAND BASKET STORE TYPE-I
 type BasketStoreType = {
-  basketDatas: CartItemType[];
-  addBasketItem: (item: CartSuggestionType) => void;
+  basketDatas: CartSuggestionType[];
+  addBasketItem: (item: ProductCard) => void;
   decreaseBasketItem: (id: number) => void;
   removeBasketItem: (id: number) => void;
   clearBasket: () => void;

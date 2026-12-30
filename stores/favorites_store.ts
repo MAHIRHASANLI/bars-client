@@ -1,12 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { CartItemType } from "./basket_store";
+import { ProductCard } from "@/types/product";
 
-export type FavoriteItemType = Omit<CartItemType, "quantity">;
+ 
 //* ZUSTAND FAVORITES STORE TYPE-I
 type FavoritesStoreType = {
-  favoritesDatas: FavoriteItemType[];
-  addFavoriteItem: (item: FavoriteItemType) => void;
+  favoritesDatas: ProductCard[];
+  addFavoriteItem: (item: ProductCard) => void;
   removeFavoriteItem: (id: number) => void;
   clearFavorites: () => void;
   isFavorite: (id: number) => boolean;

@@ -1,8 +1,5 @@
-import FavoritesContainer from '@/containers/(main)/favorites'
-import React from 'react'
+import FavoritesContainer from "@/containers/(main)/favorites";
 
-const FavoritesPage = () => {
-  return <FavoritesContainer/>
-}
+const FavoritesPage = () => <FavoritesContainer />;
 
-export default FavoritesPage
+export default FavoritesPage;

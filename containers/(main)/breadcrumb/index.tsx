@@ -1,5 +1,7 @@
-import BreadcrumbSection from "@/sections/(main)/breadcrumb";
+import BreadcrumbSection from "@/sections/(main)/common/breadcrumb";
 
-const BreadcrumbContainer = () => <BreadcrumbSection />;
+const BreadcrumbContainer = () => {
+  return <BreadcrumbSection />;
+};
 
 export default BreadcrumbContainer;

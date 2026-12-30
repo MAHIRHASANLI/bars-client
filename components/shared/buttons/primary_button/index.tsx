@@ -18,7 +18,7 @@ const PrimaryButton = ({
 
   if (href) {
     return (
-      <Link href={href} className={className}>
+      <Link href={href} target="_blank" className={className}>
         {children}
       </Link>
     );

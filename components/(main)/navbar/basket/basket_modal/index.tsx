@@ -1,10 +1,8 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import Image, { type StaticImageData } from "next/image";
 import { formatPrice } from "@/utils/format_price_component";
-import { CartSuggestionType, useBasketStore } from "@/stores/basket_store";
-import img from "@/images/saygac-temiri-img.png";
+import { useBasketStore } from "@/stores/basket_store";
 import { useModalBehavior } from "@/hooks/use_modal_behavior";
 import LikeButtonComponent from "@/components/shared/buttons/btn_like";
 import { MdDeleteOutline } from "react-icons/md";
@@ -12,8 +10,8 @@ import { IoMdClose } from "react-icons/io";
 import PrimaryButton from "@/components/shared/buttons/primary_button";
 import SecondaryButton from "@/components/shared/buttons/secondary_btn";
 import QuantitySelectorComponent from "@/components/shared/quantity_selector";
-import { ProductType } from "@/types/links";
 import ProductThumbnailComponent from "../product_thumbnail_component";
+import { getPrice } from "@/utils/get_price";
 
 const BasketModalComponent = ({
   handleCloseModal,
@@ -36,11 +34,11 @@ const BasketModalComponent = ({
     removeBasketItem(itemId);
   }
   //! ZUSTAND ILE UMUMI QIYMETI YAZMAQ
+
   const totalPrice = basketDatas.reduce(
-    (total, item) => total + item.price * item.quantity,
+    (sum, item) => sum + getPrice(item).currentPrice * item.quantity,
     0,
   );
- 
   // const clearBasketData = useBasketStore((state) => state.clearBasket);
   // const handleClearBtn = () => {
   //   clearBasketData();
@@ -80,46 +78,65 @@ const BasketModalComponent = ({
             </p>
           ) : (
             <ul>
-              {basketDatas.map((item) => (
-                <li
-                  key={item.id}
-                  className="flex items-center gap-4 border-b border-(--line-color) py-4"
-                >
-                  <ProductThumbnailComponent
-                    src=""
-                    alt={item.title}
-                    badge={item.quantity}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-base font-medium text-[#1d1d1f] max-[500px]:text-sm">
-                      {item.title}
-                    </p>
-                    <p className="mt-1 text-sm text-[#1d1d1f]">
-                      {formatPrice(item.price)}
-                    </p>
-                  </div>
-                  {/* ▼▼▼ YENİ BLOK 1: SAY + ÜRƏK + ZİBİL ▼▼▼ */}
-                  <div className="inline-flex flex-col items-center">
-                    <QuantitySelectorComponent item={item} />
+              {basketDatas.map((item) => {
+                const { hasDiscount, currentPrice } = getPrice(item);
 
-                    <div className="mt-2 flex items-center justify-center gap-10 max-[500px]:mt-1 max-[500px]:gap-5">
-                      {/* FUNKSİONALLIQ: favoritlərə əlavə etmə (ürək) funksiyasını bura yazın */}
-                      {item && <LikeButtonComponent item={item} />}
+                return (
+                  <li
+                    key={item.id}
+                    className="flex items-center gap-4 border-b border-(--line-color) py-4"
+                  >
+                    <ProductThumbnailComponent
+                      imageUrl={item.mainImage?.imageUrl}
+                      alt={item.title}
+                      badge={item.quantity}
+                    />
 
-                      {/* FUNKSİONALLIQ: məhsulu səbətdən silmə (zibil qutusu) funksiyasını bura yazın */}
-                      <button
-                        type="button"
-                        aria-label="Sil"
-                        className="cursor-pointer text-(--secondary-color) transition-colors duration-200 hover:text-(--logo-color) max-[1000px]:size-4 max-[500px]:size-3"
-                        onClick={() => handleRemoveBasketItem(item.id)}
-                      >
-                        <MdDeleteOutline className="size-5 max-[1000px]:size-4" />
-                      </button>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-base font-medium text-[#1d1d1f] max-[500px]:text-sm">
+                        {item.title}
+                      </p>
+                      <p className="truncate text-sm text-(--secondary-color) max-[500px]:text-xs">
+                        {item.subtitle}
+                      </p>
+
+                      <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                        <span
+                          className={`text-sm font-semibold ${
+                            hasDiscount
+                              ? "text-(--color-tone-orange)"
+                              : "text-[#1d1d1f]"
+                          }`}
+                        >
+                          {formatPrice(currentPrice)} ₼
+                        </span>
+                        {hasDiscount && (
+                          <span className="text-xs text-(--color-tone-neutral) line-through">
+                            {formatPrice(item.price)} ₼
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                  {/* ▲▲▲ YENİ BLOK 1 SONU ▲▲▲ */}
-                </li>
-              ))}
+
+                    <div className="inline-flex flex-col items-center">
+                      <QuantitySelectorComponent item={item} />
+
+                      <div className="mt-2 flex items-center justify-center gap-10 max-[500px]:mt-1 max-[500px]:gap-5">
+                        <LikeButtonComponent item={item} />
+
+                        <button
+                          type="button"
+                          aria-label="Sil"
+                          className="cursor-pointer text-(--secondary-color) transition-colors duration-200 hover:text-(--color-tone-red)"
+                          onClick={() => handleRemoveBasketItem(item.id)}
+                        >
+                          <MdDeleteOutline className="size-5 max-[1000px]:size-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>

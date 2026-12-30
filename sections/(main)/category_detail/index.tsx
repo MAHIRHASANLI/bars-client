@@ -39,7 +39,7 @@ const ProductDetailSection = ({ product, url }: Props) => {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10">
+    <section className="mx-auto max-w-7xl px-4 pb-10 pt-4">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

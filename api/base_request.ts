@@ -3,10 +3,7 @@ import { notFound } from "next/navigation";
 const BASE_URL = `${process.env.NEXT_PUBLIC_API_URL}/api`;
 
 //TODO GET - Bütün məlumatlar
-export const getFetchData = async <T>(
-  pathname: string,
-  cache: RequestCache = "default",
-): Promise<T[]> => {
+export const getFetchData = async <T>(pathname: string, cache: RequestCache = "default",): Promise<T[]> => {
   const response = await fetch(`${BASE_URL}/${pathname}`, {
     cache,
   });
@@ -35,7 +32,7 @@ export const getFetchDataByPath = async <T>(
   try {
     const url = `${BASE_URL}/${pathname}`;
 
-    console.log("API URL:", url);
+    // console.log("API URL:", url);
 
     const response = await fetch(url, {
       cache,

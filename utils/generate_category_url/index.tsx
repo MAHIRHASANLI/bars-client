@@ -1,9 +1,9 @@
-import { CategoryWithProductType } from "@/types/category";
+import { CategoryDtoType } from "@/types/category";
 
 // Kateqoriyanın tam URL-ini yaradır.
 export const generateCategoryUrl = (
-  category: CategoryWithProductType,
-  child?: CategoryWithProductType
+  category: CategoryDtoType,
+  child?: CategoryDtoType
 ): string => {
   const parentPath = `/category/${category.slug}`;
 

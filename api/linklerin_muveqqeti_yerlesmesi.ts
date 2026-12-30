@@ -2,46 +2,46 @@ import { BranchType, BusinessAreaCardProps, CategoryType, NavigationType, NavLin
 import img from "@/images/saygac-temiri-img.png";
 import { ServiceType } from "@/sections/(main)/home/services_and_more_section";
 
-export const navLinkDatas = [
+export const staticLinks = [
   {
     name: "Axtarış nəticələri",
-    slug: "/search",
+    slug: "search",
     showInNavbar: false,
     order: 100,
   },
   {
     name: "Ustalar üçün",
-    slug: "/ustalar-ucun",
+    slug: "ustalar-ucun",
     showInNavbar: true,
     order: 200,
   },
   {
     name: "Seçilmişlər",
-    slug: "/favorites",
+    slug: "favorites",
     showInNavbar: false,
     order: 200,
   },
   {
     name: "Filiallar",
-    slug: "/branches",
+    slug: "branches",
     showInNavbar: true,
     order: 300,
   },
   {
     name: "Texniki servis",
-    slug: "/isupport",
+    slug: "isupport",
     showInNavbar: true,
     order: 400,
   },
   {
     name: "Brendlər",
-    slug: "/brands",
+    slug: "brands",
     showInNavbar: true,
     order: 500,
   },
   {
     name: "Əlaqə",
-    slug: "/contact",
+    slug: "contact",
     showInNavbar: true,
     order: 600,
   },

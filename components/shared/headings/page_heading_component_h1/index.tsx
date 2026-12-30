@@ -21,7 +21,7 @@ const PageHeading = ({
     <div
       className={`flex flex-col justify-center gap-5 max-[1000px]:gap-4 ${alignClasses[align]} ${className}`}
     >
-      <h1 className="text-5xl font-semibold text-black max-[1000px]:text-xl">
+      <h1 className="text-5xl font-semibold text-\(--color-black\) max-[1000px]:text-xl">
         {title}
       </h1>
 

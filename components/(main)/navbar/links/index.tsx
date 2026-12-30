@@ -1,55 +1,12 @@
 "use client";
 import { getDataAllCategories } from "@/api/categories_request";
-import {  CategoryDtoType, NavigationTypes, NavLinkType } from "@/types/category";
+import { staticLinks } from "@/api/linklerin_muveqqeti_yerlesmesi";
+import { CategoryDtoType, NavigationTypes } from "@/types/category";
 import { generateCategoryUrl } from "@/utils/generate_category_url";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
-const navLinkDatas: NavLinkType[] = [
-  {
-    name: "Axtarış nəticələri",
-    slug: "/search",
-    showInNavbar: false,
-    order: 100,
-  },
-  {
-    name: "Ustalar üçün",
-    slug: "/ustalar-ucun",
-    showInNavbar: true,
-    order: 200,
-  },
-  {
-    name: "Seçilmişlər",
-    slug: "/favorites",
-    showInNavbar: false,
-    order: 200,
-  },
-  {
-    name: "Filiallar",
-    slug: "/branches",
-    showInNavbar: true,
-    order: 300,
-  },
-  {
-    name: "Texniki servis",
-    slug: "/isupport",
-    showInNavbar: true,
-    order: 400,
-  },
-  {
-    name: "Brendlər",
-    slug: "/brands",
-    showInNavbar: true,
-    order: 500,
-  },
-  {
-    name: "Əlaqə",
-    slug: "/contact",
-    showInNavbar: true,
-    order: 600,
-  },
-];
+import LinksSkeleton from "./links_skeleton";
 
 export const LinksComponent = ({
   handleCloseMenu,
@@ -57,26 +14,29 @@ export const LinksComponent = ({
   handleCloseMenu?: () => void;
 }) => {
   const [categoryDatas, setCategoryDatas] = useState<CategoryDtoType[]>([]);
+  const [loading, setLoading] = useState(true);
 
-useEffect(() => {
-  const fetchCategories = async () => {
-    try {
-      const response = await getDataAllCategories<CategoryDtoType>();
-      setCategoryDatas(response);
-    } catch (error) {
-      console.error("Kateqoriyalar yüklənmədi:", error);
-    }
-  };
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await getDataAllCategories<CategoryDtoType>();
+        setCategoryDatas(response);
+      } catch (error) {
+        console.error("Kateqoriyalar yüklənmədi:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  fetchCategories();
-}, []);
+    fetchCategories();
+  }, []);
 
   // console.log("ss: ", categoryDatas)
   const allNavigationDatas: NavigationTypes[] = [
     ...categoryDatas,
-    ...navLinkDatas,
+    ...staticLinks,
   ].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
- 
+
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.currentTarget.blur();
 
@@ -84,10 +44,10 @@ useEffect(() => {
       handleCloseMenu?.();
     }, 300);
   };
-
+  if (loading) return <LinksSkeleton />;
   // Linklərin ümumi CSS class-ı.
   const classLink =
-    "text-black text-[13px] hover:text-(--logo-color) relative min-[1000px]:after:block after:absolute after:content-[''] after:w-full min-[1000px]:after:h-px after:bottom-0 after:opacity-0 after:bg-(--logo-color) hover:after:opacity-100";
+    "text-(--color-black) text-sm hover:text-(--logo-color) relative min-[1000px]:after:block after:absolute after:content-[''] after:w-full min-[1000px]:after:h-px after:bottom-0 after:opacity-0 after:bg-(--logo-color) hover:after:opacity-100";
 
   return (
     <ul className="min-[1000px]:flex min-[1000px]:justify-between min-[1000px]:pt-px min-[1000px]:mb-6 min-[1000px]:gap-2">
@@ -103,10 +63,10 @@ useEffect(() => {
           const hasChildren = children.length > 0;
 
           // Kateqoriya və ya adi link üçün URL.
-          const href = isCategory ? generateCategoryUrl(item) : item.slug;
+          const href = isCategory ? generateCategoryUrl(item) : `/${item.slug}`;
 
           // Ustalar üçün linkini ayırır.
-          const isSeparated = item.slug === "/ustalar-ucun";
+          const isSeparated = item.slug === "ustalar-ucun";
 
           return (
             <li

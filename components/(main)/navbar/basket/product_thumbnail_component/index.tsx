@@ -1,13 +1,14 @@
-import Image, { StaticImageData } from "next/image";
+import { getImageUrl } from "@/utils/image_url";
+import Image from "next/image";
 
 type ProductThumbnailComponentProps = {
-  src?: string | StaticImageData | null;
+  imageUrl?: string;
   alt: string;
   badge?: number;
 };
 
 const ProductThumbnailComponent = ({
-  src,
+  imageUrl,
   alt,
   badge,
 }: ProductThumbnailComponentProps) => {
@@ -20,9 +21,9 @@ const ProductThumbnailComponent = ({
       )}
 
       <div className="absolute inset-2">
-        {src && (
+        {imageUrl && (
           <Image
-            src={src}
+            src={getImageUrl(imageUrl)}
             alt={alt}
             fill
             sizes="72px"

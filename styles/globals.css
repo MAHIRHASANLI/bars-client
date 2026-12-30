@@ -1,11 +1,16 @@
 @import "tailwindcss";
+
 html,
 body {
   overflow-x: clip;
 }
-body { font-family: var(--font-inter), system-ui, sans-serif; }
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
 /* //? GLOBAL CSS DƏYİŞƏNLƏRİ */
- /*! TAILWIND */
+/*! TAILWIND */
 /* Layihə boyunca təkrar istifadə edilən rəng dəyişənləri */
 :root {
   --main-color: #f5f5f5;
@@ -20,8 +25,12 @@ body { font-family: var(--font-inter), system-ui, sans-serif; }
   --color-tone-green: #008009;
   --color-tone-orange: #b64400;
   --color-tone-red: #d70015;
-}
+  --color-black: black;
+  --color-form-heading: #1F2937;
  
+
+}
+
 
 
 /* //? GLOBAL CSS DƏYİŞƏNLƏRİ BİTDİ */
@@ -34,11 +43,13 @@ body { font-family: var(--font-inter), system-ui, sans-serif; }
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
+
 /* //? XÜSUSİ SCROLLBAR */
 
 /* //? CUSTOM SCROLLBAR */
 /* Scrollbar-ın enini, rəngini və görünüşünü fərdiləşdirir */
 @layer utilities {
+
   /* Scrollbar-ın ümumi eni */
   .thin-scroll::-webkit-scrollbar {
     width: 4px;
@@ -70,6 +81,7 @@ body { font-family: var(--font-inter), system-ui, sans-serif; }
     }
   }
 }
+
 /* //? CUSTOM SCROLLBAR BİTDİ */
 
 
@@ -94,6 +106,7 @@ body { font-family: var(--font-inter), system-ui, sans-serif; }
 .animate-marquee-reverse {
   animation: marquee 48s linear infinite reverse;
 }
+
 /* //? BRANDS PAGE - MAIN SECTION CSS BİTDİ */
 
 
@@ -102,6 +115,7 @@ body { font-family: var(--font-inter), system-ui, sans-serif; }
 * {
   box-sizing: border-box;
 }
+
 /* //? GLOBAL RESET BİTDİ */
 
 
@@ -111,6 +125,7 @@ body {
   margin: 0;
   overflow-x: clip;
 }
+
 /* //? BODY BİTDİ */
 
 
@@ -119,6 +134,7 @@ body {
 div[data-nextjs-scroll-focus-boundary] {
   height: 100%;
 }
+
 /* //? NEXT.JS SCROLL FOCUS BİTDİ */
 
 
@@ -132,14 +148,15 @@ div[data-nextjs-scroll-focus-boundary] {
 }
 
 /* Main container daxilindəki birbaşa elementləri orta sütunda yerləşdirir */
-.main-container > * {
+.main-container>* {
   grid-column: 2;
 }
 
 /* Fluid sinifli elementlərin bütün ekran enini tutmasını təmin edir */
-.main-container > .fluid {
+.main-container>.fluid {
   grid-column: 1 / -1;
 }
+
 /* //? MAIN CONTAINER BİTDİ */
 
 /* //? BLOG CONTAINER */
@@ -152,7 +169,7 @@ div[data-nextjs-scroll-focus-boundary] {
 }
 
 /* Blog container daxilindəki birbaşa elementləri orta sütunda yerləşdirir */
-.blog-container > * {
+.blog-container>* {
   grid-column: 2;
 }
 
@@ -162,6 +179,7 @@ div[data-nextjs-scroll-focus-boundary] {
   width: 100vw;
   margin-left: calc(50% - 50vw);
 }
+
 /* //? BLOG CONTAINER BİTDİ */
 
 /* //? SECTION SPACING */
@@ -170,26 +188,28 @@ section.section {
   padding-top: 48px;
   padding-bottom: 48px;
 }
+
 /* //? SECTION SPACING BİTDİ */
 
 
 /* //? MAIN GRID LAYOUT */
 /* Main elementini ayrıca grid konteynerinə çevirir və əsas grid strukturunu davam etdirir */
-.main-container > main {
+.main-container>main {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
 }
 
 /* Main daxilindəki elementləri orta sütunda yerləşdirir */
-.main-container > main > * {
+.main-container>main>* {
   grid-column: 2;
 }
 
 /* Main daxilindəki fluid elementlərin tam ekran enini tutmasını təmin edir */
-.main-container > main > .fluid {
+.main-container>main>.fluid {
   grid-column: 1 / -1;
 }
+
 /* //? MAIN GRID LAYOUT BİTDİ */
 
 
@@ -202,6 +222,7 @@ section.section {
   border-top: 1px solid var(--line-color);
   box-sizing: border-box;
 }
+
 /* //? FULL WIDTH BORDER BİTDİ */
 
 
@@ -254,12 +275,14 @@ section.section {
   height: 80px;
   background: var(--secondary-color);
 }
+
 /* //? PRODUCTS SWIPER BİTDİ */
 
 
 /* //? RESPONSIVE DESIGN */
 /* 1000px və daha kiçik ekranlar üçün uyğunlaşdırmalar */
 @media (max-width: 1000px) {
+
   /* Əsas konteynerin orta sütununun enini 95%-ə çatdırır */
   .main-container {
     grid-template-columns: 1fr 90% 1fr;
@@ -271,6 +294,7 @@ section.section {
     padding-bottom: 36px;
   }
 }
+
 /* //? RESPONSIVE DESIGN BİTDİ */
 
 
@@ -279,6 +303,7 @@ section.section {
   from {
     transform: scaleY(0);
   }
+
   to {
     transform: scaleY(1);
   }
@@ -289,6 +314,7 @@ section.section {
     opacity: 0;
     transform: translate(-50%, 6px);
   }
+
   to {
     opacity: 1;
     transform: translate(-50%, 0);
@@ -296,6 +322,7 @@ section.section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .bar-animate,
   .bar-label-animate {
     animation: none !important;
@@ -305,21 +332,58 @@ section.section {
 /* TODO sonu */
 
 /* ! ADMIN TEXTAREA HTML */
-.rich-content > * + * { margin-top: 0.75rem; }
-.rich-content h2 { font-size: 1.25rem; font-weight: 700; }
-.rich-content h3 { font-size: 1.1rem; font-weight: 600; }
-.rich-content ul { list-style: disc; padding-left: 1.5rem; }
-.rich-content ol { list-style: decimal; padding-left: 1.5rem; }
-.rich-content a { color: var(--logo-color); text-decoration: underline; }
-.rich-content table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.rich-content>*+* {
+  margin-top: 0.75rem;
+}
+
+.rich-content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.rich-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.rich-content ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.rich-content ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.rich-content a {
+  color: var(--logo-color);
+  text-decoration: underline;
+}
+
+.rich-content table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
 .rich-content th,
 .rich-content td {
   border: 1px solid var(--line-color);
   padding: 0.4rem 0.6rem;
   vertical-align: top;
 }
-.rich-content th { background: var(--main-color); font-weight: 600; text-align: left; }
-.rich-content .selectedCell { background: color-mix(in srgb, var(--logo-color) 12%, transparent); }
+
+.rich-content th {
+  background: var(--main-color);
+  font-weight: 600;
+  text-align: left;
+}
+
+.rich-content .selectedCell {
+  background: color-mix(in srgb, var(--logo-color) 12%, transparent);
+}
+
 .rich-content p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
   color: #9ca3af;
@@ -327,4 +391,5 @@ section.section {
   height: 0;
   pointer-events: none;
 }
+
 /* ! ADMIN TEXTAREA SONU */
